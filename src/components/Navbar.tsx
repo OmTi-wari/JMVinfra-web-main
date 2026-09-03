@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { ChevronDown, Instagram, MapPin, Menu, Phone, X } from "lucide-react";
+import { ChevronDown, Mail, MapPin, Menu, Phone, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import jmvLogo from "@/assets/jmv-logo.jpg";
@@ -64,9 +64,41 @@ export function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className="border-b border-white/10 bg-[#2C1D11] text-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-end gap-4 px-6 py-2 text-[11px] font-medium tracking-[0.08em] uppercase lg:px-10">
-          <div className="hidden items-center gap-4 text-white/75 sm:flex">
+      <div className="border-b border-white/10 bg-[#2C1D11] text-neutral-300">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2 text-xs tracking-wide md:hidden">
+          <a
+            href={`tel:${contact.phones[0].replace(/\s/g, "")}`}
+            className="inline-flex items-center gap-2 transition-colors hover:text-white"
+          >
+            <Phone className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+            {contact.phones[0]}
+          </a>
+          <span className="inline-flex items-center gap-1.5 uppercase">
+            <MapPin className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+            Mumbai
+          </span>
+        </div>
+
+        <div className="mx-auto hidden max-w-7xl items-center justify-between px-6 py-2 text-xs tracking-wide md:flex lg:px-10">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <a
+              href={`mailto:${contact.email}`}
+              className="inline-flex items-center gap-2 transition-colors hover:text-white"
+            >
+              <Mail className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+              {contact.email}
+            </a>
+            <span className="hidden h-3 w-px bg-white/20 lg:block" aria-hidden="true" />
+            <a
+              href={`tel:${contact.phones[0].replace(/\s/g, "")}`}
+              className="inline-flex items-center gap-2 transition-colors hover:text-white"
+            >
+              <Phone className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+              {contact.phones.join(" / ")}
+            </a>
+          </div>
+
+          <div className="inline-flex items-center gap-3 font-medium uppercase tracking-[0.08em]">
             <span className="inline-flex items-center gap-2">
               <MapPin className="h-3.5 w-3.5" strokeWidth={2} />
               Mumbai
