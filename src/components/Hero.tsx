@@ -23,9 +23,10 @@ export function Hero() {
 
       <div className="mx-auto flex min-h-[92vh] max-w-7xl flex-col justify-end px-6 pb-20 pt-32 sm:justify-center lg:px-10">
         <div className="max-w-3xl">
-          <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E65100]">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E65100]">
             <span className="h-1.5 w-1.5 bg-[#E65100]" />
             <span>JMV ENGINEERING INFRA</span>
+            <span className="rounded bg-white/10 px-2 py-0.5 text-[9px] text-white/90">GST VERIFIED • EST. 2019</span>
           </div>
 
           <h1 className="mt-6 text-[2.6rem] font-extrabold leading-[0.96] tracking-[-0.05em] text-white sm:text-6xl lg:text-[5.2rem]">
@@ -34,8 +35,7 @@ export function Hero() {
           </h1>
 
           <p className="mt-7 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
-            Engineering, construction and turnkey infrastructure solutions built around quality,
-            safety and dependable execution.
+            Civil construction, membrane waterproofing, industrial RCC designing, structural repair audits, and high-durability wall painting across Mumbai & Gujarat.
           </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">

@@ -14,13 +14,10 @@ export function About() {
             </h2>
             <div className="mt-8 space-y-5 text-base leading-8 text-jmv-charcoal/70">
               <p>
-                JMV Engineering Infra delivers dependable construction and infrastructure outcomes
-                through disciplined planning, rigorous site execution, and a practical understanding
-                of what modern projects demand.
+                Established in 2019, <strong>Jai Maa Vindhyavasini Engineering Infra</strong> (JMV Infra) is a GST-verified partnership firm providing comprehensive civil engineering, turnkey building construction, membrane waterproofing, industrial RCC design, structural repair audits, and protective industrial wall coatings across Mumbai, Maharashtra and Ahmedabad, Gujarat.
               </p>
               <p>
-                From public roads and civic works to turnkey infrastructure packages, we work with a
-                strong focus on safety, integrity, quality control, and long-term performance.
+                From residential and commercial superstructures to complex terrace waterproofing, structural retrofitting, and factory surface finishing, we execute projects with a strong focus on IS-code safety compliance, engineering integrity, and long-term durability.
               </p>
             </div>
             <div className="mt-10 h-px w-28 bg-jmv-orange" aria-hidden="true" />
