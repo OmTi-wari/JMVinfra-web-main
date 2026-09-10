@@ -1,9 +1,8 @@
-import { ArrowRight } from "lucide-react";
+import { Check, CheckCircle2, ChevronRight, Layers } from "lucide-react";
 import { Link, useParams } from "@tanstack/react-router";
 
-import { PageLayout } from "@/components/PageLayout";
+import { ServiceCard } from "@/components/ServiceCard";
 import { servicesData } from "@/data/servicesData";
-import { projectsData } from "@/data/projectsData";
 
 export default function ServiceDetailPage() {
   const { slug } = useParams({ from: "/services/$slug" });
@@ -11,274 +10,255 @@ export default function ServiceDetailPage() {
 
   if (!service) {
     return (
-      <PageLayout
-        eyebrow="Service unavailable"
-        title="Service Not Found"
-        description={`The requested service slug "${slug}" does not match any current service in our portfolio.`}
-      >
-        <div className="border border-[#E5E7EB] bg-white p-8">
-          <p className="text-sm text-[#18181B]/75">
-            Attempted slug: <span className="font-semibold text-[#2C1D11]">{slug}</span>
+      <div className="min-h-[70vh] bg-[#FAFAFA] px-6 py-24 lg:px-10">
+        <div className="mx-auto max-w-2xl rounded-2xl border border-neutral-200 bg-white p-10 text-center shadow-lg">
+          <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#E65100]">
+            Vertical Undefined
+          </span>
+          <h1 className="mt-3 text-3xl font-extrabold text-[#271E18]">
+            Service Not Found
+          </h1>
+          <p className="mt-4 text-sm text-neutral-600">
+            The requested service slug <code className="rounded bg-neutral-100 px-2 py-1 font-mono text-[#E65100]">{slug}</code> is not cataloged in our engineering verticals.
           </p>
-          <div className="mt-6">
+          <div className="mt-8">
             <Link
               to="/services"
-              className="inline-flex items-center border border-[#2C1D11] bg-[#FAFAFA] px-5 py-3 text-sm font-semibold text-[#2C1D11] transition hover:border-[#E65100] hover:text-[#E65100]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#E65100] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-[#271E18]"
             >
-              ← Back to All Services
+              <span>← Back to All Services</span>
             </Link>
           </div>
         </div>
-      </PageLayout>
+      </div>
     );
   }
 
-  const otherServices = servicesData.filter((item) => item.id !== service.id).slice(0, 3);
+  const otherServices = servicesData
+    .filter((item) => item.id !== service.id && item.slug !== service.slug)
+    .slice(0, 3);
 
   return (
-    <>
-      <section className="relative isolate overflow-hidden bg-[#2C1D11] py-24 text-white lg:py-32">
-        <img src={service.heroImage} alt={service.title} className="absolute inset-0 -z-20 h-full w-full object-cover opacity-30" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#2C1D11] via-[#2C1D11]/95 to-[#2C1D11]/80" />
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <nav className="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/70">
-            <Link to="/" className="transition hover:text-white">Home</Link>
-            <span>/</span>
-            <Link to="/services" className="transition hover:text-white">Services</Link>
-            <span>/</span>
-            <span className="text-white">{service.title}</span>
-          </nav>
+    <div className="bg-white text-[#18181B]">
+      {/* =========================================================================
+          SECTION 1: ABOUT (Reference Screenshot 1)
+          Multi-photo mosaic collage on the left, editorial story + 4 application pills on the right
+         ========================================================================= */}
+      <section className="mx-auto max-w-7xl px-6 py-12 lg:px-10 lg:py-16">
+        {/* Subtle Breadcrumbs */}
+        <nav className="mb-8 flex items-center gap-2 text-xs font-mono tracking-wider text-neutral-500">
+          <Link to="/" className="transition hover:text-[#E65100]">HOME</Link>
+          <ChevronRight className="h-3 w-3 text-neutral-400" />
+          <Link to="/services" className="transition hover:text-[#E65100]">SERVICES</Link>
+          <ChevronRight className="h-3 w-3 text-neutral-400" />
+          <span className="text-[#E65100] font-bold uppercase">{service.shortTitle ?? service.title}</span>
+        </nav>
 
-          <div className="mt-10 grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
-            <div className="max-w-4xl">
-              <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E65100]">
-                <span className="h-1.5 w-1.5 bg-[#E65100]" />
-                <span>{service.eyebrow}</span>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14 items-start">
+          {/* Left Column: 4-Photo Collage Mosaic (5 Cols) */}
+          <div className="lg:col-span-5 grid grid-cols-2 gap-3">
+            <div className="space-y-3">
+              <div className="overflow-hidden rounded-xl border border-neutral-200/80 shadow-sm">
+                <img
+                  src={service.collageImages[0]}
+                  alt={`${service.title} execution on site`}
+                  className="h-44 w-full object-cover transition-transform duration-300 hover:scale-105"
+                />
               </div>
-              <h1 className="mt-5 text-5xl font-extrabold leading-none tracking-[-0.05em] text-white md:text-6xl xl:text-7xl">
-                {service.title}
-              </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-white/75">{service.overview}</p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link to="/contact" className="inline-flex items-center border border-[#E65100] bg-[#E65100] px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-white hover:text-[#2C1D11]">
-                  Enquire now
-                </Link>
-                <Link to="/services" className="inline-flex items-center border border-white/20 bg-white/5 px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-white/10">
-                  View all services
-                </Link>
+              <div className="overflow-hidden rounded-xl border border-neutral-200/80 shadow-sm">
+                <img
+                  src={service.collageImages[1]}
+                  alt={`${service.title} machinery`}
+                  className="h-56 w-full object-cover transition-transform duration-300 hover:scale-105"
+                />
               </div>
             </div>
-
-            <div className="border border-white/15 bg-white/5 p-6 backdrop-blur-sm">
-              <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E65100]">
-                <span className="h-1.5 w-1.5 bg-[#E65100]" />
-                <span>Service overview</span>
+            <div className="space-y-3 pt-4">
+              <div className="overflow-hidden rounded-xl border border-neutral-200/80 shadow-sm">
+                <img
+                  src={service.collageImages[2]}
+                  alt={`${service.title} construction team`}
+                  className="h-56 w-full object-cover transition-transform duration-300 hover:scale-105"
+                />
               </div>
-              <dl className="mt-6 space-y-4 text-sm">
-                <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                  <dt className="text-white/60">Category</dt>
-                  <dd className="font-medium text-white">{service.category ?? "Infrastructure"}</dd>
+              <div className="overflow-hidden rounded-xl border border-neutral-200/80 shadow-sm">
+                <img
+                  src={service.collageImages[3]}
+                  alt={`${service.title} finished work`}
+                  className="h-44 w-full object-cover transition-transform duration-300 hover:scale-105"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Editorial Title, Story, and 4 Application Pills (7 Cols) */}
+          <div className="lg:col-span-7">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#271E18] tracking-tight leading-tight">
+              {service.aboutTitle ?? `${service.title} in India`}
+            </h1>
+
+            {/* Editorial Story (3-4 readable paragraphs) */}
+            <div className="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-neutral-700">
+              {service.aboutStory.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
+
+            {/* 2x2 Application Pills (Screenshot 1 matching) */}
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              {service.applications.map((app) => (
+                <div
+                  key={app}
+                  className="flex items-center gap-3 rounded-xl border border-neutral-200/80 bg-[#F8F6F2] p-3.5 transition-colors hover:bg-[#F2EFE9]"
+                >
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#271E18] text-white shadow-xs">
+                    <Check className="h-3.5 w-3.5" strokeWidth={3} />
+                  </span>
+                  <span className="text-xs sm:text-sm font-bold text-[#271E18]">
+                    {app}
+                  </span>
                 </div>
-                <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                  <dt className="text-white/60">Delivery</dt>
-                  <dd className="font-medium text-white">Turnkey execution</dd>
-                </div>
-                <div className="flex items-center justify-between pb-1">
-                  <dt className="text-white/60">Focus</dt>
-                  <dd className="font-medium text-white">Project certainty</dd>
-                </div>
-              </dl>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
-        <div className="mb-8">
-          <Link
-            to="/services"
-            className="inline-flex items-center gap-2 border border-[#E5E7EB] bg-white px-4 py-2.5 text-sm font-semibold text-[#2C1D11] transition hover:border-[#E65100] hover:text-[#E65100]"
-          >
-            ← Back to All Services
-          </Link>
-        </div>
+      {/* =========================================================================
+          SECTION 2: WHY IT FAILS vs. WHY CHOOSE JMV (Reference Screenshot 3)
+          Two-column side-by-side layout detailing root causes & trust checkmarks
+         ========================================================================= */}
+      <section className="border-t border-neutral-200/80 bg-white py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-start">
+            {/* Left Column: Why Projects Fail */}
+            <div className="lg:border-r lg:border-neutral-200/80 lg:pr-12">
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#E65100]">
+                IMPORTANT
+              </span>
+              <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#271E18] leading-snug">
+                {service.whyItFails.title}
+              </h2>
+              <div className="mt-3 mb-6 h-[2px] w-12 bg-[#E65100]" />
 
-        <section className="mb-20 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="border border-[#E5E7EB] bg-white p-6 md:p-8">
-            <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E65100]">
-              <span className="h-1.5 w-1.5 bg-[#E65100]" />
-              <span>Scope & technical specification</span>
-            </div>
-
-            <ul className="mt-6">
-              {service.scopeOfWork.map((item, index) => (
-                <li key={item} className="grid grid-cols-[auto_1fr] gap-4 border-t border-[#E5E7EB] py-4 first:border-t-0 first:pt-0">
-                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#E65100]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div className="border-l border-[#E5E7EB] pl-4">
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2C1D11]/60">
-                      Technical scope
-                    </p>
-                    <p className="mt-2 text-base leading-7 text-[#18181B]/80">{item}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="border border-[#2C1D11] bg-[#2C1D11] p-6 text-white md:p-8">
-            <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E65100]">
-              <span className="h-1.5 w-1.5 bg-[#E65100]" />
-              <span>Key capabilities</span>
-            </div>
-            <ul className="mt-6 space-y-5">
-              {service.keyCapabilities.map((item, index) => (
-                <li key={item} className="flex items-start gap-3 border-l border-white/15 pl-3">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#E65100]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-sm leading-6 text-white/80">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section className="mb-20 grid gap-6 lg:grid-cols-2">
-          <div className="border border-[#E5E7EB] bg-[#FAFAFA] p-6 md:p-8">
-            <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E65100]">
-              <span className="h-1.5 w-1.5 bg-[#E65100]" />
-              <span>Quality standards</span>
-            </div>
-            <div className="mt-6 grid gap-4">
-              {service.qualityStandards.map((standard, index) => (
-                <div key={standard} className="border-l border-[#E5E7EB] pl-4">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#2C1D11]/60">
-                    0{index + 1}
-                  </p>
-                  <p className="mt-2 text-sm leading-7 text-[#18181B]/80">{standard}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="border border-[#E5E7EB] bg-white p-6 md:p-8">
-            <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E65100]">
-              <span className="h-1.5 w-1.5 bg-[#E65100]" />
-              <span>Equipment deployed</span>
-            </div>
-            <div className="mt-6 grid gap-4">
-              {service.equipmentDeployed.map((item, index) => (
-                <div key={item} className="flex items-start gap-3 border-l border-[#E5E7EB] pl-4">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#E65100]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-sm leading-7 text-[#18181B]/80">{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {service.processSteps && service.processSteps.length > 0 ? (
-          <section className="mb-20">
-            <div className="mb-6 flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E65100]">
-              <span className="h-1.5 w-1.5 bg-[#E65100]" />
-              <span>Delivery sequence</span>
-            </div>
-
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
-              {service.processSteps.map((step) => (
-                <div key={step.step} className="border border-[#E5E7EB] bg-white p-5">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#E65100]">
-                    Step {String(step.step).padStart(2, "0")}
-                  </div>
-                  <h3 className="mt-4 text-xl font-bold text-[#2C1D11]">{step.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-[#18181B]/75">{step.description}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-        ) : null}
-
-        {projectsData.length > 0 ? (
-          <section className="mb-20">
-            <div className="mb-6 flex items-center justify-between gap-4">
-              <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E65100]">
-                <span className="h-1.5 w-1.5 bg-[#E65100]" />
-                <span>Executed projects</span>
+              <div className="space-y-4 text-sm sm:text-base leading-relaxed text-neutral-700">
+                {service.whyItFails.paragraphs.map((p, idx) => (
+                  <p key={idx}>{p}</p>
+                ))}
               </div>
-              <Link to="/projects" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#2C1D11] hover:text-[#E65100]">
-                View all projects
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-3">
-              {projectsData.slice(0, 3).map((project) => (
-                <Link
-                  key={project.slug}
-                  to="/projects"
-                  className="group border border-[#E5E7EB] bg-white p-6 transition hover:-translate-y-1 hover:border-[#E65100]"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#E65100]">
-                      <span className="h-1.5 w-1.5 bg-[#E65100]" />
-                      <span>{project.category}</span>
-                    </div>
-                    <span className="inline-flex items-center rounded-full bg-[#FAFAFA] px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#E65100]">
-                      {project.status}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 text-2xl font-bold text-[#2C1D11]">{project.title}</h3>
-                  <p className="mt-2 text-xs text-[#18181B]/60">{project.location} • {project.year}</p>
-                  <p className="mt-4 text-sm leading-7 text-[#18181B]/75">{project.summary}</p>
-                  <div className="mt-6 flex items-center justify-between border-t border-[#E5E7EB] pt-4">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2C1D11]">Learn more</span>
-                    <ArrowRight className="h-4 w-4 text-[#E65100] transition-transform duration-300 group-hover:translate-x-0.5" />
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
-        ) : null}
+            {/* Right Column: Why Choose JMV for Service in India */}
+            <div className="lg:pl-4">
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-neutral-400">
+                WHY JMV INFRA
+              </span>
+              <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#271E18] leading-snug">
+                {service.whyChooseJmv.title}
+              </h2>
+              <div className="mt-3 mb-6 h-[2px] w-12 bg-[#271E18]" />
 
-        <section className="mb-20">
-          <div className="mb-6 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E65100]">
-              <span className="h-1.5 w-1.5 bg-[#E65100]" />
-              <span>Related services</span>
+              <div className="space-y-4 text-sm sm:text-base leading-relaxed text-neutral-700">
+                {service.whyChooseJmv.paragraphs.map((p, idx) => (
+                  <p key={idx}>{p}</p>
+                ))}
+              </div>
+
+              {/* 2x2 Trust Checkmark Badges */}
+              <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-4 border-t border-neutral-100">
+                {service.whyChooseJmv.badges.map((badge) => (
+                  <div key={badge} className="flex items-center gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 text-[#E65100] shrink-0" />
+                    <span className="text-xs sm:text-sm font-bold text-[#271E18]">{badge}</span>
+                  </div>
+                ))}
+              </div>
             </div>
-            <Link to="/services" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#2C1D11] hover:text-[#E65100]">
-              View all services
-              <ArrowRight className="h-3.5 w-3.5" />
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          SECTION 3: OUR SOLUTIONS (Reference Screenshot 2)
+          Centered title + solutions card grid with real site photography
+         ========================================================================= */}
+      <section className="border-t border-neutral-200/80 bg-[#FAFAFA] py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          {/* Centered Header */}
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-[#E65100]">
+              OUR SOLUTIONS
+            </span>
+            <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#271E18] leading-tight">
+              {service.solutionsHeadline}
+            </h2>
+            <div className="mx-auto mt-4 mb-4 h-[2px] w-14 bg-[#E65100]" />
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-neutral-600">
+              {service.solutionsSubtext}
+            </p>
+          </div>
+
+          {/* Solution Cards Grid */}
+          <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {service.solutions.map((solution) => (
+              <div
+                key={solution.title}
+                className="group flex flex-col overflow-hidden rounded-xl border border-neutral-200/90 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-[#E65100]/40"
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-100">
+                  <img
+                    src={solution.image}
+                    alt={solution.title}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex items-start gap-2">
+                    <Layers className="h-4 w-4 text-[#E65100] shrink-0 mt-1" />
+                    <h3 className="text-base sm:text-lg font-bold text-[#271E18] leading-snug group-hover:text-[#E65100] transition-colors">
+                      {solution.title}
+                    </h3>
+                  </div>
+                  <p className="mt-3 text-xs sm:text-sm leading-relaxed text-neutral-600">
+                    {solution.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          SECTION 4: EXPLORE OTHER SERVICES
+          Light grey background, 3-column responsive card grid
+         ========================================================================= */}
+      <section className="border-t border-neutral-200 bg-[#F4F4F5] py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-[#E65100]">
+                DIVERSE PORTFOLIO
+              </span>
+              <h2 className="mt-2 font-sans text-2xl sm:text-3xl font-extrabold tracking-tight text-[#18181B]">
+                Explore Other Engineering Verticals
+              </h2>
+            </div>
+            <Link
+              to="/services"
+              className="text-xs font-bold uppercase tracking-wider text-[#E65100] hover:text-[#271E18] transition-colors"
+            >
+              View All 14 Verticals →
             </Link>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
-            {otherServices.map((item) => (
-              <Link
-                key={item.id}
-                to="/services/$slug"
-                params={{ slug: item.slug ?? item.id }}
-                className="group border border-[#E5E7EB] bg-white p-6 transition hover:-translate-y-1 hover:border-[#E65100]"
-              >
-                <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#E65100]">
-                  <span className="h-1.5 w-1.5 bg-[#E65100]" />
-                  <span>{item.eyebrow}</span>
-                </div>
-                <h3 className="mt-4 text-2xl font-bold text-[#2C1D11]">{item.title}</h3>
-                <p className="mt-4 text-sm leading-7 text-[#18181B]/75">{item.shortDescription}</p>
-                <div className="mt-6 flex items-center justify-between border-t border-[#E5E7EB] pt-4">
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2C1D11]">Explore</span>
-                  <ArrowRight className="h-4 w-4 text-[#E65100] transition-transform duration-300 group-hover:translate-x-0.5" />
-                </div>
-              </Link>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {otherServices.map((other) => (
+              <ServiceCard key={other.slug} service={other} />
             ))}
           </div>
-        </section>
-      </div>
-    </>
+        </div>
+      </section>
+    </div>
   );
 }

@@ -1,41 +1,106 @@
-import aboutImage from "@/assets/about.jpg";
+import luxuryOfficeImage from "@/assets/luxury-office.jpg";
 import { Reveal } from "@/components/Reveal";
 
 export function About() {
-  return (
-    <section id="about" className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
-      <div className="grid items-center gap-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-20">
-        <Reveal>
-          <div className="max-w-xl">
-            <p className="eyebrow text-jmv-orange">Who we are</p>
-            <h2 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-[-0.04em] text-jmv-brown md:text-[3.2rem]">
-              Engineering ideas
-              <span className="block">into built reality.</span>
-            </h2>
-            <div className="mt-8 space-y-5 text-base leading-8 text-jmv-charcoal/70">
-              <p>
-                Established in 2019, <strong>Jai Maa Vindhyavasini Engineering Infra</strong> (JMV Infra) is a GST-verified partnership firm providing comprehensive civil engineering, turnkey building construction, membrane waterproofing, industrial RCC design, structural repair audits, and protective industrial wall coatings across Mumbai, Maharashtra and Ahmedabad, Gujarat.
-              </p>
-              <p>
-                From residential and commercial superstructures to complex terrace waterproofing, structural retrofitting, and factory surface finishing, we execute projects with a strong focus on IS-code safety compliance, engineering integrity, and long-term durability.
-              </p>
-            </div>
-            <div className="mt-10 h-px w-28 bg-jmv-orange" aria-hidden="true" />
-          </div>
-        </Reveal>
+  const metrics = [
+    { value: "45+", label: "Completed Projects", detail: "Verified public & private works" },
+    { value: "1.2M+", label: "Infrastructure Footprint", detail: "Square feet engineered" },
+    { value: "2", label: "Core Regional Hubs", detail: "Mumbai HQ & Ahmedabad Hub" },
+    { value: "100%", label: "Quality & Safety Compliance", detail: "Strict IS-Code zero-harm culture" },
+  ];
 
-        <Reveal delay={120} className="relative">
-          <div className="relative overflow-hidden border border-jmv-orange/25 bg-white p-3 shadow-soft">
-            <img
-              src={aboutImage}
-              alt="Infrastructure construction site with structural steel and concrete support"
-              width={1200}
-              height={1408}
-              loading="lazy"
-              className="aspect-[4/5] w-full object-cover"
-            />
-            <div aria-hidden="true" className="absolute inset-4 border border-jmv-orange/50" />
-            <div aria-hidden="true" className="absolute -bottom-5 -left-5 hidden h-20 w-20 border-b-2 border-l-2 border-jmv-orange sm:block" />
+  return (
+    <section id="about" className="border-b border-[#E5E7EB] bg-white py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+          {/* Left Column: High-Impact Site Photo with Thin Orange Corner Bracket Lines */}
+          <Reveal className="lg:col-span-5">
+            <div className="relative p-3">
+              {/* Corner Bracket Lines */}
+              <div
+                aria-hidden="true"
+                className="absolute -top-1 -left-1 h-8 w-8 border-t-2 border-l-2 border-[#E65100]"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute -top-1 -right-1 h-8 w-8 border-t-2 border-r-2 border-[#E65100]"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-1 -left-1 h-8 w-8 border-b-2 border-l-2 border-[#E65100]"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-1 -right-1 h-8 w-8 border-b-2 border-r-2 border-[#E65100]"
+              />
+
+              {/* Photo Container */}
+              <div className="relative overflow-hidden border border-[#E5E7EB] bg-[#271E18] shadow-lg">
+                <img
+                  src={luxuryOfficeImage}
+                  alt="JMV Infra Executive Engineering & Corporate Operations Office"
+                  width={1200}
+                  height={1408}
+                  loading="lazy"
+                  className="aspect-[4/5] w-full object-cover transition-transform duration-700 hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 border border-white/20 bg-black/60 p-3 backdrop-blur-sm">
+                  <span className="font-mono text-[9px] uppercase tracking-widest text-[#E65100]">
+                    CORPORATE OPERATIONS
+                  </span>
+                  <p className="font-mono text-xs font-semibold text-white">
+                    Executive Engineering & Regional HQ
+                  </p>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Right Column: Narrative Block */}
+          <Reveal delay={120} className="lg:col-span-7">
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E65100]">
+                <span className="h-1.5 w-1.5 bg-[#E65100]" />
+                <span>ABOUT THE COMPANY</span>
+              </div>
+
+              <h2 className="mt-4 font-mono text-3xl font-black uppercase leading-[1.08] tracking-tight text-[#18181B] sm:text-4xl lg:text-[2.75rem]">
+                Engineering Ideas
+                <span className="block text-[#E65100]">Into Built Reality.</span>
+              </h2>
+
+              <div className="mt-6 space-y-4 text-sm leading-7 text-neutral-600 sm:text-base">
+                <p>
+                  Established in 2019, <strong>Jai Maa Vindhyavasini Engineering Infra</strong> (JMV Infra) is a GST-verified engineering and construction partnership firm delivering comprehensive civil, transport, and municipal infrastructure across Western and Central India.
+                </p>
+                <p>
+                  Guided by qualified civil engineering leadership, we execute heavy municipal storm water drain (SWD) corridors, arterial road widening, structural steel foot overbridges (FOB), and turnkey institutional campuses. Our multi-disciplinary capability bridges rigorous IS-code compliance with rapid on-site mobilization.
+                </p>
+              </div>
+
+              {/* Subtle Hairline Line Accent */}
+              <div className="mt-8 h-px w-24 bg-[#E65100]" aria-hidden="true" />
+            </div>
+          </Reveal>
+        </div>
+
+        {/* Live Counter Strip: 4 Prominent Metrics */}
+        <Reveal delay={200}>
+          <div className="mt-16 grid grid-cols-2 gap-4 border-y border-[#E5E7EB] bg-[#FAFAFA] py-8 md:grid-cols-4 md:divide-x md:divide-[#E5E7EB]">
+            {metrics.map((m, idx) => (
+              <div key={m.label} className={`px-4 sm:px-6 ${idx > 0 ? "max-md:border-t max-md:border-[#E5E7EB] max-md:pt-4" : ""}`}>
+                <div className="font-mono text-3xl font-black tracking-tight text-[#18181B] sm:text-4xl lg:text-5xl">
+                  <span className="text-[#E65100]">{m.value}</span>
+                </div>
+                <div className="mt-2 font-sans text-xs font-bold uppercase tracking-wider text-[#18181B]">
+                  {m.label}
+                </div>
+                <div className="mt-1 text-[11px] text-neutral-500">
+                  {m.detail}
+                </div>
+              </div>
+            ))}
           </div>
         </Reveal>
       </div>

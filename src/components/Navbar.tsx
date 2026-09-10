@@ -1,21 +1,29 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { ChevronDown, Mail, MapPin, Menu, Phone, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowRight, ChevronDown, Mail, MapPin, Menu, Phone, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 import jmvLogo from "@/assets/jmv-logo.jpg";
 import { company, contact, navLinks } from "@/data/site";
 import { cn } from "@/lib/utils";
 
-const businessServices = [
-  { label: "Road Construction", to: "/services/road-construction" },
-  { label: "Airport EPC", to: "/services/airport-epc" },
-  { label: "Railway Projects", to: "/services/railway-projects" },
-  { label: "MMRD", to: "/services/mmrd" },
-  { label: "PWD", to: "/services/pwd-projects" },
-  { label: "BMC", to: "/services/bmc-projects" },
-  { label: "AMC", to: "/services/amc-projects" },
-  { label: "School Projects", to: "/services/school-projects" },
-  { label: "Turnkey Solutions", to: "/services/turnkey-solutions" },
+const constructionBuildingServices = [
+  { label: "Industrial Construction", to: "/services/industrial-construction", sub: "Plants, PEB sheds & factory civils" },
+  { label: "Railway Infrastructure", to: "/services/railway-projects", sub: "Track corridors & earthworks" },
+  { label: "School & Institutional", to: "/services/school-projects", sub: "Academic campuses & public halls" },
+  { label: "Airport EPC", to: "/services/airport-epc", sub: "Airside bays, taxiways & terminals" },
+  { label: "Cargo & Logistics Hubs", to: "/services/cargo-logistics", sub: "Heavy container yards & CFS" },
+  { label: "BMC Municipal Works", to: "/services/bmc-projects", sub: "Mumbai urban roads & nullahs" },
+  { label: "AMC Municipal Works", to: "/services/amc-projects", sub: "Ahmedabad civic infrastructure" },
+  { label: "MMRDA Regional Infra", to: "/services/mmrd", sub: "Transit links & utility diversions" },
+];
+
+const infraSolutionsServices = [
+  { label: "Platforms & FOBs", to: "/services/platforms-fobs", sub: "Steel girder bridges & skywalks" },
+  { label: "Road & Highway Construction", to: "/services/road-construction", sub: "High-capacity asphalt & concrete" },
+  { label: "SWD & Drainage Networks", to: "/services/swd-drainage", sub: "RCC box culverts & flood control" },
+  { label: "Turnkey EPC Projects", to: "/services/turnkey-solutions", sub: "Single-point design-build delivery" },
+  { label: "RCC Design & Audits", to: "/services/rcc-design-audits", sub: "NDT tests & seismic retrofitting" },
+  { label: "PWD Infrastructure", to: "/services/pwd-projects", sub: "State highways & district roads" },
 ];
 
 const projectLinks = [
@@ -31,15 +39,35 @@ const projectLinks = [
 export function Navbar() {
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<string | null>(null);
+  const lastScrollY = useRef(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      const currentScrollY = window.scrollY;
+      setScrolled(currentScrollY > 12);
+
+      if (open) return;
+
+      if (currentScrollY <= 60) {
+        setHidden(false);
+      } else if (currentScrollY > lastScrollY.current && currentScrollY - lastScrollY.current > 4) {
+        // Scrolling down into the page: slide navbar up off-screen
+        setHidden(true);
+      } else if (currentScrollY < lastScrollY.current && lastScrollY.current - currentScrollY > 4) {
+        // Scrolling back up: reveal navbar
+        setHidden(false);
+      }
+
+      lastScrollY.current = currentScrollY;
+    };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [open]);
 
   const isPathMatch = (path: string) => {
     if (path === "/") return location.pathname === "/";
@@ -63,7 +91,12 @@ export function Navbar() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-transform duration-300 ease-in-out will-change-transform",
+        hidden ? "-translate-y-full" : "translate-y-0",
+      )}
+    >
       <div className="border-b border-white/10 bg-[#2C1D11] text-neutral-300">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2 text-xs tracking-wide md:hidden">
           <a
@@ -143,27 +176,87 @@ export function Navbar() {
                       type="button"
                       suppressHydrationWarning={true}
                       className={cn(
-                        "flex items-center gap-1 text-sm font-medium transition-colors",
+                        "flex items-center gap-1.5 text-sm font-medium transition-colors py-2",
                         active ? "text-[#E65100]" : "text-[#2C1D11]/80 hover:text-[#E65100]",
                       )}
                     >
                       {link.label}
-                      <ChevronDown className="h-4 w-4" strokeWidth={2} />
+                      <ChevronDown className="h-4 w-4 transition-transform duration-200 group-hover:rotate-180" strokeWidth={2} />
                     </button>
-                    <div className="invisible absolute left-0 top-full z-40 mt-3 w-[520px] border border-[#E5E7EB] bg-white p-4 opacity-0 shadow-lift transition-all duration-200 group-hover:visible group-hover:opacity-100">
-                      <div className="grid grid-cols-2 gap-2">
-                        {businessServices.map((item) => (
-                          <Link
-                            key={item.to}
-                            to={item.to}
-                            className={cn(
-                              "border border-transparent px-3 py-2.5 text-sm text-[#18181B] transition-colors hover:border-[#E65100]/30 hover:bg-[#FAFAFA] hover:text-[#E65100]",
-                              isPathMatch(item.to) && "border-[#E65100]/30 bg-[#FAFAFA] text-[#E65100]",
-                            )}
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
+                    
+                    {/* Architectural Flyout Mega-Menu */}
+                    <div className="invisible absolute -left-28 top-full z-50 mt-1 w-[680px] rounded-xl border border-neutral-200/80 bg-white p-6 opacity-0 shadow-2xl transition-all duration-200 group-hover:visible group-hover:opacity-100">
+                      {/* Top 2px JMV Orange accent line */}
+                      <div className="absolute inset-x-0 -top-px h-[2px] rounded-t-xl bg-[#E65100]" />
+
+                      <div className="grid grid-cols-2 gap-6 divide-x divide-neutral-100">
+                        {/* Left Column: Construction & Buildings */}
+                        <div className="pr-4">
+                          <div className="mb-3 flex items-center gap-2">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#E65100]" />
+                            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#E65100]">
+                              Construction & Buildings
+                            </span>
+                          </div>
+                          <div className="space-y-1">
+                            {constructionBuildingServices.map((item) => (
+                              <Link
+                                key={item.to}
+                                to={item.to}
+                                className={cn(
+                                  "group/item flex items-center justify-between rounded-lg px-3 py-2 text-sm text-[#18181B] transition-all duration-150 hover:translate-x-1 hover:bg-orange-50/60 hover:text-[#E65100]",
+                                  isPathMatch(item.to) && "bg-orange-50/80 text-[#E65100] font-semibold",
+                                )}
+                              >
+                                <div className="pr-2">
+                                  <p className="font-medium leading-snug">{item.label}</p>
+                                  <p className="text-[11px] text-neutral-500 group-hover/item:text-neutral-700">{item.sub}</p>
+                                </div>
+                                <ArrowRight className="h-3.5 w-3.5 shrink-0 opacity-0 transition-all duration-150 group-hover/item:opacity-100 group-hover/item:translate-x-0.5 text-[#E65100]" />
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Right Column: Infra & Solutions */}
+                        <div className="pl-6">
+                          <div className="mb-3 flex items-center gap-2">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#E65100]" />
+                            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#E65100]">
+                              Infra & Solutions
+                            </span>
+                          </div>
+                          <div className="space-y-1">
+                            {infraSolutionsServices.map((item) => (
+                              <Link
+                                key={item.to}
+                                to={item.to}
+                                className={cn(
+                                  "group/item flex items-center justify-between rounded-lg px-3 py-2 text-sm text-[#18181B] transition-all duration-150 hover:translate-x-1 hover:bg-orange-50/60 hover:text-[#E65100]",
+                                  isPathMatch(item.to) && "bg-orange-50/80 text-[#E65100] font-semibold",
+                                )}
+                              >
+                                <div className="pr-2">
+                                  <p className="font-medium leading-snug">{item.label}</p>
+                                  <p className="text-[11px] text-neutral-500 group-hover/item:text-neutral-700">{item.sub}</p>
+                                </div>
+                                <ArrowRight className="h-3.5 w-3.5 shrink-0 opacity-0 transition-all duration-150 group-hover/item:opacity-100 group-hover/item:translate-x-0.5 text-[#E65100]" />
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Mega Menu Footer Bar */}
+                      <div className="mt-4 flex items-center justify-between border-t border-neutral-100 pt-3">
+                        <span className="text-[11px] font-medium text-neutral-500">14 Specialized Infrastructure Verticals</span>
+                        <Link
+                          to="/services"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#E65100] hover:underline"
+                        >
+                          <span>View All Verticals</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
                       </div>
                     </div>
                   </div>
@@ -297,20 +390,48 @@ export function Navbar() {
                       />
                     </button>
                     {mobileSection === "services" && (
-                      <div className="space-y-2 pb-2">
-                        {businessServices.map((item) => (
-                          <Link
-                            key={item.to}
-                            to={item.to}
-                            onClick={() => setOpen(false)}
-                            className={cn(
-                              "block rounded-xl px-3 py-2 text-sm text-jmv-charcoal",
-                              isPathMatch(item.to) && "bg-jmv-grey text-jmv-orange",
-                            )}
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
+                      <div className="space-y-4 pb-2 pt-1">
+                        <div>
+                          <p className="px-3 pb-1 font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#E65100]">
+                            Construction & Buildings
+                          </p>
+                          <div className="space-y-1">
+                            {constructionBuildingServices.map((item) => (
+                              <Link
+                                key={item.to}
+                                to={item.to}
+                                onClick={() => setOpen(false)}
+                                className={cn(
+                                  "block rounded-lg px-3 py-2 text-sm text-jmv-charcoal transition-colors hover:bg-orange-50 hover:text-[#E65100]",
+                                  isPathMatch(item.to) && "bg-orange-50 text-[#E65100] font-semibold",
+                                )}
+                              >
+                                {item.label}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div>
+                          <p className="px-3 pb-1 font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#E65100]">
+                            Infra & Solutions
+                          </p>
+                          <div className="space-y-1">
+                            {infraSolutionsServices.map((item) => (
+                              <Link
+                                key={item.to}
+                                to={item.to}
+                                onClick={() => setOpen(false)}
+                                className={cn(
+                                  "block rounded-lg px-3 py-2 text-sm text-jmv-charcoal transition-colors hover:bg-orange-50 hover:text-[#E65100]",
+                                  isPathMatch(item.to) && "bg-orange-50 text-[#E65100] font-semibold",
+                                )}
+                              >
+                                {item.label}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
                       </div>
                     )}
                   </div>
