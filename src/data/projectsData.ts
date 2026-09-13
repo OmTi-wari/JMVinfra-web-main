@@ -13,7 +13,7 @@ export type ProjectSegment =
   | "Educational Inst."
   | "Industrial RCC";
 
-export type ProjectHub = "Mumbai" | "Ahmedabad" | "Delhi NCR" | "Bengaluru";
+export type ProjectHub = "Mumbai" | "Ahmedabad";
 
 export type ProjectItem = {
   slug: string;
@@ -227,54 +227,54 @@ export const projectsData: ProjectItem[] = [
     gallery: ["/src/assets/project-2.jpg", "/src/assets/project-4.jpg"],
   },
   {
-    slug: "delhi-airport-advisory",
-    title: "Delhi NCR Strategic Airport EPC Civil Package",
-    category: "Turnkey Solutions",
-    primaryCategory: "Turnkey Solutions",
-    segment: "Airport & Cargo",
-    authority: "AAI",
-    cityHub: "Delhi NCR",
-    scopeLine: "Civil groundwork planning, runway substructure engineering, and apron drainage optimization.",
+    slug: "gujarat-highway-epc",
+    title: "Gujarat State Highway Widening & Cross-Drainage Package",
+    category: "Infrastructure",
+    primaryCategory: "Infrastructure",
+    segment: "Roads & FOBs",
+    authority: "Gujarat PWD",
+    cityHub: "Ahmedabad",
+    scopeLine: "4-lane state highway expansion, sub-base stabilization, and precast box culvert installation.",
     valueBand: "₹140 Cr+",
     featured: false,
-    serviceSlug: "airport-epc",
-    status: "Ongoing",
-    location: "Delhi NCR",
-    year: "2025",
-    summary: "Specialized civil engineering advisory and turnkey substructure execution for auxiliary airport support buildings, GSE parking aprons, and high-velocity stormwater conduits.",
-    metrics: ["120,000 sq.m Apron Area", "PQC Concrete", "Turnkey Advisory"],
-    client: "National Airport Infrastructure Development Consortium",
-    role: "Civil Engineering & Turnkey Associate",
+    serviceSlug: "road-construction",
+    status: "Upcoming",
+    location: "Ahmedabad - Sanand Industrial Corridor, Gujarat",
+    year: "2026",
+    summary: "Planned multi-lane highway strengthening package engineered to IRC:37 standards, incorporating stabilized subgrade and heavy stormwater cross-drainage.",
+    metrics: ["28 Lane-km Expansion", "IRC:37 Compliant", "Precast Box Culverts"],
+    client: "Roads & Buildings Department, Gujarat",
+    role: "EPC Highway Contractor",
     scopeOfExecution: [
-      "Rigid pavement design analysis utilizing heavy-duty PQC (Pavement Quality Concrete)",
-      "High-capacity sub-surface perforated French drainage networks",
-      "Precast blast deflector barriers and airfield ground lighting utility trunking",
-      "Automated quality assurance monitoring for sub-grade dry lean concrete compaction"
+      "Subgrade lime stabilization and high-density Wet Mix Macadam base compaction",
+      "Dense Bituminous Macadam (DBM) and Bituminous Concrete (BC) wearing courses",
+      "Hydraulic precast box culverts across agricultural drainage channels",
+      "Thermoplastic road marking and high-visibility solar road studs"
     ],
     engineeringChallenges: [
-      "Stringent DGCA aviation safety envelope restrictions during daytime mobilization",
-      "Expansive clay soil condition requiring lime-stabilized subgrade capping"
+      "Executing heavy earthwork along live industrial freight routes",
+      "High salinity subsoil management requiring anti-corrosive concrete additives"
     ],
     gallery: ["/src/assets/project-3.jpg", "/src/assets/project-1.jpg"],
   },
   {
-    slug: "bengaluru-structural-audits",
-    title: "Bengaluru Tech Corridor Structural Diagnostic Audits",
+    slug: "mumbai-metro-structural-audits",
+    title: "Mumbai Urban Transit Structural Diagnostic Audits",
     category: "Consulting & Auditing",
     primaryCategory: "Consulting & Auditing",
     segment: "Industrial RCC",
-    authority: "PWD",
-    cityHub: "Bengaluru",
+    authority: "MMRDA",
+    cityHub: "Mumbai",
     scopeLine: "Non-destructive rebound hammer tests, ultrasonic pulse velocity audits, and retrofitting schematics.",
-    valueBand: "₹18 Cr+",
+    valueBand: "₹24 Cr+",
     featured: false,
     serviceSlug: "turnkey-solutions",
-    status: "Ongoing",
-    location: "Bengaluru, Karnataka",
-    year: "2025",
-    summary: "Comprehensive structural health monitoring, seismic vulnerability analysis, and carbon-fiber retrofitting design for commercial RCC campus superstructures.",
-    metrics: ["32 Structural Blocks", "NDT Ultrasonics", "IS 15988 Compliance"],
-    client: "State Infrastructure & Industrial Development Board",
+    status: "Completed",
+    location: "Mumbai Metropolitan Region, Maharashtra",
+    year: "2024",
+    summary: "Comprehensive structural health monitoring, seismic vulnerability analysis, and carbon-fiber retrofitting design for key transit substructures.",
+    metrics: ["18 Transit Pier Blocks", "NDT Ultrasonics", "IS 15988 Compliance"],
+    client: "Mumbai Metropolitan Region Development Authority",
     role: "Structural Engineering Audit Partner",
     scopeOfExecution: [
       "Core extraction, compressive strength testing, and carbonation depth profiling",
@@ -283,8 +283,8 @@ export const projectsData: ProjectItem[] = [
       "Specification of CFRP composite wrapping and epoxy injection grout schemes"
     ],
     engineeringChallenges: [
-      "Conducting extensive non-destructive diagnostics without disrupting round-the-clock IT campus operations",
-      "Developing micro-retrofitting methodologies for congested basement parking substructures"
+      "Conducting extensive non-destructive diagnostics during limited night windows",
+      "Developing micro-retrofitting methodologies for high-vibration bridge piers"
     ],
     gallery: ["/src/assets/project-4.jpg", "/src/assets/project-2.jpg"],
   },

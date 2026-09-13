@@ -151,19 +151,21 @@ export function Navbar() {
           scrolled ? "bg-[#FAFAFA]/90 backdrop-blur-md" : "bg-[#FAFAFA]",
         )}
       >
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10">
-          <Link to="/" className="group flex items-center gap-3" aria-label={company.legalName}>
+        <div className="mx-auto flex h-20 sm:h-24 max-w-7xl items-center justify-between px-6 lg:px-10">
+          <Link to="/" className="group flex items-center gap-3.5 sm:gap-4" aria-label={company.legalName}>
             <img
               src={jmvLogo}
               alt={`${company.legalName} logo`}
-              className="h-12 w-12 rounded-none border border-[#E5E7EB] object-cover"
+              className="h-14 w-14 sm:h-16 sm:w-16 lg:h-[68px] lg:w-[68px] shrink-0 rounded-full border border-neutral-200/80 bg-white object-contain p-0.5 shadow-sm transition-transform duration-200 group-hover:scale-105"
             />
-            <span className="hidden text-[0.8rem] font-semibold leading-tight tracking-tight text-[#2C1D11] sm:block">
-              Jai Maa Vindhyavasini
-              <span className="block text-[0.7rem] font-medium uppercase tracking-[0.18em] text-[#18181B]/60">
+            <div className="flex flex-col justify-center">
+              <span className="text-base sm:text-lg lg:text-[1.35rem] font-black leading-tight tracking-tight text-[#2C1D11] transition-colors group-hover:text-[#E65100]">
+                Jai Maa Vindhyavasini
+              </span>
+              <span className="text-[10px] sm:text-[11px] lg:text-xs font-bold uppercase tracking-[0.24em] text-[#E65100]">
                 Engineering Infra
               </span>
-            </span>
+            </div>
           </Link>
 
           <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary navigation">
@@ -204,8 +206,8 @@ export function Navbar() {
                                 key={item.to}
                                 to={item.to}
                                 className={cn(
-                                  "group/item flex items-center justify-between rounded-lg px-3 py-2 text-sm text-[#18181B] transition-all duration-150 hover:translate-x-1 hover:bg-orange-50/60 hover:text-[#E65100]",
-                                  isPathMatch(item.to) && "bg-orange-50/80 text-[#E65100] font-semibold",
+                                   "group/item flex items-center justify-between rounded-lg px-3 py-2 text-sm text-[#18181B] transition-all duration-150 hover:translate-x-1 hover:bg-orange-50/60 hover:text-[#E65100]",
+                                   isPathMatch(item.to) && "bg-orange-50/80 text-[#E65100] font-semibold",
                                 )}
                               >
                                 <div className="pr-2">
@@ -232,8 +234,8 @@ export function Navbar() {
                                 key={item.to}
                                 to={item.to}
                                 className={cn(
-                                  "group/item flex items-center justify-between rounded-lg px-3 py-2 text-sm text-[#18181B] transition-all duration-150 hover:translate-x-1 hover:bg-orange-50/60 hover:text-[#E65100]",
-                                  isPathMatch(item.to) && "bg-orange-50/80 text-[#E65100] font-semibold",
+                                   "group/item flex items-center justify-between rounded-lg px-3 py-2 text-sm text-[#18181B] transition-all duration-150 hover:translate-x-1 hover:bg-orange-50/60 hover:text-[#E65100]",
+                                   isPathMatch(item.to) && "bg-orange-50/80 text-[#E65100] font-semibold",
                                 )}
                               >
                                 <div className="pr-2">
@@ -263,42 +265,40 @@ export function Navbar() {
                 );
               }
 
-              if (link.label === "Projects") {
+              if (link.label === "Projects" || link.label === "Portfolio") {
                 const active = isPathMatch(link.href);
                 return (
                   <div key={link.href} className="group relative">
-                    <button
-                      type="button"
-                      suppressHydrationWarning={true}
+                    <Link
+                      to="/projects"
                       className={cn(
-                        "flex items-center gap-1 text-sm font-medium transition-colors",
+                        "flex items-center gap-1.5 text-sm font-medium transition-colors py-2",
                         active ? "text-[#E65100]" : "text-[#2C1D11]/80 hover:text-[#E65100]",
                       )}
                     >
                       {link.label}
-                      <ChevronDown className="h-4 w-4" strokeWidth={2} />
-                    </button>
-                    <div className="invisible absolute left-0 top-full z-40 mt-3 w-[300px] border border-[#E5E7EB] bg-white p-4 opacity-0 shadow-lift transition-all duration-200 group-hover:visible group-hover:opacity-100">
-                      <div className="space-y-2">
-                        {projectLinks.map((item) => (
-                          <Link
-                            key={item.label}
-                            to={item.to}
-                            search={item.search}
-                            className={cn(
-                              "block border border-transparent px-3 py-2 text-sm text-[#18181B] transition-colors hover:border-[#E65100]/30 hover:bg-[#FAFAFA] hover:text-[#E65100]",
-                              ((location.pathname === "/projects" &&
-                                (item.search as { filter?: string; category?: string }).filter ===
-                                  (location.search?.filter ?? "")) ||
-                                (item.search as { filter?: string; category?: string }).category ===
-                                  (location.search?.category ?? "")) &&
-                                "border-[#E65100]/30 bg-[#FAFAFA] text-[#E65100]",
-                            )}
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
-                      </div>
+                      <ChevronDown className="h-4 w-4 transition-transform duration-200 group-hover:rotate-180" strokeWidth={2} />
+                    </Link>
+                    <div className="invisible absolute -left-4 top-full z-40 mt-1 w-[220px] rounded-lg border border-neutral-200/90 bg-white py-1.5 px-1 opacity-0 shadow-lg transition-all duration-150 group-hover:visible group-hover:opacity-100">
+                      <div className="absolute inset-x-0 -top-px h-[2px] rounded-t-lg bg-[#E65100]" />
+                      <a
+                        href="/projects#completed-projects"
+                        className="block rounded-md px-3.5 py-2.5 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-50 hover:text-[#E65100]"
+                      >
+                        Completed Projects
+                      </a>
+                      <a
+                        href="/projects#pan-india-map"
+                        className="block rounded-md px-3.5 py-2.5 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-50 hover:text-[#E65100]"
+                      >
+                        Operational Footprints
+                      </a>
+                      <a
+                        href="/projects#upcoming-projects"
+                        className="block rounded-md px-3.5 py-2.5 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-50 hover:text-[#E65100]"
+                      >
+                        Upcoming Projects
+                      </a>
                     </div>
                   </div>
                 );
@@ -343,15 +343,20 @@ export function Navbar() {
       >
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between border-b border-border px-6 py-5">
-            <Link to="/" onClick={() => setOpen(false)} className="flex items-center gap-3">
+            <Link to="/" onClick={() => setOpen(false)} className="flex items-center gap-3.5">
               <img
                 src={jmvLogo}
                 alt={`${company.legalName} logo`}
-                className="h-11 w-11 rounded-full object-cover"
+                className="h-14 w-14 shrink-0 rounded-full border border-neutral-200/80 bg-white object-contain p-0.5 shadow-sm"
               />
-              <span className="text-left text-sm font-semibold text-jmv-brown">
-                Jai Maa Vindhyavasini
-              </span>
+              <div className="flex flex-col">
+                <span className="text-base font-bold leading-tight text-jmv-brown">
+                  Jai Maa Vindhyavasini
+                </span>
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E65100]">
+                  Engineering Infra
+                </span>
+              </div>
             </Link>
             <button
               type="button"
@@ -438,7 +443,7 @@ export function Navbar() {
                 );
               }
 
-              if (link.label === "Projects") {
+              if (link.label === "Projects" || link.label === "Portfolio") {
                 return (
                   <div key={link.href} className="border-b border-border pb-3">
                     <button
@@ -458,26 +463,28 @@ export function Navbar() {
                       />
                     </button>
                     {mobileSection === "projects" && (
-                      <div className="space-y-2 pb-2">
-                        {projectLinks.map((item) => (
-                          <Link
-                            key={item.label}
-                            to={item.to}
-                            search={item.search}
-                            onClick={() => setOpen(false)}
-                            className={cn(
-                              "block rounded-xl px-3 py-2 text-sm text-jmv-charcoal",
-                              ((location.pathname === "/projects" &&
-                                (item.search as { filter?: string; category?: string }).filter ===
-                                  (location.search?.filter ?? "")) ||
-                                (item.search as { filter?: string; category?: string }).category ===
-                                  (location.search?.category ?? "")) &&
-                                "bg-jmv-grey text-jmv-orange",
-                            )}
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
+                      <div className="space-y-1 pb-2 pl-2">
+                        <a
+                          href="/projects#completed-projects"
+                          onClick={() => setOpen(false)}
+                          className="block rounded-lg px-3 py-2 text-sm font-medium text-neutral-800 hover:bg-orange-50 hover:text-[#E65100]"
+                        >
+                          Completed Projects
+                        </a>
+                        <a
+                          href="/projects#pan-india-map"
+                          onClick={() => setOpen(false)}
+                          className="block rounded-lg px-3 py-2 text-sm font-medium text-neutral-800 hover:bg-orange-50 hover:text-[#E65100]"
+                        >
+                          Operational Footprints
+                        </a>
+                        <a
+                          href="/projects#upcoming-projects"
+                          onClick={() => setOpen(false)}
+                          className="block rounded-lg px-3 py-2 text-sm font-medium text-neutral-800 hover:bg-orange-50 hover:text-[#E65100]"
+                        >
+                          Upcoming Projects
+                        </a>
                       </div>
                     )}
                   </div>
