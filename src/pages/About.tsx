@@ -417,20 +417,20 @@ export default function AboutPage() {
 
         <div className="grid gap-5 md:grid-cols-3">
           {leadershipMembers.map((member) => (
-            <motion.article key={member.name} {...fadeUp} className="border border-neutral-200 bg-white hover:-translate-y-1 transition-transform">
+            <motion.article key={member.name} {...fadeUp} className="flex flex-col border border-neutral-200 bg-white hover:-translate-y-1 transition-transform">
               <div className="overflow-hidden border-b border-neutral-200 bg-[#F3F4F6]">
                 <img
                   src={member.image}
                   alt={member.name}
-                  className="h-72 w-full object-cover transition duration-500 hover:scale-105"
+                  className="h-80 w-full object-cover object-top transition duration-500 hover:scale-105"
                   loading="lazy"
                 />
               </div>
-              <div className="p-5">
+              <div className="flex flex-1 flex-col p-5">
                 <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#E65100]">
                   {member.designation}
                 </p>
-                <h3 className="mt-3 font-mono text-2xl font-bold uppercase tracking-tight text-[#2C1D11]">
+                <h3 className="mt-2.5 font-mono text-2xl font-bold uppercase tracking-tight text-[#2C1D11] min-h-[3.75rem] flex items-center">
                   {member.name}
                 </h3>
                 <div className="mt-3 border-t border-neutral-200 pt-3">

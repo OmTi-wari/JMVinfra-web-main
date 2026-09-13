@@ -1,5 +1,8 @@
 import santoshImage from "@/assets/santosh.jpeg";
 import pushpaImage from "@/assets/Pushpa.png";
+import pravinImage from "@/assets/pravin.png";
+import prabhakarImage from "@/assets/prabhakar.png";
+import jeevaImage from "@/assets/Jeeva.jpeg";
 
 export interface PartnerProfile {
   name: string;
@@ -38,27 +41,24 @@ export const partnerProfiles: PartnerProfile[] = [
 
 export const leadershipMembers: LeadershipMember[] = [
   {
-    name: "Chief Project Engineer - Infrastructure",
-    designation: "Infrastructure Strategy",
+    name: "Pravin Chamakle",
+    designation: "Chief Project Engineer - Infrastructure",
     credentials: "Project Engineering",
     focus: "Roadways, rail systems, and integrated execution coordination.",
-    image:
-      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=80",
+    image: pravinImage,
   },
   {
-    name: "Head of Safety & Quality Control",
-    designation: "Safety & Assurance",
-    credentials: "Compliance Leadership",
+    name: "Prabhakar Bamane",
+    designation: "Head of Safety & Quality Control",
+    credentials: "B.E. (Engineering)",
     focus: "Quality control, site audits, safety systems, and process compliance.",
-    image:
-      "https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=900&q=80",
+    image: prabhakarImage,
   },
   {
-    name: "Senior Site Operations Manager",
-    designation: "Field Execution",
+    name: "Jeeva Pal",
+    designation: "Senior Site Operations Manager",
     credentials: "Operations Control",
     focus: "Mobilization planning, resource deployment, and site productivity.",
-    image:
-      "https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=900&q=80",
+    image: jeevaImage,
   },
 ];
