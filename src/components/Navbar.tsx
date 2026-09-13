@@ -279,26 +279,28 @@ export function Navbar() {
                       {link.label}
                       <ChevronDown className="h-4 w-4 transition-transform duration-200 group-hover:rotate-180" strokeWidth={2} />
                     </Link>
-                    <div className="invisible absolute -left-4 top-full z-40 mt-1 w-[220px] rounded-lg border border-neutral-200/90 bg-white py-1.5 px-1 opacity-0 shadow-lg transition-all duration-150 group-hover:visible group-hover:opacity-100">
-                      <div className="absolute inset-x-0 -top-px h-[2px] rounded-t-lg bg-[#E65100]" />
-                      <a
-                        href="/projects#completed-projects"
-                        className="block rounded-md px-3.5 py-2.5 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-50 hover:text-[#E65100]"
-                      >
-                        Completed Projects
-                      </a>
-                      <a
-                        href="/projects#pan-india-map"
-                        className="block rounded-md px-3.5 py-2.5 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-50 hover:text-[#E65100]"
-                      >
-                        Operational Footprints
-                      </a>
-                      <a
-                        href="/projects#upcoming-projects"
-                        className="block rounded-md px-3.5 py-2.5 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-50 hover:text-[#E65100]"
-                      >
-                        Upcoming Projects
-                      </a>
+                    <div className="invisible absolute -left-4 top-full z-40 pt-1.5 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100">
+                      <div className="relative w-[220px] rounded-lg border border-neutral-200/90 bg-white py-1.5 px-1 shadow-xl">
+                        <div className="absolute inset-x-0 -top-px h-[2px] rounded-t-lg bg-[#E65100]" />
+                        <a
+                          href="/projects#completed-projects"
+                          className="block rounded-md px-3.5 py-2.5 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-50 hover:text-[#E65100]"
+                        >
+                          Completed Projects
+                        </a>
+                        <a
+                          href="/projects#pan-india-map"
+                          className="block rounded-md px-3.5 py-2.5 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-50 hover:text-[#E65100]"
+                        >
+                          Operational Footprints
+                        </a>
+                        <a
+                          href="/projects#upcoming-projects"
+                          className="block rounded-md px-3.5 py-2.5 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-50 hover:text-[#E65100]"
+                        >
+                          Upcoming Projects
+                        </a>
+                      </div>
                     </div>
                   </div>
                 );
