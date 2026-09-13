@@ -1,4 +1,4 @@
-import { Instagram, MapPin, Phone } from "lucide-react";
+import { Instagram, Phone } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 import jmvLogo from "@/assets/jmv-logo.jpg";
@@ -28,7 +28,7 @@ export function Footer() {
   return (
     <footer className="bg-[#2C1D11] text-white">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_2fr_0.8fr_1.1fr]">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_2.2fr_1.1fr]">
           {/* Company Brand Column */}
           <div className="border-r border-white/10 pr-6">
             <Link to="/" className="group flex items-center gap-3" aria-label={company.legalName}>
@@ -109,34 +109,6 @@ export function Footer() {
                 </ul>
               </div>
             </div>
-          </div>
-
-          {/* Locations */}
-          <div className="lg:pl-4">
-            <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E65100]">
-              <span className="h-1.5 w-1.5 bg-[#E65100]" />
-              <span>Locations</span>
-            </div>
-            <ul className="mt-5 space-y-4 text-sm text-white/80">
-              <li className="border-l border-white/10 pl-3">
-                <Link
-                  to="/locations"
-                  className="inline-flex items-center gap-2 text-white/80 transition-colors hover:text-[#E65100]"
-                >
-                  <MapPin className="h-4 w-4 text-[#E65100]" />
-                  <span>Mumbai</span>
-                </Link>
-              </li>
-              <li className="border-l border-white/10 pl-3">
-                <Link
-                  to="/locations"
-                  className="inline-flex items-center gap-2 text-white/80 transition-colors hover:text-[#E65100]"
-                >
-                  <MapPin className="h-4 w-4 text-[#E65100]" />
-                  <span>Ahmedabad</span>
-                </Link>
-              </li>
-            </ul>
           </div>
 
           {/* Contact */}

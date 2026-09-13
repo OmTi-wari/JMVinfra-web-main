@@ -1,3 +1,6 @@
+import { Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+
 import luxuryOfficeImage from "@/assets/luxury-office.jpg";
 import { Reveal } from "@/components/Reveal";
 
@@ -62,25 +65,34 @@ export function About() {
             <div className="max-w-2xl">
               <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E65100]">
                 <span className="h-1.5 w-1.5 bg-[#E65100]" />
-                <span>ABOUT THE COMPANY</span>
+                <span>ABOUT JMV INFRA</span>
               </div>
 
               <h2 className="mt-4 font-mono text-3xl font-black uppercase leading-[1.08] tracking-tight text-[#18181B] sm:text-4xl lg:text-[2.75rem]">
-                Engineering Ideas
-                <span className="block text-[#E65100]">Into Built Reality.</span>
+                Building Through
+                <span className="block text-[#E65100]">Practical Engineering.</span>
               </h2>
 
               <div className="mt-6 space-y-4 text-sm leading-7 text-neutral-600 sm:text-base">
                 <p>
-                  Established in 2019, <strong>Jai Maa Vindhyavasini Engineering Infra</strong> (JMV Infra) is a GST-verified engineering and construction partnership firm delivering comprehensive civil, transport, and municipal infrastructure across Western and Central India.
+                  Established in 2019, <strong>Jai Maa Vindhyavasini Engineering Infra</strong> (JMV Infra) is an engineering and construction firm involved in civil construction and infrastructure works. The company is currently operating in Mumbai and Ahmedabad, working on projects across buildings, transportation infrastructure, municipal works and other civil construction requirements.
                 </p>
                 <p>
-                  Guided by qualified civil engineering leadership, we execute heavy municipal storm water drain (SWD) corridors, arterial road widening, structural steel foot overbridges (FOB), and turnkey institutional campuses. Our multi-disciplinary capability bridges rigorous IS-code compliance with rapid on-site mobilization.
+                  Since its establishment, JMV Infra has been involved in different types of construction work, adapting its execution to the requirements of each project and site. The company's work ranges from building construction and structural works to roads, railway infrastructure, drainage systems and public infrastructure. Each project brings its own site conditions, drawings, specifications and execution requirements, and the work is planned around these practical requirements.
                 </p>
               </div>
 
-              {/* Subtle Hairline Line Accent */}
-              <div className="mt-8 h-px w-24 bg-[#E65100]" aria-hidden="true" />
+              {/* Explore More CTA */}
+              <div className="mt-8 flex items-center gap-4">
+                <Link
+                  to="/about"
+                  className="inline-flex items-center gap-2.5 bg-[#E65100] px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-200 hover:bg-[#2C1D11] hover:shadow-md"
+                >
+                  <span>Explore More</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <div className="h-px flex-1 bg-[#E5E7EB]" aria-hidden="true" />
+              </div>
             </div>
           </Reveal>
         </div>

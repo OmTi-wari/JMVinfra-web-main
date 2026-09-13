@@ -7,12 +7,8 @@ const labelMap: Record<string, string> = {
   about: "About",
   services: "Services",
   projects: "Projects",
-  capabilities: "Capabilities",
   people: "People",
-  locations: "Locations",
-  news: "News",
   gallery: "Gallery",
-  careers: "Careers",
   contact: "Contact",
 };
 

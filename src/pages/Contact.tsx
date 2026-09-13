@@ -8,7 +8,6 @@ const tabs = [
   "General Enquiry",
   "Project Tender / Bidding",
   "Vendor Partnership",
-  "Careers",
 ] as const;
 
 export default function ContactPage() {
@@ -20,7 +19,7 @@ export default function ContactPage() {
     <PageLayout
       eyebrow="Contact // procurement & enquiries"
       title="Tell us about your infrastructure requirement."
-      description="Reach out for project discussions, tenders, vendor partnerships, or careers. We will route your enquiry to the right team."
+      description="Reach out for project discussions, tenders, or vendor partnerships. We will route your enquiry to the right team."
     >
       <div className="mt-10 grid gap-8 lg:grid-cols-[0.7fr_1.3fr]">
         <aside className="space-y-5">
