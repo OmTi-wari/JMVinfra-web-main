@@ -7,7 +7,7 @@ import { leadershipMembers, partnerProfiles } from "@/data/teamData";
 const metrics = [
   { label: "ESTABLISHED", value: "2019 • Civil & Infra Firm" },
   { label: "CREDENTIALS", value: "B.E. Civil & PGDM Led Leadership" },
-  { label: "FOOTPRINT", value: "Mumbai & Ahmedabad Operations" },
+  { label: "FOOTPRINT", value: "Mumbai, Ahmedabad, Delhi & UP Operations" },
   { label: "GOVERNANCE", value: "BMC, AMC, MMRDA & PWD Compliance" },
 ] as const;
 

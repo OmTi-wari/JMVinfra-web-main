@@ -135,9 +135,9 @@ export default function ProjectsPage() {
               </p>
             </div>
             <div>
-              <p className="font-mono text-2xl font-black text-white">2 Hubs</p>
+              <p className="font-mono text-2xl font-black text-white">4 Hubs</p>
               <p className="mt-1 font-mono text-xs uppercase tracking-wider text-neutral-400">
-                Mumbai & Ahmedabad
+                Mumbai, Ahmedabad, Delhi, UP
               </p>
             </div>
             <div>
@@ -161,7 +161,7 @@ export default function ProjectsPage() {
               href="#pan-india-map"
               className="inline-flex items-center gap-2 border border-white/20 bg-white/5 px-4 py-2 font-mono text-xs text-neutral-300 transition-colors hover:border-[#E65100] hover:text-white"
             >
-              <span>02. Pan-India Footprint (Mumbai & Ahmedabad)</span>
+              <span>02. Pan-India Footprint</span>
               <ArrowRight className="h-3.5 w-3.5 text-[#E65100]" />
             </a>
             <a

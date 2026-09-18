@@ -234,7 +234,11 @@ export function PanIndiaFootprint() {
 
                         {/* Monospace Tag Label */}
                         <div
-                          className={`pointer-events-none absolute left-full ml-1.5 flex items-center whitespace-nowrap transition-all duration-300 ${
+                          className={`pointer-events-none absolute ${
+                            hub.labelPosition === "left"
+                              ? "right-full mr-1.5"
+                              : "left-full ml-1.5"
+                          } flex items-center whitespace-nowrap transition-all duration-300 ${
                             isSelected || isHovered
                               ? "opacity-100 scale-105"
                               : "opacity-85 group-hover:opacity-100"
@@ -253,10 +257,10 @@ export function PanIndiaFootprint() {
             </div>
 
             {/* Bottom Quick-Switch Strip */}
-            <div className="flex items-center justify-between border-t border-white/10 bg-[#171412] px-4 py-2.5 font-mono text-[10px]">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#171412] px-4 py-2.5 font-mono text-[10px]">
               <span className="text-neutral-400">CLICK PIN TO VIEW REGIONAL DOSSIER</span>
-              <div className="flex gap-2">
-                {footprintHubs.slice(0, 2).map((h) => (
+              <div className="flex flex-wrap gap-2">
+                {footprintHubs.map((h) => (
                   <button
                     key={h.id}
                     type="button"
@@ -289,20 +293,20 @@ export function PanIndiaFootprint() {
               </p>
             </div>
 
-            {/* Stat 4: 2 */}
+            {/* Stat 4: 4 */}
             <div className="border border-white/10 bg-[#1E1B18]/90 p-6 backdrop-blur-sm">
               <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#E65100]">
                 <span>COMMAND BASES</span>
                 <MapPin className="h-4 w-4" />
               </div>
               <div className="mt-3 font-mono text-4xl font-black text-white sm:text-5xl">
-                2
+                4
               </div>
               <div className="mt-1 font-sans text-xs font-bold uppercase tracking-wider text-neutral-200">
-                Strategic Regional Headquarters
+                Strategic Regional Hubs
               </div>
               <p className="mt-2 text-[11px] leading-relaxed text-neutral-400">
-                Direct operations command in Mumbai (Maharashtra) and Ahmedabad (Gujarat).
+                Direct operations command and project execution footprint across Maharashtra, Gujarat, Delhi (NCR), and Uttar Pradesh.
               </p>
             </div>
           </div>
