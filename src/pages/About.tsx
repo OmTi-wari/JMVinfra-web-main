@@ -1,7 +1,9 @@
+import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin } from "lucide-react";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { CtaBanner } from "@/components/CtaBanner";
 import aboutHeroImg from "@/assets/about.jpg";
 import statementImg from "@/assets/statement.jpg";
 import siteImg from "@/assets/hero.jpg";
@@ -10,8 +12,20 @@ import orchidMasjidImg from "@/assets/orchid-masjid.png";
 import project1Img from "@/assets/project-1.jpg";
 import santoshImg from "@/assets/santosh.jpeg";
 import pushpaImg from "@/assets/Pushpa.png";
+import { leadershipMembers } from "@/data/teamData";
 
 export default function AboutPage() {
+  useEffect(() => {
+    if (window.location.hash) {
+      const id = window.location.hash.replace("#", "");
+      const elem = document.getElementById(id);
+      if (elem) {
+        setTimeout(() => {
+          elem.scrollIntoView({ behavior: "smooth" });
+        }, 100);
+      }
+    }
+  }, []);
   return (
     <div className="bg-[#FAFAFA] text-[#18181B]">
       {/* =========================================================================
@@ -387,7 +401,7 @@ export default function AboutPage() {
           Understated, highly editorial profile of the founding partners.
           Credible, professional, no SaaS badges.
          ========================================================================= */}
-      <section className="border-t border-neutral-200 py-20 lg:py-28">
+      <section id="leadership" className="scroll-mt-16 border-t border-neutral-200 py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="max-w-3xl">
             <span className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#E65100]">
@@ -452,6 +466,38 @@ export default function AboutPage() {
                   Oversees corporate governance, financial planning, statutory compliance, resource deployment, and stakeholder management across operating regions.
                 </p>
               </div>
+            </div>
+          </div>
+
+          {/* Operational Engineering & Site Leadership */}
+          <div className="mt-14 border-t border-neutral-200 pt-10">
+            <h4 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#E65100]">
+              PROJECT ENGINEERING & SITE MANAGEMENT
+            </h4>
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {leadershipMembers.map((member) => (
+                <div key={member.name} className="flex gap-4 items-start border border-neutral-200/80 bg-white p-5 shadow-xs">
+                  <div className="w-20 h-24 shrink-0 overflow-hidden bg-neutral-100 border border-neutral-200">
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      className="h-full w-full object-cover object-top"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div>
+                    <h5 className="font-sans text-base font-bold text-[#18181B]">
+                      {member.name}
+                    </h5>
+                    <p className="font-sans text-xs font-semibold text-[#E65100] mt-0.5">
+                      {member.designation}
+                    </p>
+                    <p className="mt-2 text-xs leading-relaxed text-neutral-600">
+                      {member.focus}
+                    </p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -581,34 +627,19 @@ export default function AboutPage() {
       </section>
 
       {/* =========================================================================
-          9. CONTACT CTA
-          Simple, compact, authoritative. No huge promotional clutter.
+          9. CONTACT CTA: Orange Card with Rounded Corners
          ========================================================================= */}
-      <section className="bg-[#241C16] py-16 text-white sm:py-20 border-t border-white/10">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-            <div className="max-w-2xl">
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-[#E65100]">
-                BUILDING SOMETHING?
-              </p>
-              <h2 className="mt-3 font-sans text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                Talk to JMV Infra about your next construction, infrastructure or engineering requirement.
-              </h2>
-              <p className="mt-3 text-sm text-neutral-300">
-                Operating across Mumbai and Ahmedabad with dedicated project engineering and site coordination teams.
-              </p>
-            </div>
-
-            <Link
-              to="/contact"
-              className="inline-flex shrink-0 items-center gap-2 bg-[#E65100] px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#BF360C]"
-            >
-              <span>GET IN TOUCH</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CtaBanner
+        eyebrow="HAVE A PROJECT IN MIND?"
+        title="Talk to JMV Infra about your next project."
+        description="Operating across Mumbai, Ahmedabad, Delhi NCR, and Uttar Pradesh with dedicated civil engineering, heavy plant resources, and site execution teams."
+        primaryBtnText="DISCUSS YOUR PROJECT"
+        primaryBtnTo="/contact"
+        showSecondaryBtn={true}
+        secondaryBtnText="EXPLORE ALL PROJECTS"
+        secondaryBtnTo="/projects"
+        wrapperClassName="bg-white border-t border-neutral-200"
+      />
     </div>
   );
 }

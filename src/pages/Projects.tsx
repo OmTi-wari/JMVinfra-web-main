@@ -9,6 +9,7 @@ import {
 } from "@/data/projectsData";
 import { PanIndiaFootprint } from "@/components/PanIndiaFootprint";
 import { ProjectCard } from "@/components/ProjectCard";
+import { CtaBanner } from "@/components/CtaBanner";
 import { cn } from "@/lib/utils";
 
 import project1 from "@/assets/project-1.jpg";
@@ -363,30 +364,19 @@ export default function ProjectsPage() {
       </section>
 
       {/* =========================================================================
-          6. CTA: Compact, Naturally Flowing Bottom Call to Action (No Large Blank Area)
+          6. CTA: Orange Card with Rounded Corners
          ========================================================================= */}
-      <section className="border-t border-white/10 bg-[#221A15] py-16 text-white lg:py-20">
-        <div className="mx-auto max-w-4xl px-6 text-center lg:px-10">
-          <span className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#E65100]">
-            PROJECT INQUIRY
-          </span>
-          <h2 className="mt-3 font-sans text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
-            Have a project in mind?
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-neutral-300 sm:text-base">
-            Talk to our team about your next civil, infrastructure or industrial requirement.
-          </p>
-          <div className="mt-8 flex justify-center">
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 bg-[#E65100] px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-[#221A15]"
-            >
-              <span>CONTACT JMV INFRA</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CtaBanner
+        eyebrow="HAVE A PROJECT IN MIND?"
+        title="Have a project in mind?"
+        description="Talk to our technical engineering team about your next civil, infrastructure or industrial requirement across India."
+        primaryBtnText="CONTACT JMV INFRA"
+        primaryBtnTo="/contact"
+        showSecondaryBtn={true}
+        secondaryBtnText="VIEW ALL SERVICES"
+        secondaryBtnTo="/services"
+        wrapperClassName="bg-white border-t border-neutral-200"
+      />
     </div>
   );
 }

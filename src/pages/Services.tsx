@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation } from "@tanstack/react-router";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ServiceCard } from "@/components/ServiceCard";
+import { CtaBanner } from "@/components/CtaBanner";
 import { servicesData, type ServiceDetail } from "@/data/servicesData";
 import heroImg from "@/assets/about.jpg";
 
@@ -168,34 +169,19 @@ export default function ServicesPage() {
       </section>
 
       {/* =========================================================================
-          5. SHORT CTA
-          Clean, direct, and authoritative bottom consultation banner.
+          5. SHORT CTA: Orange Card with Rounded Corners
          ========================================================================= */}
-      <section className="bg-[#241C16] py-16 text-white sm:py-20 border-t border-white/10">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-            <div className="max-w-2xl">
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-[#E65100]">
-                HAVE A PROJECT IN MIND?
-              </p>
-              <h2 className="mt-3 font-sans text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                Discuss your requirements with JMV Infra.
-              </h2>
-              <p className="mt-3 text-sm text-neutral-300">
-                Coordinating civil execution, plant machinery, and engineering oversight across Mumbai, Ahmedabad and surrounding project locations.
-              </p>
-            </div>
-
-            <Link
-              to="/contact"
-              className="inline-flex shrink-0 items-center gap-2 bg-[#E65100] px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#BF360C]"
-            >
-              <span>DISCUSS YOUR PROJECT</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CtaBanner
+        eyebrow="HAVE A PROJECT IN MIND?"
+        title="Discuss your requirements with JMV Infra."
+        description="Coordinating civil execution, plant machinery, and engineering oversight across Mumbai, Ahmedabad, Delhi NCR, Uttar Pradesh and surrounding project locations."
+        primaryBtnText="DISCUSS YOUR PROJECT"
+        primaryBtnTo="/contact"
+        showSecondaryBtn={true}
+        secondaryBtnText="EXPLORE ALL PROJECTS"
+        secondaryBtnTo="/projects"
+        wrapperClassName="bg-white border-t border-neutral-200"
+      />
     </div>
   );
 }

@@ -1,34 +1,34 @@
-import { About } from "@/components/About";
-import { CtaBanner } from "@/components/CtaBanner";
 import { Hero } from "@/components/Hero";
-import { LeadershipFounders } from "@/components/LeadershipFounders";
-import { PanIndiaFootprint } from "@/components/PanIndiaFootprint";
-import { ServicesMarquee } from "@/components/ServicesMarquee";
 import { WelcomeStrip } from "@/components/WelcomeStrip";
+import { About } from "@/components/About";
+import { LeadershipFounders } from "@/components/LeadershipFounders";
+import { ServicesMarquee } from "@/components/ServicesMarquee";
+import { PanIndiaFootprint } from "@/components/PanIndiaFootprint";
+import { CtaBanner } from "@/components/CtaBanner";
 
 export default function IndexPage() {
   return (
-    <>
-      {/* SECTION 1: Hero Banner */}
+    <div className="bg-[#FAFAFA] text-[#18181B] selection:bg-[#E65100] selection:text-white">
+      {/* 1. HERO */}
       <Hero />
 
-      {/* SECTION 2: Welcome to JMV Infra (Introduction Strip) */}
+      {/* 2. WELCOME */}
       <WelcomeStrip />
 
-      {/* SECTION 3: About the Company (Scale & Capabilities) */}
+      {/* 3. ABOUT JMV INFRA */}
       <About />
 
-      {/* SECTION 4: Visionary Leadership & Founders */}
+      {/* 4. LEADERSHIP */}
       <LeadershipFounders />
 
-      {/* SECTION 5: Infinite Horizontal Services Marquee */}
+      {/* 5. SERVICES — INFINITE HORIZONTAL SCROLL */}
       <ServicesMarquee />
 
-      {/* SECTION 6: Pan-India Footprint & Interactive Hubs */}
+      {/* 6. FOOTPRINT */}
       <PanIndiaFootprint />
 
-      {/* SECTION 7: Dependable Infrastructure Partner Card */}
+      {/* 7. CONTACT / PROJECT ENQUIRY */}
       <CtaBanner />
-    </>
+    </div>
   );
 }
