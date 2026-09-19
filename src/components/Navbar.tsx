@@ -81,8 +81,8 @@ export function Navbar() {
         key={link.href}
         to={link.href}
         className={cn(
-          "relative text-sm font-medium transition-colors",
-          active ? "text-jmv-orange" : "text-jmv-brown/80 hover:text-jmv-orange",
+          "inline-flex items-center text-[15px] font-semibold tracking-normal transition-colors py-2",
+          active ? "text-[#E65100]" : "text-[#2C1D11] hover:text-[#E65100]",
         )}
       >
         {link.label}
@@ -100,7 +100,7 @@ export function Navbar() {
       <div className="border-b border-white/10 bg-[#2C1D11] text-neutral-300">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2 text-xs tracking-wide md:hidden">
           <a
-            href={`tel:${contact.phones[0].replace(/\s/g, "")}`}
+            href={`tel:${(contact.phones[0] ?? "").replace(/\s/g, "")}`}
             className="inline-flex items-center gap-2 transition-colors hover:text-white"
           >
             <Phone className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
@@ -123,7 +123,7 @@ export function Navbar() {
             </a>
             <span className="hidden h-3 w-px bg-white/20 lg:block" aria-hidden="true" />
             <a
-              href={`tel:${contact.phones[0].replace(/\s/g, "")}`}
+              href={`tel:${(contact.phones[0] ?? "").replace(/\s/g, "")}`}
               className="inline-flex items-center gap-2 transition-colors hover:text-white"
             >
               <Phone className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
@@ -148,48 +148,52 @@ export function Navbar() {
       <div
         className={cn(
           "border-b border-[#E5E7EB] transition-all duration-300",
-          scrolled ? "bg-[#FAFAFA]/90 backdrop-blur-md" : "bg-[#FAFAFA]",
+          scrolled ? "bg-[#FAFAFA]/95 shadow-sm backdrop-blur-md" : "bg-[#FAFAFA]",
         )}
       >
-        <div className="mx-auto flex h-20 sm:h-24 max-w-7xl items-center justify-between px-6 lg:px-10">
-          <Link to="/" className="group flex items-center gap-3.5 sm:gap-4" aria-label={company.legalName}>
+        <div className="mx-auto flex h-20 sm:h-24 lg:h-[104px] max-w-7xl items-center justify-between px-6 lg:px-10">
+          <Link
+            to="/"
+            className="group flex items-center gap-3.5 sm:gap-4 lg:gap-4.5 py-1"
+            aria-label={company.legalName}
+          >
             <img
               src={jmvLogo}
               alt={`${company.legalName} logo`}
-              className="h-14 w-14 sm:h-16 sm:w-16 lg:h-[68px] lg:w-[68px] shrink-0 rounded-full border border-neutral-200/80 bg-white object-contain p-0.5 shadow-sm transition-transform duration-200 group-hover:scale-105"
+              className="h-14 w-14 sm:h-18 sm:w-18 lg:h-[78px] lg:w-[78px] shrink-0 rounded-full border border-neutral-200/90 bg-white object-contain p-0.5 shadow-sm transition-transform duration-200 group-hover:scale-105"
             />
             <div className="flex flex-col justify-center">
-              <span className="text-base sm:text-lg lg:text-[1.35rem] font-black leading-tight tracking-tight text-[#2C1D11] transition-colors group-hover:text-[#E65100]">
+              <span className="text-base sm:text-xl lg:text-[1.55rem] xl:text-[1.72rem] font-extrabold leading-tight sm:leading-none tracking-tight text-[#2C1D11] transition-colors group-hover:text-[#E65100]">
                 Jai Maa Vindhyavasini
               </span>
-              <span className="text-[10px] sm:text-[11px] lg:text-xs font-bold uppercase tracking-[0.24em] text-[#E65100]">
-                Engineering Infra
+              <span className="text-[10px] sm:text-xs lg:text-[12.5px] font-bold uppercase tracking-[0.28em] text-[#E65100] mt-1 sm:mt-1.5">
+                ENGINEERING INFRA
               </span>
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary navigation">
+          <nav className="hidden items-center gap-6 xl:gap-8 lg:flex" aria-label="Primary navigation">
             {navLinks.map((link) => {
               if (link.label === "Services") {
                 const active = isPathMatch(link.href);
                 return (
                   <div key={link.href} className="group relative">
-                    <button
-                      type="button"
-                      suppressHydrationWarning={true}
+                    <Link
+                      to="/services"
                       className={cn(
-                        "flex items-center gap-1.5 text-sm font-medium transition-colors py-2",
-                        active ? "text-[#E65100]" : "text-[#2C1D11]/80 hover:text-[#E65100]",
+                        "inline-flex items-center gap-1.5 text-[15px] font-semibold tracking-normal transition-colors py-2",
+                        active ? "text-[#E65100]" : "text-[#2C1D11] hover:text-[#E65100]",
                       )}
                     >
                       {link.label}
-                      <ChevronDown className="h-4 w-4 transition-transform duration-200 group-hover:rotate-180" strokeWidth={2} />
-                    </button>
+                      <ChevronDown className="h-4 w-4 transition-transform duration-200 group-hover:rotate-180" strokeWidth={2.2} />
+                    </Link>
                     
                     {/* Architectural Flyout Mega-Menu */}
-                    <div className="invisible absolute -left-28 top-full z-50 mt-1 w-[680px] rounded-xl border border-neutral-200/80 bg-white p-6 opacity-0 shadow-2xl transition-all duration-200 group-hover:visible group-hover:opacity-100">
-                      {/* Top 2px JMV Orange accent line */}
-                      <div className="absolute inset-x-0 -top-px h-[2px] rounded-t-xl bg-[#E65100]" />
+                    <div className="invisible absolute -left-28 top-full z-50 pt-1.5 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100">
+                      <div className="relative w-[680px] rounded-xl border border-neutral-200/80 bg-white p-6 shadow-2xl">
+                        {/* Top 2px JMV Orange accent line */}
+                        <div className="absolute inset-x-0 -top-px h-[2px] rounded-t-xl bg-[#E65100]" />
 
                       <div className="grid grid-cols-2 gap-6 divide-x divide-neutral-100">
                         {/* Left Column: Construction & Buildings */}
@@ -262,8 +266,9 @@ export function Navbar() {
                       </div>
                     </div>
                   </div>
-                );
-              }
+                </div>
+              );
+            }
 
               if (link.label === "Projects" || link.label === "Portfolio") {
                 const active = isPathMatch(link.href);
@@ -272,12 +277,12 @@ export function Navbar() {
                     <Link
                       to="/projects"
                       className={cn(
-                        "flex items-center gap-1.5 text-sm font-medium transition-colors py-2",
-                        active ? "text-[#E65100]" : "text-[#2C1D11]/80 hover:text-[#E65100]",
+                        "inline-flex items-center gap-1.5 text-[15px] font-semibold tracking-normal transition-colors py-2",
+                        active ? "text-[#E65100]" : "text-[#2C1D11] hover:text-[#E65100]",
                       )}
                     >
                       {link.label}
-                      <ChevronDown className="h-4 w-4 transition-transform duration-200 group-hover:rotate-180" strokeWidth={2} />
+                      <ChevronDown className="h-4 w-4 transition-transform duration-200 group-hover:rotate-180" strokeWidth={2.2} />
                     </Link>
                     <div className="invisible absolute -left-4 top-full z-40 pt-1.5 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100">
                       <div className="relative w-[220px] rounded-lg border border-neutral-200/90 bg-white py-1.5 px-1 shadow-xl">
@@ -293,6 +298,12 @@ export function Navbar() {
                           className="block rounded-md px-3.5 py-2.5 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-50 hover:text-[#E65100]"
                         >
                           Operational Footprints
+                        </a>
+                        <a
+                          href="/projects#plant-machinery-assets"
+                          className="block rounded-md px-3.5 py-2.5 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-50 hover:text-[#E65100]"
+                        >
+                          Plant & Machinery Assets
                         </a>
                         <a
                           href="/projects#upcoming-projects"
@@ -312,10 +323,10 @@ export function Navbar() {
             <Link
               to="/contact"
               className={cn(
-                "border px-5 py-2.5 text-sm font-semibold transition-colors",
+                "inline-flex items-center justify-center font-bold text-xs uppercase tracking-[0.1em] px-6 py-2.5 transition-all duration-200 shadow-sm ml-2",
                 isPathMatch("/contact")
-                  ? "border-[#E65100] bg-[#E65100] text-white"
-                  : "border-[#E65100] bg-[#E65100] text-white hover:bg-[#2C1D11]",
+                  ? "bg-[#2C1D11] text-white border border-[#2C1D11]"
+                  : "bg-[#E65100] text-white border border-[#E65100] hover:bg-[#2C1D11] hover:border-[#2C1D11]",
               )}
             >
               ENQUIRE NOW
@@ -349,14 +360,14 @@ export function Navbar() {
               <img
                 src={jmvLogo}
                 alt={`${company.legalName} logo`}
-                className="h-14 w-14 shrink-0 rounded-full border border-neutral-200/80 bg-white object-contain p-0.5 shadow-sm"
+                className="h-14 w-14 shrink-0 rounded-full border border-neutral-200/90 bg-white object-contain p-0.5 shadow-sm"
               />
-              <div className="flex flex-col">
-                <span className="text-base font-bold leading-tight text-jmv-brown">
+              <div className="flex flex-col justify-center">
+                <span className="text-base font-extrabold leading-tight text-[#2C1D11]">
                   Jai Maa Vindhyavasini
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E65100]">
-                  Engineering Infra
+                <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#E65100] mt-0.5">
+                  ENGINEERING INFRA
                 </span>
               </div>
             </Link>
@@ -398,6 +409,14 @@ export function Navbar() {
                     </button>
                     {mobileSection === "services" && (
                       <div className="space-y-4 pb-2 pt-1">
+                        <Link
+                          to="/services"
+                          onClick={() => setOpen(false)}
+                          className="flex items-center justify-between rounded-lg bg-orange-50/80 px-3 py-2 text-sm font-bold text-[#E65100]"
+                        >
+                          <span>All Services Overview</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
                         <div>
                           <p className="px-3 pb-1 font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#E65100]">
                             Construction & Buildings
@@ -465,14 +484,23 @@ export function Navbar() {
                       />
                     </button>
                     {mobileSection === "projects" && (
-                      <div className="space-y-1 pb-2 pl-2">
-                        <a
-                          href="/projects#completed-projects"
+                      <div className="space-y-2 pb-2 pt-1">
+                        <Link
+                          to="/projects"
                           onClick={() => setOpen(false)}
-                          className="block rounded-lg px-3 py-2 text-sm font-medium text-neutral-800 hover:bg-orange-50 hover:text-[#E65100]"
+                          className="flex items-center justify-between rounded-lg bg-orange-50/80 px-3 py-2 text-sm font-bold text-[#E65100]"
                         >
-                          Completed Projects
-                        </a>
+                          <span>All Projects & Portfolio</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                        <div className="space-y-1 pl-1">
+                          <a
+                            href="/projects#completed-projects"
+                            onClick={() => setOpen(false)}
+                            className="block rounded-lg px-3 py-2 text-sm font-medium text-neutral-800 hover:bg-orange-50 hover:text-[#E65100]"
+                          >
+                            Completed Projects
+                          </a>
                         <a
                           href="/projects#pan-india-map"
                           onClick={() => setOpen(false)}
@@ -481,12 +509,20 @@ export function Navbar() {
                           Operational Footprints
                         </a>
                         <a
+                          href="/projects#plant-machinery-assets"
+                          onClick={() => setOpen(false)}
+                          className="block rounded-lg px-3 py-2 text-sm font-medium text-neutral-800 hover:bg-orange-50 hover:text-[#E65100]"
+                        >
+                          Plant & Machinery Assets
+                        </a>
+                        <a
                           href="/projects#upcoming-projects"
                           onClick={() => setOpen(false)}
                           className="block rounded-lg px-3 py-2 text-sm font-medium text-neutral-800 hover:bg-orange-50 hover:text-[#E65100]"
                         >
                           Upcoming Projects
                         </a>
+                        </div>
                       </div>
                     )}
                   </div>

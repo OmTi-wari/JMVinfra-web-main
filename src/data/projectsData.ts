@@ -4,21 +4,47 @@ export type ProjectPrimaryCategory =
   | "Buildings"
   | "Infrastructure"
   | "Turnkey Solutions"
-  | "Consulting & Auditing";
+  | "Consulting & Auditing"
+  | "Plants & Machinery";
 
 export type ProjectSegment =
   | "Roads & FOBs"
   | "Airport & Cargo"
   | "SWD & Drainage"
   | "Educational Inst."
-  | "Industrial RCC";
+  | "Industrial RCC"
+  | "Plants & Machinery";
 
 export type ProjectHub = "Mumbai" | "Ahmedabad";
+
+export interface MachinerySpecs {
+  plantType: "RMC Plant" | "Road Plant" | "Crusher Plant" | "Paving Fleet";
+  capacityHeadline: string; // e.g. "90 m³/hr", "160 TPH", "250 TPH"
+  capacityDetail: string; // e.g. "Continuous Output Capacity"
+  batchingControl?: string; // e.g. "Full SCADA / PLC Automated Weigh-Batching"
+  mixerOrDrumSpec?: string; // e.g. "Twin-Shaft Planetary Mixer (2.0 m³ batch)"
+  tphRating?: string; // e.g. "250 TPH"
+  aggregateProcessing?: string[]; // e.g. ["0-10mm Aggregates", "10-20mm Concrete", "M-Sand"]
+  operationalStatus: "Fully Operational" | "Active Deployment" | "Standby Reserve";
+  locationBase: string; // e.g. "Panvel Hub, Navi Mumbai"
+  complianceAudit: string; // e.g. "NABL Calibrated • BMC Approved"
+  powerDrive: string; // e.g. "160 HP Electric Drive + Standby Genset"
+}
+
+export interface MachineryNarrative {
+  openingHook: string;
+  technicalMechanics: string;
+  constructionApplications: string;
+  reliabilityDeployment: string;
+}
 
 export type ProjectItem = {
   slug: string;
   title: string;
-  category: "Road" | "Airport" | "Railway" | "Urban Infra" | "PWD" | "BMC" | "AMC" | "Schools" | "Turnkey" | ProjectPrimaryCategory;
+  shortTitle?: string;
+  shortDescription?: string;
+  capacityOrFact?: string;
+  category: "Road" | "Airport" | "Railway" | "Urban Infra" | "PWD" | "BMC" | "AMC" | "Schools" | "Turnkey" | "Plants & Machinery" | ProjectPrimaryCategory;
   primaryCategory: ProjectPrimaryCategory;
   segment: ProjectSegment;
   authority: string;
@@ -37,6 +63,8 @@ export type ProjectItem = {
   scopeOfExecution: string[];
   engineeringChallenges: string[];
   gallery: string[];
+  machinerySpecs?: MachinerySpecs;
+  narrative?: MachineryNarrative;
 };
 
 export const projectsData: ProjectItem[] = [
@@ -435,5 +463,159 @@ export const projectsData: ProjectItem[] = [
       "Heavy groundwater seepage during pre-monsoon trench excavation"
     ],
     gallery: ["/src/assets/project-4.jpg", "/src/assets/project-1.jpg"],
+  },
+  {
+    slug: "rmc-batching-plant-panvel",
+    title: "90 m³/hr Automated RMC Concrete Batching Plant",
+    shortTitle: "Automated RMC Batching Plant",
+    shortDescription: "Automated concrete batching facility supporting high-volume infrastructure and construction requirements.",
+    capacityOrFact: "90 m³/hr capacity",
+    category: "Plants & Machinery",
+    primaryCategory: "Plants & Machinery",
+    segment: "Plants & Machinery",
+    authority: "JMV Plants Div.",
+    cityHub: "Mumbai",
+    scopeLine: "Fully automated SCADA-controlled twin-shaft planetary batching plant supporting high-strength M10-M80 certified civil mixes.",
+    valueBand: "Asset ₹18 Cr",
+    featured: true,
+    serviceSlug: "industrial-construction",
+    status: "Completed",
+    location: "Panvel Hub, Navi Mumbai",
+    year: "2023",
+    summary: "High-capacity ready mix concrete production facility engineered for heavy municipal, transit FOB, and commercial infrastructure packages across the Mumbai Metropolitan Region.",
+    metrics: ["90 m³/hr Output", "SCADA Micro-Batching", "Twin-Shaft Planetary"],
+    client: "JMV In-House Fleet / BMC Certified",
+    role: "Plant Owner & Production Operator",
+    scopeOfExecution: [
+      "Continuous pneumatic aggregate loading with 4-compartment 120-tonne storage hoppers",
+      "Twin-shaft planetary high-shear mixing ensuring homogeneous slump consistency within 45 seconds",
+      "Automated micro-silica, GGBS, and fly-ash slurry dosing for high-performance durability specs",
+      "Dedicated on-site NABL quality control testing laboratory with 28-day digital compression testing"
+    ],
+    engineeringChallenges: [
+      "Strict slump retention management during high-traffic 90-minute transit windows to urban Mumbai sites",
+      "Zero-effluent recycling circuit recovering 100% of mixer wash water and aggregate fines"
+    ],
+    gallery: ["/src/assets/rmc-plant.jpg"],
+    machinerySpecs: {
+      plantType: "RMC Plant",
+      capacityHeadline: "90 m³/hr",
+      capacityDetail: "Rated Concrete Output",
+      batchingControl: "Full SCADA / PLC Automated Weigh-Batching (±1% IS 4926 Accuracy)",
+      mixerOrDrumSpec: "Twin-Shaft Planetary Mixer (2.0 m³ Batch Volume)",
+      operationalStatus: "Fully Operational",
+      locationBase: "Panvel Industrial Hub, Navi Mumbai",
+      complianceAudit: "NABL Calibrated • BMC & MMRDA Mix Approved",
+      powerDrive: "160 HP Electric Motor Drive + 250 kVA Standby Diesel Genset",
+    },
+    narrative: {
+      openingHook: "Operating directly out of our strategic Panvel logistics hub, JMV's 90 cubic meter per hour computerized ready mix concrete plant serves as the production backbone for major civil infrastructure contracts across Navi Mumbai, Thane, and the surrounding industrial corridors. Designed for round-the-clock structural pours without thermal or slump degradation, the installation gives our project engineers end-to-end control over mix proportioning, from high-early-strength bridge piers to heavy foundation rafts. Maintaining this dedicated in-house batching capacity completely removes commercial vendor delays and guarantees that every batch arriving on site satisfies exacting structural tolerances.",
+      technicalMechanics: "At the mechanical core of the plant is a high-torque twin-shaft planetary mixer designed to achieve complete aggregate coating and homogeneous slump uniformity in under forty-five seconds. The batching sequence is governed by automated programmable logic controllers linked to digital shear-beam load cells that measure cement, graded stone, fly ash, and micro-silica slurries with precision within one percent of target design weights. High-accuracy moisture probes embedded in the aggregate hoppers continuously monitor surface dampness in real time, automatically compensating the water batcher before discharge gates release the fresh concrete into awaiting transit mixers.",
+      constructionApplications: "The plant produces a versatile spectrum of certified formulations ranging from M10 lean concrete for sub-base levelling up to specialized M80 self-compacting mixes required for heavily reinforced transit pylons, precast deck girders, and monolithic storm water box culverts. Dual automated chemical admixture dispensers allow our technicians to formulate custom retarder and superplasticizer packages, ensuring that concrete retains required workability across ninety-minute traffic transit windows without requiring unauthorized site water addition. The plant also supports rapid-setting pavement quality concrete designed for overnight highway restorations and airport taxiway repairs.",
+      reliabilityDeployment: "Uncompromising quality verification is maintained through an on-site laboratory where certified quality engineers conduct continuous slump testing, temperature verification, and digital compression testing at seven and twenty-eight days in strict compliance with IS 4926 and IS 516. To ensure uninterrupted delivery during massive continuous raft pours, the yard is equipped with a dedicated 250 kVA diesel generator backup and bulk storage silos containing over two hundred metric tonnes of certified cementitious materials. Government bodies, EPC contractors, and development authorities can engage JMV's fleet of transit mixers and high-reach boom pumps for scheduled infrastructure pours across the Western corridor.",
+    },
+  },
+  {
+    slug: "asphalt-drum-mix-plant-ahmedabad",
+    title: "160 TPH Electronic Continuous Asphalt Hot Drum Mix Plant",
+    shortTitle: "Asphalt Hot Mix Plant",
+    shortDescription: "Continuous asphalt hot mix production facility engineered for highway expansions and municipal road surfacing.",
+    capacityOrFact: "160 TPH capacity",
+    category: "Plants & Machinery",
+    primaryCategory: "Plants & Machinery",
+    segment: "Plants & Machinery",
+    authority: "JMV Highways Unit",
+    cityHub: "Ahmedabad",
+    scopeLine: "Continuous electronic asphalt drum mix facility engineered for high-tonnage DBM and Bituminous Concrete highway surfacing.",
+    valueBand: "Asset ₹22 Cr",
+    featured: true,
+    serviceSlug: "road-construction",
+    status: "Completed",
+    location: "Vastral Zone, Ahmedabad",
+    year: "2022",
+    summary: "High-output automated asphalt production facility serving state highway expansions, municipal arterial corridors, and express transit paving across Gujarat.",
+    metrics: ["160 TPH Mix Capacity", "High-Efficiency Baghouse", "MoRTH Section 500 Spec"],
+    client: "JMV Highway Asset Division",
+    role: "Plant Engineering & Paving Supplier",
+    scopeOfExecution: [
+      "Continuous parallel-flow thermo-drum drying with high-precision bitumen injection pumps",
+      "Multi-stage pulse-jet baghouse filtration arresting particulate matter below 25 mg/Nm³",
+      "Insulated 50-tonne surge storage silo equipped with thermic oil heating jackets",
+      "Calibrated computerized control cabin providing real-time batch logging and temperature tracking"
+    ],
+    engineeringChallenges: [
+      "Strict temperature regulation between 150°C - 165°C across 40 km transit delivery radii",
+      "Zero downtime burner operation during 24-hour continuous municipal night-paving cycles"
+    ],
+    gallery: ["/src/assets/asphalt-plant.jpg"],
+    machinerySpecs: {
+      plantType: "Road Plant",
+      capacityHeadline: "160 TPH",
+      capacityDetail: "Asphalt Hot Mix Throughput",
+      batchingControl: "Electronic Continuous Load-Cell Sizing with Automated Bitumen Metering",
+      mixerOrDrumSpec: "Counter-Flow Thermo Drying Drum with Low-NOx Heavy Oil Burner",
+      operationalStatus: "Fully Operational",
+      locationBase: "Vastral Industrial Zone, Ahmedabad",
+      complianceAudit: "MoRTH Section 500 & Gujarat Pollution Control Board (GPCB) Certified",
+      powerDrive: "220 HP Integrated Power System + Dual Genset Redundancy",
+    },
+    narrative: {
+      openingHook: "Positioned directly within the Vastral industrial belt of Ahmedabad, JMV's 160 tonne per hour continuous asphalt drum mix facility supplies premium bituminous paving mixtures for major highway widening schemes, ring roads, and municipal transit corridors across Gujarat. Engineered for uninterrupted thermal efficiency and precise asphalt binder coating, the installation provides the sustained production volume needed to pave multi-lane expressways within tight contractual timeframes. Owning this strategic highway asset gives our paving crews full independence over material temperature, bitumen grades, and paving schedules.",
+      technicalMechanics: "The facility operates through an elongated counter-flow thermo drying drum driven by a modulating low-NOx burner that transfers radiant and convective heat through falling aggregate curtains. Sized mineral aggregates are drawn from four independent cold feed hoppers equipped with variable-speed electronic belt feeders calibrated by precision weight sensors. Liquid bitumen is pumped from thermic fluid-heated storage tanks directly into the mixing zone through computerized positive-displacement metering pumps, ensuring that every stone particle receives an exact, uniform binder film before being elevated into the storage silo.",
+      constructionApplications: "This high-output plant manufactures specialized hot mix designs including Dense Bituminous Macadam (DBM), Bituminous Concrete (BC), and Stone Matrix Asphalt formulated to resist rutting and surface cracking under intense commercial traffic. Equipped with an insulated sixty-tonne hydraulic surge silo, hot mix is stored at stable laying temperatures between one hundred fifty and one hundred sixty-five degrees Celsius. This sustained temperature retention enables our insulated tipper trucks to haul hot mix across sixty-kilometer delivery radiuses without premature binder cooling or viscosity loss.",
+      reliabilityDeployment: "Environmental stewardship and statutory compliance are integrated into every stage of production through a multi-stage pulse-jet baghouse collector that traps airborne fines and returns recovered mineral filler back into the drum, maintaining ambient exhaust emissions well below twenty-five milligrams per cubic meter. Every batch conforms strictly to Ministry of Road Transport and Highways (MoRTH) Section 500 standards and is validated by daily bitumen extraction, gradation, and Marshall stability evaluations. Highway authorities and EPC contractors can partner with JMV for dedicated hot mix supply, contract paving equipment, and full turnkey asphalt surfacing packages.",
+    },
+  },
+  {
+    slug: "aggregate-crusher-screening-plant-mumbai",
+    title: "250 TPH 3-Stage Stationary Basalt Crusher Plant",
+    shortTitle: "Basalt Crusher Plant",
+    shortDescription: "Stationary aggregate crushing and screening installation producing certified structural aggregates and manufactured sand.",
+    capacityOrFact: "250 TPH capacity",
+    category: "Plants & Machinery",
+    primaryCategory: "Plants & Machinery",
+    segment: "Plants & Machinery",
+    authority: "JMV Quarry Division",
+    cityHub: "Mumbai",
+    scopeLine: "Heavy-duty 3-stage Jaw, Cone, and VSI crushing installation producing premium cubical aggregate fractions and M-Sand.",
+    valueBand: "Asset ₹26 Cr",
+    featured: true,
+    serviceSlug: "turnkey-solutions",
+    status: "Completed",
+    location: "Taloja-Raigad Quarry Basin",
+    year: "2021",
+    summary: "Strategic aggregate processing facility supplying graded basalt aggregates, Granular Sub-Base (GSB), and manufactured sand for high-strength infrastructure.",
+    metrics: ["250 TPH Rating", "3-Stage Jaw-Cone-VSI", "4-Deck Graded Screening"],
+    client: "JMV Material Procurement & Quarry Unit",
+    role: "Quarry Processing & Screening Asset",
+    scopeOfExecution: [
+      "Primary heavy-duty jaw crusher handling run-of-quarry basalt blocks up to 750 mm feed size",
+      "Secondary hydraulic cone crusher achieving balanced intermediate size reduction",
+      "Tertiary Vertical Shaft Impact (VSI) shaping chamber producing superior cubical aggregate indices",
+      "High-frequency 4-deck vibrating screens classifying 0-10mm, 10-20mm, 20-40mm, and M-Sand fractions"
+    ],
+    engineeringChallenges: [
+      "Maintaining aggregate flakiness and elongation indices below 15% to satisfy RDSO and NHAI structural standards",
+      "Comprehensive dust encapsulation and water sprinkler arrays controlling ambient quarry particulate"
+    ],
+    gallery: ["/src/assets/crusher-plant.jpg"],
+    machinerySpecs: {
+      plantType: "Crusher Plant",
+      capacityHeadline: "250 TPH",
+      capacityDetail: "Basalt Aggregate Processing Rating",
+      batchingControl: "PLC Automated Vibratory Feeders with Metal Detection Protection",
+      tphRating: "250 Tons Per Hour (Continuous Basalt Feed)",
+      aggregateProcessing: ["0-10mm Aggregates", "10-20mm Structural RCC", "20-40mm Railway Ballast", "Manufactured M-Sand", "GSB Sub-Base"],
+      operationalStatus: "Fully Operational",
+      locationBase: "Taloja-Raigad Quarry Basin, Mumbai",
+      complianceAudit: "IS 383:2016 Compliant Aggregates • Certified Flakiness < 15%",
+      powerDrive: "380 HP Combined Electric Drives with Heavy-Duty Planetary Gearboxes",
+    },
+    narrative: {
+      openingHook: "Situated in the hard-rock basalt formations of the Taloja-Raigad quarry belt, JMV's 250 tonne per hour stationary crushing and screening plant produces the certified stone aggregates and manufactured sand that form the bedrock of our civil infrastructure portfolio. In an industry where commercial quarry materials often suffer from excessive flakiness and inconsistent grading, our dedicated processing facility guarantees structural purity and reliable supply. The installation processes hard Deccan trap basalt into precision-graded aggregates that comfortably satisfy rigid railway, highway, and structural concrete criteria.",
+      technicalMechanics: "The crushing circuit utilizes a balanced three-stage mechanical reduction process designed to produce ideal cubical particle shapes. Large run-of-quarry boulders up to seven hundred fifty millimeters are fed into a heavy-duty primary jaw crusher that breaks the stone down to intermediate sizes. The rock then passes through a secondary hydraulic cone crusher before entering a high-speed Vertical Shaft Impact (VSI) chamber where rock-on-rock collision shears off sharp edges, producing premium cubical stone with combined flakiness and elongation indices held reliably below fifteen percent.",
+      constructionApplications: "Crushed stone is sorted across inclined multi-deck vibrating screens that classify multiple commercial fractions simultaneously, including ten-millimeter and twenty-millimeter structural concrete aggregates, forty-millimeter track ballast for railway embankments, and Granular Sub-Base road stone. The plant also features an advanced dry classification unit that manufactures engineered M-Sand, washing out excess micro-fines to create a sustainable, high-workability alternative to natural river sand that improves compressive strength without driving up water requirements.",
+      reliabilityDeployment: "Environmental protection is maintained through comprehensive water-misting arrays that suppress dust at every transfer chute, screen deck, and stockpile bay. Every production shift is monitored by our on-site testing facility, conducting regular sieve analyses, Los Angeles abrasion checks, and aggregate impact value tests under Bureau of Indian Standards code IS 383. JMV supplies bulk aggregate consignments for regional infrastructure contractors, ready mix producers, and railway siding projects across the greater Mumbai and Konkan corridors, backed by computerized weighbridge ticketing and twenty-four-hour fleet dispatch.",
+    },
   },
 ];

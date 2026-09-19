@@ -28,12 +28,20 @@ import project1 from "@/assets/project-1.jpg";
 import project2 from "@/assets/project-2.jpg";
 import project3 from "@/assets/project-3.jpg";
 import project4 from "@/assets/project-4.jpg";
+import rmcPlantImg from "@/assets/rmc-plant.jpg";
+import asphaltPlantImg from "@/assets/asphalt-plant.jpg";
+import crusherPlantImg from "@/assets/crusher-plant.jpg";
+import { MachineryCard } from "@/components/MachineryCard";
+import { ProjectCard } from "@/components/ProjectCard";
 
 const imageMap: Record<string, string> = {
   "/src/assets/project-1.jpg": project1,
   "/src/assets/project-2.jpg": project2,
   "/src/assets/project-3.jpg": project3,
   "/src/assets/project-4.jpg": project4,
+  "/src/assets/rmc-plant.jpg": rmcPlantImg,
+  "/src/assets/asphalt-plant.jpg": asphaltPlantImg,
+  "/src/assets/crusher-plant.jpg": crusherPlantImg,
 };
 
 const segments: { label: string; value: "All" | ProjectSegment }[] = [
@@ -55,18 +63,26 @@ const fadeUp = {
   initial: { opacity: 0, y: 20 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, amount: 0.15 },
-  transition: { duration: 0.5, ease: "easeOut" },
+  transition: { duration: 0.5, ease: "easeOut" as const },
 };
 
 export default function ProjectsPage() {
   const [selectedSegment, setSelectedSegment] = useState<"All" | ProjectSegment>("All");
   const [selectedLocation, setSelectedLocation] = useState<string>("All");
 
-  // Filter completed projects
+  // Filter completed civil projects (machinery has its own dedicated section)
   const completedProjects = useMemo(() => {
     return projectsData.filter((project) => {
       const isCompleted = project.status === "Completed";
       if (!isCompleted) return false;
+      // Do NOT include heavy machinery plants in Completed Civil Projects
+      if (
+        project.category === "Plants & Machinery" ||
+        project.segment === "Plants & Machinery" ||
+        project.machinerySpecs
+      ) {
+        return false;
+      }
 
       const matchesSegment =
         selectedSegment === "All" || project.segment === selectedSegment;
@@ -77,6 +93,13 @@ export default function ProjectsPage() {
       return matchesSegment && matchesLocation;
     });
   }, [selectedSegment, selectedLocation]);
+
+  // Dedicated In-House Plant & Machinery Assets
+  const machineryAssets = useMemo(() => {
+    return projectsData.filter(
+      (project) => project.category === "Plants & Machinery" || project.machinerySpecs
+    );
+  }, []);
 
   // Upcoming projects (scheduled pipeline)
   const upcomingProjects = useMemo(() => {
@@ -165,10 +188,17 @@ export default function ProjectsPage() {
               <ArrowRight className="h-3.5 w-3.5 text-[#E65100]" />
             </a>
             <a
+              href="#plant-machinery-assets"
+              className="inline-flex items-center gap-2 border border-[#E65100]/50 bg-[#E65100]/10 px-4 py-2 font-mono text-xs font-bold text-white transition-colors hover:bg-[#E65100] hover:text-white"
+            >
+              <span>03. Plant & Machinery Assets</span>
+              <ArrowRight className="h-3.5 w-3.5 text-[#E65100]" />
+            </a>
+            <a
               href="#upcoming-projects"
               className="inline-flex items-center gap-2 border border-white/20 bg-white/5 px-4 py-2 font-mono text-xs text-neutral-300 transition-colors hover:border-[#E65100] hover:text-white"
             >
-              <span>03. Upcoming Projects</span>
+              <span>04. Upcoming Projects</span>
               <ArrowRight className="h-3.5 w-3.5 text-[#E65100]" />
             </a>
           </div>
@@ -246,88 +276,11 @@ export default function ProjectsPage() {
 
           {/* Completed Projects Grid */}
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {completedProjects.map((project) => {
-              const imageSrc = imageMap[project.gallery[0]] ?? project.gallery[0];
-              return (
-                <motion.article
-                  key={project.slug}
-                  {...fadeUp}
-                  className="group flex flex-col justify-between border border-neutral-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#E65100]/60 hover:shadow-xl"
-                >
-                  <div>
-                    {/* Aspect-Ratio Photo Container */}
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#271E18]">
-                      <img
-                        src={imageSrc}
-                        alt={project.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-
-                      {/* Floating Badges */}
-                      <div className="absolute inset-x-3.5 top-3.5 flex items-center justify-between">
-                        <span className="border border-white/20 bg-black/60 px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
-                          {project.authority}
-                        </span>
-
-                        <span className="border border-emerald-500/40 bg-black/70 px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-wider text-emerald-400 backdrop-blur-md">
-                          COMPLETED • {project.year}
-                        </span>
-                      </div>
-
-                      {/* Location Chip */}
-                      <div className="absolute bottom-3 left-3.5 flex items-center gap-1.5 border border-white/20 bg-black/70 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-neutral-200 backdrop-blur-sm">
-                        <MapPin className="h-3 w-3 text-[#E65100]" />
-                        <span>{project.cityHub}</span>
-                      </div>
-                    </div>
-
-                    {/* Content */}
-                    <div className="p-6">
-                      <div className="flex items-center justify-between gap-2 border-b border-neutral-100 pb-3 font-mono text-[10px] text-neutral-500">
-                        <span className="uppercase tracking-wider text-[#E65100] font-bold">
-                          {project.segment}
-                        </span>
-                        <span className="font-bold text-[#18181B]">{project.valueBand}</span>
-                      </div>
-
-                      <h3 className="mt-3 font-mono text-xl font-bold leading-snug tracking-tight text-[#18181B] transition-colors group-hover:text-[#E65100]">
-                        {project.title}
-                      </h3>
-
-                      <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-neutral-600">
-                        {project.scopeLine || project.summary}
-                      </p>
-
-                      {/* Technical Spec Metrics */}
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        {project.metrics.slice(0, 3).map((m) => (
-                          <span
-                            key={m}
-                            className="border border-neutral-200 bg-[#FAFAFA] px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-neutral-700"
-                          >
-                            {m}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Card Footer Link */}
-                  <div className="border-t border-neutral-100 bg-[#FAFAFA] px-6 py-3.5">
-                    <Link
-                      to="/projects/$slug"
-                      params={{ slug: project.slug }}
-                      className="inline-flex items-center justify-between w-full font-mono text-xs font-bold uppercase tracking-wider text-[#E65100] transition-colors hover:text-[#2C1D11]"
-                    >
-                      <span>Explore Technical Dossier</span>
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                    </Link>
-                  </div>
-                </motion.article>
-              );
-            })}
+            {completedProjects.map((project) => (
+              <motion.div key={project.slug} {...fadeUp} className="flex">
+                <ProjectCard project={project} className="w-full" />
+              </motion.div>
+            ))}
           </div>
 
           {completedProjects.length === 0 && (
@@ -358,14 +311,87 @@ export default function ProjectsPage() {
       </section>
 
       {/* =========================================================================
-          SECTION 3: UPCOMING PROJECTS (THIRD IN FLOW)
+          SECTION 3: PLANT & MACHINERY ASSETS (DEDICATED SECTION)
+         ========================================================================= */}
+      <section id="plant-machinery-assets" className="py-20 lg:py-28 border-t border-neutral-200 bg-[#FAFAFA]">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <motion.div {...fadeUp} className="max-w-4xl">
+            <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E65100]">
+              <span className="h-1.5 w-1.5 bg-[#E65100]" />
+              <span>03 // IN-HOUSE INDUSTRIAL INFRASTRUCTURE</span>
+            </div>
+            <h2 className="mt-3 font-mono text-3xl font-black uppercase tracking-tight text-[#18181B] sm:text-4xl">
+              Plant & Machinery Assets
+            </h2>
+            <div className="mt-3 h-1 w-12 bg-[#E65100]" aria-hidden="true" />
+            <p className="mt-5 text-base leading-relaxed text-neutral-700 sm:text-lg">
+              To eliminate commercial supply chain bottlenecks and guarantee total adherence to structural tolerances, JMV Infra owns and operates high-capacity industrial production assets across Western India. By maintaining direct mechanical ownership over our automated concrete batching facilities, continuous electronic asphalt plants, and three-stage basalt crushing circuits, our engineering divisions control material gradation, mix temperatures, and continuous pour schedules with zero third-party dependency.
+            </p>
+          </motion.div>
+
+          {/* High-Level Technical Capacity Cards (B2B Engineering Overview, No Bullets) */}
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <motion.div {...fadeUp} className="border border-neutral-200 bg-white p-5 shadow-sm">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#E65100]">
+                RMC Batching Fleet
+              </span>
+              <p className="mt-2 font-mono text-2xl font-black text-[#18181B]">90 m³/hr</p>
+              <p className="mt-1 text-xs leading-relaxed text-neutral-600">
+                SCADA-automated twin-shaft planetary mixer with computerized moisture probes and continuous batch calibration.
+              </p>
+            </motion.div>
+
+            <motion.div {...fadeUp} className="border border-neutral-200 bg-white p-5 shadow-sm">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#E65100]">
+                Asphalt Hot Drum Mix
+              </span>
+              <p className="mt-2 font-mono text-2xl font-black text-[#18181B]">160 TPH</p>
+              <p className="mt-1 text-xs leading-relaxed text-neutral-600">
+                Continuous thermo-drum drying with low-NOx burners, computerized bitumen metering, and pulse-jet baghouse filtration.
+              </p>
+            </motion.div>
+
+            <motion.div {...fadeUp} className="border border-neutral-200 bg-white p-5 shadow-sm">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#E65100]">
+                Basalt Stone Crushing
+              </span>
+              <p className="mt-2 font-mono text-2xl font-black text-[#18181B]">250 TPH</p>
+              <p className="mt-1 text-xs leading-relaxed text-neutral-600">
+                Stationary 3-stage Jaw-Cone-VSI circuit producing cubical aggregates and manufactured M-Sand under IS 383 standards.
+              </p>
+            </motion.div>
+
+            <motion.div {...fadeUp} className="border border-neutral-200 bg-white p-5 shadow-sm">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#E65100]">
+                Operational Reliability
+              </span>
+              <p className="mt-2 font-mono text-2xl font-black text-[#18181B]">100% Captive</p>
+              <p className="mt-1 text-xs leading-relaxed text-neutral-600">
+                Full generator redundancy, bulk raw material silos, and dedicated fleet dispatch for scheduled major pours.
+              </p>
+            </motion.div>
+          </div>
+
+          {/* Plant & Machinery Minimal Asset Cards */}
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {machineryAssets.map((plant) => (
+              <motion.div key={plant.slug} {...fadeUp} className="flex">
+                <MachineryCard project={plant} className="w-full" />
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          SECTION 4: UPCOMING PROJECTS (FOURTH IN FLOW)
          ========================================================================= */}
       <section id="upcoming-projects" className="py-20 lg:py-28 border-t border-neutral-200 bg-white">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <motion.div {...fadeUp} className="max-w-3xl">
             <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E65100]">
               <span className="h-1.5 w-1.5 bg-[#E65100]" />
-              <span>03 // FUTURE INFRASTRUCTURE PIPELINE</span>
+              <span>04 // FUTURE INFRASTRUCTURE PIPELINE</span>
             </div>
             <h2 className="mt-3 font-mono text-3xl font-black uppercase tracking-tight text-[#18181B] sm:text-4xl">
               Upcoming Projects & Pipeline
@@ -378,7 +404,8 @@ export default function ProjectsPage() {
 
           <div className="mt-12 space-y-6">
             {upcomingProjects.map((project, index) => {
-              const imageSrc = imageMap[project.gallery[0]] ?? project.gallery[0];
+              const galleryCover = project.gallery[0] ?? "";
+              const imageSrc = imageMap[galleryCover] ?? galleryCover;
               return (
                 <motion.article
                   key={project.slug}

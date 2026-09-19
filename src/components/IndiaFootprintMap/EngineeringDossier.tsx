@@ -182,7 +182,8 @@ export function EngineeringDossier({ hub, onClose }: EngineeringDossierProps) {
               <div className="mt-4 space-y-4">
                 {regionalProjects.map((project) => {
                   if (!project) return null;
-                  const thumb = imageMap[project.gallery[0]] ?? project.gallery[0];
+                  const galleryCover = project.gallery[0] ?? "";
+                  const thumb = imageMap[galleryCover] ?? galleryCover;
 
                   return (
                     <article
