@@ -49,7 +49,7 @@ export const footprintHubs: FootprintHub[] = [
       keyClients: "BMC, MMRDA, Western Railway",
     },
     clientAuthorities: ["BMC", "MMRDA", "Western Railway", "MIDC"],
-    featuredProjectSlugs: ["western-railway-fob", "bmc-swd-corridor", "mmrda-transit-hub"],
+    featuredProjectSlugs: ["orchid-school-masjid-bandar", "orchid-school-vikhroli-tiger-nagar", "mmrda-transit-hub"],
   },
   {
     id: "ahmedabad",

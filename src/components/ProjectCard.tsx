@@ -37,12 +37,17 @@ export function ProjectCard({
   const imageSrc = imageMap[galleryCover] ?? galleryCover;
 
   // 1. Metadata line: PROJECT TYPE · LOCATION
-  const rawType = project.machinerySpecs?.plantType || project.segment || project.category;
+  const rawType =
+    project.machinerySpecs?.plantType ||
+    (project.segment === "Educational Inst." ? "Institutional" : project.segment) ||
+    project.category;
   const projectType = rawType.toUpperCase();
   const rawLocation = project.machinerySpecs?.locationBase
     ? (project.machinerySpecs.locationBase.split(",")[0] ?? "")
         .replace(/Industrial Hub|Zone|Quarry Basin|Basin|Hub/gi, "")
         .trim()
+    : project.location.includes("Navi Mumbai")
+    ? "Navi Mumbai"
     : project.cityHub || (project.location.split(",")[0] ?? "").trim();
   const projectLocation = rawLocation.toUpperCase();
 
