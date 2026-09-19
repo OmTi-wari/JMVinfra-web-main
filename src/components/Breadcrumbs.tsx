@@ -42,7 +42,7 @@ export function Breadcrumbs() {
       const slug = segments[1];
       const service = servicesData.find((item) => item.slug === slug);
       if (service) {
-        label = service.title;
+        label = service.shortTitle ?? service.title;
       }
     }
 

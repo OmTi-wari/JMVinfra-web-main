@@ -12,7 +12,7 @@ const constructionServices = [
   { label: "Cargo & Logistics Hubs", href: "/services/cargo-logistics" },
   { label: "BMC Municipal Works", href: "/services/bmc-projects" },
   { label: "AMC Municipal Works", href: "/services/amc-projects" },
-  { label: "MMRDA Regional Infra", href: "/services/mmrd" },
+  { label: "MMRDA Regional Infrastructure", href: "/services/mmrd" },
 ];
 
 const infraServices = [

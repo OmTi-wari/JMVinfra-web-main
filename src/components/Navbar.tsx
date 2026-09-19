@@ -14,7 +14,7 @@ const constructionBuildingServices = [
   { label: "Cargo & Logistics Hubs", to: "/services/cargo-logistics", sub: "Heavy container yards & CFS" },
   { label: "BMC Municipal Works", to: "/services/bmc-projects", sub: "Mumbai urban roads & nullahs" },
   { label: "AMC Municipal Works", to: "/services/amc-projects", sub: "Ahmedabad civic infrastructure" },
-  { label: "MMRDA Regional Infra", to: "/services/mmrd", sub: "Transit links & utility diversions" },
+  { label: "MMRDA Regional Infrastructure", to: "/services/mmrd", sub: "Transit links & utility diversions" },
 ];
 
 const infraSolutionsServices = [
