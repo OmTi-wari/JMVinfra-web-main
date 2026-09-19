@@ -9,11 +9,15 @@ import project4 from "@/assets/project-4.jpg";
 import rmcPlantImg from "@/assets/rmc-plant.jpg";
 import asphaltPlantImg from "@/assets/asphalt-plant.jpg";
 import crusherPlantImg from "@/assets/crusher-plant.jpg";
+import orchidMasjidImg from "@/assets/orchid-masjid.png";
+import orchidSeawoodImg from "@/assets/orchid-seawood.png";
 import { ImageLightbox } from "@/components/ImageLightbox";
 import { ProjectCard } from "@/components/ProjectCard";
 import { projectsData } from "@/data/projectsData";
 
 const imageMap: Record<string, string> = {
+  "/src/assets/orchid-masjid.png": orchidMasjidImg,
+  "/src/assets/orchid-seawood.png": orchidSeawoodImg,
   "/src/assets/project-1.jpg": project1,
   "/src/assets/project-2.jpg": project2,
   "/src/assets/project-3.jpg": project3,

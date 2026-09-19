@@ -100,7 +100,7 @@ export const projectsData: ProjectItem[] = [
       "Executing continuous ready-mix concrete pours within dense urban South Mumbai access lanes with strict night transit restrictions",
       "Subterranean utility protection and zero-vibration construction adjacent to heritage and commercial neighbor structures"
     ],
-    gallery: ["/src/assets/project-1.jpg", "/src/assets/project-2.jpg"]
+    gallery: ["/src/assets/orchid-masjid.png", "/src/assets/project-1.jpg"]
   },
   {
     slug: "orchid-school-seawood",
@@ -134,7 +134,7 @@ export const projectsData: ProjectItem[] = [
       "Managing high marine moisture subsoil conditions through sulphate-resistant foundation footings",
       "Compressed 12-month turnkey handover schedule to allow administrative setup prior to academic session opening"
     ],
-    gallery: ["/src/assets/project-2.jpg", "/src/assets/project-3.jpg"]
+    gallery: ["/src/assets/orchid-seawood.png", "/src/assets/project-2.jpg"]
   },
   {
     slug: "orchid-school-vikhroli-tiger-nagar",
