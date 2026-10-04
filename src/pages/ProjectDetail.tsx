@@ -11,6 +11,15 @@ import asphaltPlantImg from "@/assets/asphalt-plant.jpg";
 import crusherPlantImg from "@/assets/crusher-plant.jpg";
 import orchidMasjidImg from "@/assets/orchid-masjid.png";
 import orchidSeawoodImg from "@/assets/orchid-seawood.png";
+import orchidVikhroliImg from "@/assets/orchid-vikhroli.png";
+import laxmiHeights1Img from "@/assets/laxmiheights1.png";
+import laxmiHeights2Img from "@/assets/laxmiheights2.png";
+import laxmiSanskrutiImg from "@/assets/laxmisanskruti.png";
+import laxmiCallistaImg from "@/assets/laxmicallista.png";
+import laxmiCallista2Img from "@/assets/laxmicallista2.png";
+import crewImg from "@/assets/crew.png";
+import cargoImg from "@/assets/cargo.png";
+import cargo2Img from "@/assets/cargo2.png";
 import { ImageLightbox } from "@/components/ImageLightbox";
 import { ProjectCard } from "@/components/ProjectCard";
 import { projectsData } from "@/data/projectsData";
@@ -18,6 +27,15 @@ import { projectsData } from "@/data/projectsData";
 const imageMap: Record<string, string> = {
   "/src/assets/orchid-masjid.png": orchidMasjidImg,
   "/src/assets/orchid-seawood.png": orchidSeawoodImg,
+  "/src/assets/orchid-vikhroli.png": orchidVikhroliImg,
+  "/src/assets/laxmiheights1.png": laxmiHeights1Img,
+  "/src/assets/laxmiheights2.png": laxmiHeights2Img,
+  "/src/assets/laxmisanskruti.png": laxmiSanskrutiImg,
+  "/src/assets/laxmicallista.png": laxmiCallistaImg,
+  "/src/assets/laxmicallista2.png": laxmiCallista2Img,
+  "/src/assets/crew.png": crewImg,
+  "/src/assets/cargo.png": cargoImg,
+  "/src/assets/cargo2.png": cargo2Img,
   "/src/assets/project-1.jpg": project1,
   "/src/assets/project-2.jpg": project2,
   "/src/assets/project-3.jpg": project3,
@@ -445,6 +463,13 @@ export default function ProjectDetailPage() {
                   <span className="font-mono text-xs text-neutral-500">Standard & Calibration</span>
                   <span className="text-sm font-semibold text-neutral-900 sm:text-right">
                     {specs.complianceAudit}
+                  </span>
+                </div>
+
+                <div className="py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                  <span className="font-mono text-xs text-neutral-500">Operational Workforce</span>
+                  <span className="text-sm font-semibold text-[#E65100] sm:text-right">
+                    100+ On-Ground Crew & Certified Plant Operators
                   </span>
                 </div>
               </>

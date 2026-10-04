@@ -13,6 +13,7 @@ export type ProjectSegment =
   | "SWD & Drainage"
   | "Educational Inst."
   | "Industrial RCC"
+  | "Residential RCC"
   | "Plants & Machinery";
 
 export type ProjectHub = "Mumbai" | "Ahmedabad";
@@ -168,7 +169,112 @@ export const projectsData: ProjectItem[] = [
       "Steep terrain rock cutting and slope stabilization on hillside margins of Vikhroli",
       "Maintaining zero-incident safety protocols while operating tower cranes adjacent to live residential zones"
     ],
-    gallery: ["/src/assets/project-3.jpg", "/src/assets/project-4.jpg"]
+    gallery: ["/src/assets/orchid-vikhroli.png", "/src/assets/project-3.jpg", "/src/assets/project-4.jpg"]
+  },
+  {
+    slug: "laxmi-heights",
+    title: "Laxmi Heights High-Rise Residential Tower",
+    shortTitle: "Laxmi Heights",
+    shortDescription: "Modern high-rise residential tower featuring cantilevered balcony architecture, seismic Zone III RCC structural frame, and designer facade.",
+    capacityOrFact: "G+14 Residential Tower",
+    category: "Buildings",
+    primaryCategory: "Buildings",
+    segment: "Residential RCC",
+    authority: "MCGM / Urban Planning Authority",
+    cityHub: "Mumbai",
+    scopeLine: "High-rise RCC framed superstructure, staggered cantilevered balconies, multi-tier shear walls, and turnkey architectural finishes.",
+    valueBand: "₹45 Cr+",
+    featured: true,
+    serviceSlug: "industrial-construction",
+    status: "Completed",
+    location: "Mumbai, Maharashtra",
+    year: "2024",
+    summary: "Complete structural civil execution and architectural exterior delivery of Laxmi Heights, a modern G+14 residential tower in Mumbai. Designed with earthquake-resistant reinforced concrete frames, cantilevered balcony geometries, and precision monolithic slab casting.",
+    metrics: ["G+14 Storey Tower", "Cantilever Balcony Geometry", "IS 1893 Seismic Compliance"],
+    client: "Laxmi Developers",
+    role: "Principal Civil & Structural Contractor",
+    scopeOfExecution: [
+      "Deep cast-in-situ bored piling and high-durability raft foundation anchored into hard basalt strata",
+      "Reinforced concrete shear wall and column frame construction utilizing computer-batched M40 grade concrete",
+      "Precision casting of staggered cantilevered balcony slabs with integrated crystalline damp-proofing membranes",
+      "Architectural textured facade plastering, weather-resistant silicone exterior coating, and designer fenestrations",
+      "Dual pressurized fire exit staircases, firefighting dry risers, and rooftop water distribution network"
+    ],
+    engineeringChallenges: [
+      "Executing high-elevation cantilevered balconies with specialized modular shoring systems within dense urban setback boundaries",
+      "Coordinating continuous ready-mix concrete pump delivery under tight nocturnal traffic windows in urban Mumbai"
+    ],
+    gallery: ["/src/assets/laxmiheights1.png", "/src/assets/laxmiheights2.png"]
+  },
+  {
+    slug: "laxmi-sanskruti",
+    title: "Laxmi Sanskruti Residential Complex",
+    shortTitle: "Laxmi Sanskruti",
+    shortDescription: "Gated multi-storey residential enclave engineered with earthquake-resistant RCC frame, landscaped entrance gate, and contemporary exterior architecture.",
+    capacityOrFact: "G+9 Residential Enclave",
+    category: "Buildings",
+    primaryCategory: "Buildings",
+    segment: "Residential RCC",
+    authority: "MCGM / Municipal Authority",
+    cityHub: "Mumbai",
+    scopeLine: "Earthquake-resistant RCC superstructure, ground stilt parking, ornamental gated entrance, and turnkey facade finishes.",
+    valueBand: "₹32 Cr+",
+    featured: true,
+    serviceSlug: "industrial-construction",
+    status: "Completed",
+    location: "Mumbai Metropolitan Region, Maharashtra",
+    year: "2023",
+    summary: "Turnkey civil structural construction of Laxmi Sanskruti, a contemporary mid-rise residential complex featuring G+9 floors, landscaped community entry portal, covered stilt parking, and thermally insulated exterior wall envelopes.",
+    metrics: ["G+9 Storey Complex", "Gated Community Infrastructure", "IS 456 & NBC Compliant"],
+    client: "Laxmi Group",
+    role: "EPC Civil & Structural Contractor",
+    scopeOfExecution: [
+      "Isolated and combined column footing foundations with anti-termite and damp-proofing barriers",
+      "Monolithic RCC slab and beam frame cast using computerized weigh-batched high-strength concrete",
+      "Architectural compound wall, security checkpoint, and automatic sliding gate portal civil works",
+      "Rainwater percolation harvesting chambers and integrated subterranean stormwater drainage network",
+      "High-performance exterior acrylic silicone paint system offering UV and monsoon resilience"
+    ],
+    engineeringChallenges: [
+      "Maintaining stringent vibration control while completing foundation excavations adjacent to active residential zones",
+      "Accelerated vertical formwork cycle delivering one slab floor every 12 days to meet possession commitments"
+    ],
+    gallery: ["/src/assets/laxmisanskruti.png"]
+  },
+  {
+    slug: "laxmi-callista",
+    title: "Laxmi Callista Luxury High-Rise Tower",
+    shortTitle: "Laxmi Callista",
+    shortDescription: "Signature high-rise residential tower featuring an ornamental multi-tier wave-pattern podium, panoramic glass balconies, and premium civil engineering.",
+    capacityOrFact: "G+18 Luxury Tower",
+    category: "Buildings",
+    primaryCategory: "Buildings",
+    segment: "Residential RCC",
+    authority: "MCGM / RERA Registered",
+    cityHub: "Mumbai",
+    scopeLine: "High-rise structural tower, multi-level wave-facade podium parking, clear-view glass balustrades, and high-speed elevator shafts.",
+    valueBand: "₹68 Cr+",
+    featured: true,
+    serviceSlug: "industrial-construction",
+    status: "Completed",
+    location: "Mumbai, Maharashtra",
+    year: "2024",
+    summary: "Landmark high-rise residential execution comprising G+18 storeys with a distinctive multi-level podium featuring custom precast wave-pattern ventilation screens, full-height architectural fenestrations, glass-railed viewing balconies, and advanced seismic safety engineering.",
+    metrics: ["G+18 High-Rise Tower", "Multi-Tier Wave Podium", "Premium Glass Balconies"],
+    client: "Laxmi Group",
+    role: "Principal EPC Civil Contractor",
+    scopeOfExecution: [
+      "Heavy raft foundation resting on socketed rock piles for superior overturning stability and zero differential settlement",
+      "Multi-level parking podium construction with custom precast architectural wave screening",
+      "High-strength M45 grade concrete core shear walls with automated jump-form system",
+      "Toughened glass balcony railing anchoring with corrosion-resistant SS316 fittings",
+      "Complete MEP service risers, dual-pump fire hydrant networks, and rooftop recreational terrace"
+    ],
+    engineeringChallenges: [
+      "Complex geometry and alignment of the signature wave-pattern precast facade elements across the multi-level podium",
+      "Wind tunnel and dynamic lateral load dampening for G+18 elevation facing high-velocity coastal drafts"
+    ],
+    gallery: ["/src/assets/laxmicallista2.png", "/src/assets/laxmicallista.png"]
   },
   {
     slug: "mmrda-transit-hub",
@@ -326,35 +432,39 @@ export const projectsData: ProjectItem[] = [
     gallery: ["/src/assets/project-1.jpg", "/src/assets/project-3.jpg"],
   },
   {
-    slug: "western-airport-cargo-terminal",
-    title: "Western Region Airport Cargo & EPC Terminal",
-    category: "Buildings",
-    primaryCategory: "Buildings",
+    slug: "ahmedabad-airport-cargo-terminal",
+    title: "Ahmedabad International Airport Cargo Terminal & Logistics Complex",
+    shortTitle: "Ahmedabad Airport Cargo Terminal",
+    shortDescription: "Specialized airside cargo terminal construction comprising heavy-duty RCC superstructure, automated freight bays, and airside logistics infrastructure at SVPIA.",
+    capacityOrFact: "Airside Cargo Logistics Hub",
+    category: "Infrastructure",
+    primaryCategory: "Infrastructure",
     segment: "Airport & Cargo",
-    authority: "AAI",
-    cityHub: "Mumbai",
-    scopeLine: "Wide-span portal frame steel logistics terminal, heavy-duty apron paving, and airside civil interface.",
+    authority: "AAI / SVPIA Airport Authority",
+    cityHub: "Ahmedabad",
+    scopeLine: "Airside multi-tier cargo logistics terminal, heavy RCC framed superstructure, automated freight bays, and airside pavement civil works.",
     valueBand: "₹95 Cr+",
     featured: true,
-    serviceSlug: "airport-epc",
+    serviceSlug: "cargo-logistics",
     status: "Ongoing",
-    location: "Western Region, Maharashtra",
-    year: "2024",
-    summary: "Airside logistics facility featuring 45m clear-span pre-engineered steel portal frames, laser-screeded vacuum dewatered industrial flooring, and cold chain handling bays.",
-    metrics: ["45m Clear Span", "8 T/sq.m Floor Load", "Airside Security Protocol"],
-    client: "Airports Authority of India (AAI) / Logistics Partner",
-    role: "EPC Building & Apron Contractor",
+    location: "Sardar Vallabhbhai Patel International Airport (SVPIA), Ahmedabad, Gujarat",
+    year: "2024 - 2025",
+    summary: "Comprehensive airside civil execution and structural superstructure construction of the Ahmedabad International Airport Cargo Terminal at SVPIA. Engineered for high-throughput freight operations, the complex features multi-tier reinforced concrete cargo processing blocks, automated Unit Load Device (ULD) storage floors, heavy crane gantry supports, temperature-controlled cold chain facilities, and airside aircraft circulation aprons.",
+    metrics: ["Airside Cargo Complex", "Heavy RCC Superstructure", "BCAS & AAI Compliant"],
+    client: "Airports Authority of India (AAI) / Ahmedabad Airport Terminal Operations",
+    role: "Principal Airside Civil & Superstructure Contractor",
     scopeOfExecution: [
-      "Cast-in-situ stub columns and grade slab with steel-fibre reinforced concrete",
-      "Heavy PEB portal frame erection with standing seam insulated roof cladding",
-      "High-spec docking bays with hydraulic levelers and overhead sectional shutters",
-      "Perimeter security RCC walling with crash-rated vehicular gates and blast protection"
+      "Deep foundation bored piling and high-durability raft foundations anchored to withstand heavy static and dynamic freight loads",
+      "Reinforced concrete moment-resisting framed superstructure with heavy column bays and multi-level floor casting",
+      "Specialized airside GSE (Ground Support Equipment) circulation aprons, high-strength PQC pavements, and security perimeter fencing",
+      "Integrated temperature-controlled cold storage zones, hazardous material containment cells, and automated ULD sorting bays",
+      "Airside stormwater drainage channels, subterranean fuel interceptor chambers, and high-mast apron lighting civils"
     ],
     engineeringChallenges: [
-      "Operating within high-security airside operational envelope with strict height crane clearances",
-      "Super-flat floor flatness tolerance (FM2 special) for high-reach material stackers"
+      "Executing deep foundation piling, heavy formwork, and tower crane operations within active airside operational zones under strict height clearances and zero-FOD (Foreign Object Debris) security protocols",
+      "Pouring high-strength monolithic industrial floor slabs with strict FM2 surface flatness tolerances to facilitate high-reach automated cargo stackers and heavy forklift operations"
     ],
-    gallery: ["/src/assets/project-2.jpg", "/src/assets/project-4.jpg"],
+    gallery: ["/src/assets/cargo.png", "/src/assets/cargo2.png"]
   },
   {
     slug: "gujarat-highway-epc",

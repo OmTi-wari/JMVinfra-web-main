@@ -66,17 +66,18 @@ export const footprintHubs: FootprintHub[] = [
     statusText: "Civic Infrastructure & Turnkey Superstructures",
     description: "Regional base powering municipal arterial road widening, institutional campuses, stormwater conduits, and industrial floor engineering across Gujarat.",
     focusSectors: [
+      "Airport & Air Cargo Civils",
       "AMC Urban Infrastructure",
       "Arterial Road Networks",
       "Turnkey Educational Campuses",
     ],
     metrics: {
-      totalWorks: "12+ Packages",
-      valueBand: "₹180 Cr+ Portfolio",
-      keyClients: "AMC, Gujarat PWD, Education Dept",
+      totalWorks: "14+ Packages",
+      valueBand: "₹275 Cr+ Portfolio",
+      keyClients: "AAI / SVPIA, AMC, Gujarat PWD",
     },
-    clientAuthorities: ["AMC", "Gujarat PWD", "AUDA"],
-    featuredProjectSlugs: ["amc-arterial-corridor", "ahmedabad-educational-campus"],
+    clientAuthorities: ["AAI / SVPIA", "AMC", "Gujarat PWD", "AUDA"],
+    featuredProjectSlugs: ["ahmedabad-airport-cargo-terminal", "amc-arterial-corridor", "ahmedabad-educational-campus"],
   },
   {
     id: "delhi",

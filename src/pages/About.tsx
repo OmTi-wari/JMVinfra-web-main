@@ -12,6 +12,7 @@ import orchidMasjidImg from "@/assets/orchid-masjid.png";
 import project1Img from "@/assets/project-1.jpg";
 import santoshImg from "@/assets/santosh.jpeg";
 import pushpaImg from "@/assets/Pushpa.png";
+import crewImg from "@/assets/crew.png";
 import { leadershipMembers } from "@/data/teamData";
 
 export default function AboutPage() {
@@ -498,6 +499,45 @@ export default function AboutPage() {
                   </div>
                 </div>
               ))}
+            </div>
+
+            {/* 100+ On-Ground Operations & Machinery Crew Banner */}
+            <div className="mt-10 border border-neutral-200 bg-[#241C16] p-6 text-white sm:p-8">
+              <div className="grid gap-6 md:grid-cols-12 md:items-center">
+                <div className="md:col-span-5 overflow-hidden border border-white/10 aspect-[16/11]">
+                  <img
+                    src={crewImg}
+                    alt="JMV Infra 100+ Operations Crew"
+                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="md:col-span-7">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#E65100]">
+                    FIELD EXECUTION FORCE
+                  </span>
+                  <h5 className="mt-1 font-sans text-xl font-bold text-white sm:text-2xl">
+                    100+ On-Ground Plant & Machinery Operations Crew
+                  </h5>
+                  <p className="mt-2 text-sm leading-relaxed text-neutral-300">
+                    Behind our project leadership is a battle-tested workforce of more than 100 certified heavy machinery operators, batching technicians, concrete pump specialists, mechanics, and site safety stewards driving continuous round-the-clock infrastructure delivery.
+                  </p>
+                  <div className="mt-4 flex flex-wrap items-center gap-3">
+                    <span className="inline-flex items-center gap-1.5 border border-white/15 bg-white/5 px-3 py-1 font-mono text-[11px] text-neutral-200">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#E65100]" />
+                      100+ Active Crew
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 border border-white/15 bg-white/5 px-3 py-1 font-mono text-[11px] text-neutral-200">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#E65100]" />
+                      24/7 Shift Mobilization
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 border border-white/15 bg-white/5 px-3 py-1 font-mono text-[11px] text-neutral-200">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#E65100]" />
+                      100% PPE & IS Compliant
+                    </span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

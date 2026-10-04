@@ -15,12 +15,28 @@ import project3 from "@/assets/project-3.jpg";
 import project4 from "@/assets/project-4.jpg";
 import orchidMasjidImg from "@/assets/orchid-masjid.png";
 import orchidSeawoodImg from "@/assets/orchid-seawood.png";
+import orchidVikhroliImg from "@/assets/orchid-vikhroli.png";
+import laxmiHeights1Img from "@/assets/laxmiheights1.png";
+import laxmiHeights2Img from "@/assets/laxmiheights2.png";
+import laxmiSanskrutiImg from "@/assets/laxmisanskruti.png";
+import laxmiCallistaImg from "@/assets/laxmicallista.png";
+import laxmiCallista2Img from "@/assets/laxmicallista2.png";
+import cargoImg from "@/assets/cargo.png";
+import cargo2Img from "@/assets/cargo2.png";
 import { type FootprintHub } from "@/data/footprintData";
 import { projectsData } from "@/data/projectsData";
 
 const imageMap: Record<string, string> = {
   "/src/assets/orchid-masjid.png": orchidMasjidImg,
   "/src/assets/orchid-seawood.png": orchidSeawoodImg,
+  "/src/assets/orchid-vikhroli.png": orchidVikhroliImg,
+  "/src/assets/laxmiheights1.png": laxmiHeights1Img,
+  "/src/assets/laxmiheights2.png": laxmiHeights2Img,
+  "/src/assets/laxmisanskruti.png": laxmiSanskrutiImg,
+  "/src/assets/laxmicallista.png": laxmiCallistaImg,
+  "/src/assets/laxmicallista2.png": laxmiCallista2Img,
+  "/src/assets/cargo.png": cargoImg,
+  "/src/assets/cargo2.png": cargo2Img,
   "/src/assets/project-1.jpg": project1,
   "/src/assets/project-2.jpg": project2,
   "/src/assets/project-3.jpg": project3,
