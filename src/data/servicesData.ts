@@ -5,6 +5,10 @@ import civicImage from "@/assets/project-4.jpg";
 import heroImage from "@/assets/hero.jpg";
 import aboutImage from "@/assets/about.jpg";
 import statementImage from "@/assets/statement.jpg";
+import brickImage from "@/assets/brick.png";
+import membraneImage from "@/assets/membrane.png";
+import landsurvey1Image from "@/assets/landsurvey1.png";
+import landsurvey2Image from "@/assets/landsurvey2.png";
 
 export type ServiceSolution = {
   title: string;
@@ -1137,6 +1141,162 @@ export const servicesData: ServiceDetail[] = [
     scopeItems: [
       { title: "State Highway Paving", description: "WMM and Bituminous Concrete wearing courses.", metric: "MoRTH 5th Rev" },
       { title: "Bridge Approaches", description: "Compacted embankments and friction slabs.", metric: "IRC Bridge Spec" },
+    ],
+  },
+
+  // 15. Waterproofing Solutions
+  {
+    id: "waterproofing",
+    slug: "waterproofing",
+    title: "Waterproofing Solutions",
+    shortTitle: "Waterproofing Solutions",
+    eyebrow: "PROTECTION // MEMBRANE & BRICK COBA",
+    category: "Infra & Solutions",
+    shortDescription: "Torch-on APP/SBS membrane roofing, multi-layer brick bat coba, PU coatings, and structural leakage prevention.",
+    summary: "Comprehensive structural waterproofing delivering heavy-duty torch-applied bituminous membrane roofing, traditional brick bat coba with china mosaic finishes, elastomeric PU coatings, and basement injection grouting.",
+    heroImage: membraneImage,
+    aboutTitle: "Structural Waterproofing & Membrane Roofing in India",
+    aboutStory: [
+      "In India's tropical climate, torrential monsoon downpours combined with scorching summer heat create intense thermal expansion and contraction cycles in concrete roof slabs. Minor shrinkage hairline cracks rapidly develop into severe capillary seepage paths, corroding internal steel rebar, weakening structural slabs, causing ceiling dampness, and peeling interior finishes.",
+      "Membrane Roofing Technology: We deploy advanced Atactic Polypropylene (APP) and Styrene-Butadiene-Styrene (SBS) polymer-modified bituminous membranes. Reinforced with high-tensile non-woven spunbond polyester mats, these 3mm to 4mm sheets are torch-welded over high-penetration bituminous primers using LPG flame torches. The heat-fused 100mm side overlaps and 150mm end overlaps create a seamless, impenetrable, and elastomeric water barrier capable of bridging building movement cracks with over 300% elongation.",
+      "Brick Membrane & Brick Bat Coba: A time-tested, proven waterproofing and thermal insulation methodology widely trusted across India. The system comprises a rich polymer-modified cement slurry coat, hand-packed thoroughly soaked well-burnt clay brick bats (50mm to 120mm) embedded in waterproof cement mortar (1:4), and finished with a smooth cementitious grouting. Topped with white or colored china mosaic tiles, it provides dual benefits: superior solar heat reflection that cools top-floor interiors and flawless gravity drainage slopes (minimum 1:80) directing torrential storm runoff toward rainwater downspouts.",
+      "At JMV Engineering Infra, our waterproofing packages are engineered for generational durability. From surface scarification, high-pressure dust vacuuming, and 45-degree angle parapet coving fillets to puddle flange pipe penetration encasement and mandatory 72-hour continuous flood ponding tests, we guarantee leak-free protection for residential towers, commercial podiums, and industrial plants.",
+    ],
+    applications: [
+      "Torch-Applied APP Membrane Roofing",
+      "Brick Bat Coba with China Mosaic",
+      "Podium & Terrace Slab Sealing",
+      "Basement Retaining Wall Waterproofing",
+    ],
+    whyItFails: {
+      title: "Why Waterproofing Projects Fail — And How to Avoid It",
+      paragraphs: [
+        "Waterproofing projects frequently fail at horizontal-to-vertical parapet wall junctions where movement joints are omitted, or when contractors torch membranes over unprimed, damp, or dusty concrete, resulting in adhesion blisters, trapped moisture vapor, and seam separation.",
+        "In traditional brick bat coba installations, failure occurs when contractors use dry or unsoaked porous bricks that suck water out of the bonding mortar, or when insufficient drainage slopes (less than 1:100) allow water to pond indefinitely, gradually penetrating micro-fractures into the RCC slab.",
+        "JMV prevents these failures through 45-degree polymer-modified mortar fillet coving at all 90° corners, double-coat solvent-based primer application, laser-leveled 1:80 gradient screeding, and mandatory 72-hour hydrostatic ponding inspections before applying protective screeds or mosaic tiles.",
+      ],
+    },
+    whyChooseJmv: {
+      title: "Why Choose JMV for Waterproofing Solutions in India",
+      paragraphs: [
+        "JMV deploys certified applicators skilled in both modern torch-on polymer bituminous membranes and traditional multi-tier brick bat coba execution across residential developments, industrial sheds, and commercial terraces.",
+        "We source industrial-grade materials from ISO-certified manufacturers: high-GSM polyester-reinforced APP/SBS membranes, crystalline bonding slurries, and elastomeric polyurethane hybrid coatings.",
+        "Every project is backed by comprehensive leak diagnosis, rigorous QA/QC documentation, and long-term leak-free structural performance warranties.",
+      ],
+      badges: [
+        "IS:1346 & IS:2645 Compliant",
+        "72-Hour Pond Testing Certified",
+        "Torch-On Membrane Specialists",
+        "10+ Year Leak-Free Warranty",
+      ],
+    },
+    solutionsHeadline: "Engineered Waterproofing Systems Built for Tropical Monsoons and Extreme Thermal Cycles",
+    solutionsSubtext: "Water ingress destroys concrete foundations and corrodes internal rebar. JMV delivers specialized membrane roofing and brick coba systems designed for permanent leak protection.",
+    solutions: [
+      {
+        title: "Torch-On APP & SBS Bituminous Membrane Roofing",
+        description: "Heavy-duty 3mm/4mm polymer-modified bituminous membranes reinforced with non-woven spunbond polyester. Heat-welded using LPG torches over primed RCC slabs, creating a seamless, elastomeric barrier with superior crack-bridging and UV resistance.",
+        image: membraneImage,
+      },
+      {
+        title: "Brick Bat Coba & Brick Membrane System",
+        description: "Time-tested multi-layer waterproofing and insulation utilizing soaked high-density brick bats embedded in waterproof cement mortar (1:4), complete with parapet coving fillets and reflective china mosaic tiles for heat reflection and positive slope drainage.",
+        image: brickImage,
+      },
+      {
+        title: "Liquid Applied Elastomeric PU & Injection Grouting",
+        description: "Seamless liquid polyurethane elastomeric membranes for complex geometric terraces and service areas, combined with high-pressure polyurethane and epoxy injection grouting for negative-side basement wall cracks and expansion joint sealing.",
+        image: statementImage,
+      },
+    ],
+    collageImages: [membraneImage, brickImage, statementImage, aboutImage],
+    quickSpecs: {
+      primaryDelivery: "Turnkey Waterproofing / Subcontract",
+      executionAuthorities: "PWD / BMC / Private Developers",
+      qualityStandard: "IS:1346, IS:2645 & IS:3067 Standards",
+      turnaround: "Surface Prep & 72-Hr Pond Testing",
+    },
+    scopeItems: [
+      { title: "APP Membrane Roofing", description: "Torch-on 3mm/4mm polyester-reinforced membrane.", metric: "4mm APP Membrane" },
+      { title: "Brick Bat Coba", description: "Graded brick bats, waterproof mortar & china mosaic.", metric: "1:80 Gradient Slope" },
+    ],
+  },
+
+  // 16. Land Surveying & Geomatics
+  {
+    id: "land-surveying",
+    slug: "land-surveying",
+    title: "Land Surveying & Geomatics",
+    shortTitle: "Land Surveying",
+    eyebrow: "GEOMATICS // TOPOGRAPHY & BOUNDARY MAPPING",
+    category: "Infra & Solutions",
+    shortDescription: "High-precision total station topographical surveys, DGPS geodetic mapping, boundary demarcation, and contour analysis.",
+    summary: "Precision engineering surveys delivering millimeter-accurate topography, contour mapping, boundary demarcation, and cadastral verifications using modern electronic Total Stations, RTK-DGPS, and digital elevation modeling.",
+    heroImage: landsurvey1Image,
+    aboutTitle: "Engineering Land Surveying & Geomatics in India",
+    aboutStory: [
+      "Every major civil, highway, residential, and industrial project begins with accurate ground data. Inaccurate initial site surveys or ambiguous boundary demarcations lead to catastrophic construction revisions, property boundary disputes, earthwork cut-and-fill calculation errors, and chronic drainage failure across finished sites.",
+      "Electronic Total Station & Topographical Surveys: JMV deploys modern electronic Total Stations equipped with high-precision optical lenses, EDM (Electronic Distance Measurement), and dual-axis compensators. Our experienced surveying engineers capture millimeter-accurate 3D coordinates (Northing, Easting, Elevation) of natural ground profiles, existing structures, utility lines, tree locations, and road centerlines.",
+      "Boundary Demarcation & Perimeter Alignment: Reconciling revenue maps, CTS survey numbers, 7/12 extracts, and municipal master plan alignments on physical terrain. We establish permanent benchmark monuments, layout reference grids, boundary fencing coordinates, and sports field perimeters, ensuring structural excavation aligns perfectly with architectural master plans and statutory setback clearances.",
+      "Digital Deliverables & Volumetric Modeling: Field data is converted into comprehensive AutoCAD DWG topographical drawings, 0.5m-interval contour maps, Digital Elevation Models (DEM), and cut-and-fill volumetric estimations. This empowers structural planners and earthmoving contractors to calculate excavation volumes with mathematical certainty, optimizing budget and schedule.",
+    ],
+    applications: [
+      "Topographical & Contour Surveys",
+      "Boundary Demarcation & CTS Verification",
+      "Earthwork Cut & Fill Volumetric Calculations",
+      "Construction Grid & Column Alignment Layout",
+    ],
+    whyItFails: {
+      title: "Why Land Surveying Projects Fail — And How to Avoid It",
+      paragraphs: [
+        "Surveying inaccuracies typically stem from uncalibrated optical instruments, inadequate closed-loop traverse verification, or failure to apply atmospheric temperature and pressure corrections over long sightlines, resulting in cumulative coordinate drift.",
+        "Another common hazard is relying on unverified local benchmarks rather than Survey of India (SOI) GTS benchmarks or DGPS geodetic networks, creating boundary discrepancies with adjacent plots or municipal road widening reservations.",
+        "JMV eliminates these hazards through double-traverse closed loops with angular closures under 5 seconds, daily electronic total station collimation calibration, and geodetic RTK-DGPS control networks tied to national spatial datum.",
+      ],
+    },
+    whyChooseJmv: {
+      title: "Why Choose JMV for Land Surveying in India",
+      paragraphs: [
+        "JMV's survey division pairs licensed geomatics engineers with modern electronic Total Stations, auto-levels, and dual-frequency RTK GNSS/DGPS systems capable of sub-centimeter field repeatability.",
+        "We operate across Maharashtra and Gujarat, providing rapid mobilization for infrastructure alignments, industrial plot demarcations, sports complexes, and commercial township layouts.",
+        "All survey deliverables include detailed CAD drawings, GIS layers, boundary coordinates, and signed statutory verification reports formatted for municipal and revenue authorities.",
+      ],
+      badges: [
+        "Sub-Centimeter RTK Precision",
+        "Survey of India Benchmark Tied",
+        "AutoCAD & GIS Native Deliverables",
+        "Fast 48-Hour Field Mobilization",
+      ],
+    },
+    solutionsHeadline: "Precision Geomatics and Topographical Mapping for Flawless Project Execution",
+    solutionsSubtext: "A successful project starts with zero-error ground measurement. JMV provides complete geodetic surveying, contour profiling, and boundary demarcation tailored for civil engineering.",
+    solutions: [
+      {
+        title: "Total Station Topographical & Contour Surveys",
+        description: "High-density 3D coordinate acquisition using electronic Total Stations. Capturing physical site features, natural gradients, spot elevations, and contour intervals (0.5m to 1.0m) for site grading and architectural planning.",
+        image: landsurvey1Image,
+      },
+      {
+        title: "Boundary Demarcation & Perimeter Layout Surveys",
+        description: "Reconciling revenue records with physical site boundaries. Setting permanent RCC boundary pillars, perimeter fencing coordinates, sports turf layouts, and construction grid lines with millimeter repeatability.",
+        image: landsurvey2Image,
+      },
+      {
+        title: "DGPS Geodetic Control & Earthwork Volumetrics",
+        description: "Dual-frequency RTK-DGPS positioning tied to WGS84/UTM coordinates, combined with volumetric cut-and-fill earthwork calculations to optimize excavation quantities and haulage logistics.",
+        image: roadImage,
+      },
+    ],
+    collageImages: [landsurvey1Image, landsurvey2Image, roadImage, statementImage],
+    quickSpecs: {
+      primaryDelivery: "Geomatic Survey & CAD Package",
+      executionAuthorities: "Revenue Dept / Municipal Corps / Industrial Authorities",
+      qualityStandard: "Survey of India Specs & RTK GNSS Standards",
+      turnaround: "Fast 48-Hour Field Turnaround",
+    },
+    scopeItems: [
+      { title: "Topographical Surveys", description: "Total Station 3D spot levels and contour generation.", metric: "±2mm Accuracy" },
+      { title: "Boundary Demarcation", description: "Perimeter layout and permanent benchmark setting.", metric: "Cadastral Verified" },
     ],
   },
 ];

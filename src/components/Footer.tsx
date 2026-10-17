@@ -19,6 +19,8 @@ const infraServices = [
   { label: "Platforms & FOBs", href: "/services/platforms-fobs" },
   { label: "Road & Highway Construction", href: "/services/road-construction" },
   { label: "SWD & Drainage Networks", href: "/services/swd-drainage" },
+  { label: "Waterproofing Solutions", href: "/services/waterproofing" },
+  { label: "Land Surveying", href: "/services/land-surveying" },
   { label: "Turnkey EPC Projects", href: "/services/turnkey-solutions" },
   { label: "RCC Design & Audits", href: "/services/rcc-design-audits" },
   { label: "PWD Infrastructure", href: "/services/pwd-projects" },

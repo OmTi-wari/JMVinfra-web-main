@@ -73,6 +73,28 @@ export default function ServiceDetailPage() {
             </p>
           </div>
 
+          {/* Quick Technical Specifications */}
+          {service.quickSpecs && (
+            <div className="mt-8 grid grid-cols-2 gap-4 border-y border-neutral-200/90 py-5 sm:grid-cols-4">
+              <div>
+                <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-neutral-400">Delivery Model</p>
+                <p className="mt-1 font-sans text-xs sm:text-sm font-bold text-[#18181B]">{service.quickSpecs.primaryDelivery}</p>
+              </div>
+              <div>
+                <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-neutral-400">Quality Standard</p>
+                <p className="mt-1 font-sans text-xs sm:text-sm font-bold text-[#18181B]">{service.quickSpecs.qualityStandard}</p>
+              </div>
+              <div>
+                <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-neutral-400">Compliance Authority</p>
+                <p className="mt-1 font-sans text-xs sm:text-sm font-bold text-[#18181B]">{service.quickSpecs.executionAuthorities}</p>
+              </div>
+              <div>
+                <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-neutral-400">Turnaround / QA</p>
+                <p className="mt-1 font-sans text-xs sm:text-sm font-bold text-[#18181B]">{service.quickSpecs.turnaround}</p>
+              </div>
+            </div>
+          )}
+
           {/* =====================================================================
               2. IMAGE GALLERY
               4 site execution photos presented in a balanced photographic showcase.
@@ -154,6 +176,59 @@ export default function ServiceDetailPage() {
       </section>
 
       {/* =========================================================================
+          4B. SPECIALIZED SYSTEMS & TECHNICAL SOLUTIONS
+          Detailed breakdown of core engineering systems & methods
+         ========================================================================= */}
+      {service.solutions && service.solutions.length > 0 && (
+        <section className="py-16 lg:py-20 border-b border-neutral-200 bg-[#FAFAFA]">
+          <div className="mx-auto max-w-7xl px-6 lg:px-10">
+            <div className="max-w-3xl mb-12">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#E65100]">
+                SPECIALIZED SYSTEMS & SOLUTIONS
+              </span>
+              <h2 className="mt-2 font-sans text-2xl sm:text-3xl font-extrabold tracking-tight text-[#18181B]">
+                {service.solutionsHeadline || "Technical Methodologies & Systems"}
+              </h2>
+              {service.solutionsSubtext && (
+                <p className="mt-3 text-sm sm:text-base leading-relaxed text-neutral-600">
+                  {service.solutionsSubtext}
+                </p>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+              {service.solutions.map((solution, idx) => (
+                <div
+                  key={idx}
+                  className="group flex flex-col overflow-hidden border border-neutral-200/90 bg-white shadow-xs transition-all duration-300 hover:border-[#E65100]/60 hover:shadow-md"
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-900">
+                    <img
+                      src={solution.image}
+                      alt={solution.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <span className="font-mono text-xs font-bold text-[#E65100]">
+                      METHOD 0{idx + 1}
+                    </span>
+                    <h3 className="mt-2 font-sans text-lg font-bold text-[#18181B] group-hover:text-[#E65100] transition-colors leading-snug">
+                      {solution.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-neutral-600">
+                      {solution.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* =========================================================================
           5. WHY IT MATTERS & OUR APPROACH
           Clean dual-column editorial section with direct headings.
          ========================================================================= */}
@@ -212,7 +287,7 @@ export default function ServiceDetailPage() {
               to="/services"
               className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#E65100] transition-colors hover:text-[#BF360C]"
             >
-              <span>View All 14 Services</span>
+              <span>View All {servicesData.length} Services</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>

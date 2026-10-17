@@ -19,11 +19,13 @@ const constructionSlugs = [
   "mmrd",
 ];
 
-// Exact client service order for Infra & Solutions (6 verticals)
+// Exact client service order for Infra & Solutions (8 verticals)
 const infraSlugs = [
   "platforms-fobs",
   "road-construction",
   "swd-drainage",
+  "waterproofing",
+  "land-surveying",
   "turnkey-solutions",
   "rcc-design-audits",
   "pwd-projects",
@@ -141,7 +143,7 @@ export default function ServicesPage() {
       </section>
 
       {/* =========================================================================
-          4. INFRA & SOLUTIONS (6 Services)
+          4. INFRA & SOLUTIONS (8 Services)
           Clean 3-column service preview directory.
          ========================================================================= */}
       <section id="infra-solutions" className="scroll-mt-12 border-t border-neutral-200 bg-white py-16 sm:py-20 lg:py-24">

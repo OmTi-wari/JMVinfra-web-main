@@ -1,11 +1,13 @@
 import {
   ArrowUpRight,
   Building2,
+  Compass,
   HardHat,
   Landmark,
   Plane,
   Route,
   School,
+  ShieldCheck,
   TrainFront,
   Wrench,
 } from "lucide-react";
@@ -25,6 +27,8 @@ const icons: Record<string, LucideIcon> = {
   "amc-projects": Wrench,
   "school-projects": School,
   "turnkey-solutions": ArrowUpRight,
+  waterproofing: ShieldCheck,
+  "land-surveying": Compass,
 };
 
 export function Services() {

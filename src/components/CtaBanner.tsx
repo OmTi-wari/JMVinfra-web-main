@@ -71,10 +71,10 @@ export function CtaBanner({
                   <div className="flex items-center gap-2">
                     <Phone className="h-4 w-4 text-white" />
                     <a
-                      href={`tel:${contact.phones[0].replace(/\s/g, "")}`}
+                      href={`tel:${(contact.phones[0] ?? "").replace(/\s/g, "")}`}
                       className="hover:underline transition-all"
                     >
-                      {contact.phones[0]}
+                      {contact.phones[0] ?? ""}
                     </a>
                   </div>
                   <div className="flex items-center gap-2">

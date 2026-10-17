@@ -21,6 +21,8 @@ const infraSolutionsServices = [
   { label: "Platforms & FOBs", to: "/services/platforms-fobs", sub: "Steel girder bridges & skywalks" },
   { label: "Road & Highway Construction", to: "/services/road-construction", sub: "High-capacity asphalt & concrete" },
   { label: "SWD & Drainage Networks", to: "/services/swd-drainage", sub: "RCC box culverts & flood control" },
+  { label: "Waterproofing Solutions", to: "/services/waterproofing", sub: "Membrane roofing & brick coba" },
+  { label: "Land Surveying", to: "/services/land-surveying", sub: "Topography, DGPS & boundary mapping" },
   { label: "Turnkey EPC Projects", to: "/services/turnkey-solutions", sub: "Single-point design-build delivery" },
   { label: "RCC Design & Audits", to: "/services/rcc-design-audits", sub: "NDT tests & seismic retrofitting" },
   { label: "PWD Infrastructure", to: "/services/pwd-projects", sub: "State highways & district roads" },
@@ -266,7 +268,7 @@ export function Navbar() {
 
                       {/* Mega Menu Footer Bar */}
                       <div className="mt-4 flex items-center justify-between border-t border-neutral-100 pt-3">
-                        <span className="text-[11px] font-medium text-neutral-500">14 Specialized Infrastructure Verticals</span>
+                        <span className="text-[11px] font-medium text-neutral-500">16 Specialized Infrastructure Verticals</span>
                         <Link
                           to="/services"
                           className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#E65100] hover:underline"
@@ -460,7 +462,7 @@ export function Navbar() {
             <div className="flex items-center gap-2">
               <span>Services</span>
               <span className="rounded-full bg-orange-100/80 px-2 py-0.5 font-mono text-[10px] font-bold text-[#E65100]">
-                14 Verticals
+                16 Verticals
               </span>
             </div>
             <ChevronDown

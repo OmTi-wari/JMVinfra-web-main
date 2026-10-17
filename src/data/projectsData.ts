@@ -277,6 +277,41 @@ export const projectsData: ProjectItem[] = [
     gallery: ["/src/assets/laxmicallista2.png", "/src/assets/laxmicallista.png"]
   },
   {
+    slug: "ahmedabad-airport-cargo-terminal",
+    title: "Ahmedabad International Airport Cargo Terminal & Logistics Complex",
+    shortTitle: "Ahmedabad Airport Cargo Terminal",
+    shortDescription: "Specialized airside cargo terminal construction comprising heavy-duty RCC superstructure, automated freight bays, and airside logistics infrastructure at SVPIA.",
+    capacityOrFact: "Airside Cargo Logistics Hub",
+    category: "Airport",
+    primaryCategory: "Infrastructure",
+    segment: "Airport & Cargo",
+    authority: "AAI / SVPIA Airport Authority",
+    cityHub: "Ahmedabad",
+    scopeLine: "Airside multi-tier cargo logistics terminal, heavy RCC framed superstructure, automated freight bays, and airside pavement civil works.",
+    valueBand: "₹95 Cr+",
+    featured: true,
+    serviceSlug: "cargo-logistics",
+    status: "Completed",
+    location: "Sardar Vallabhbhai Patel International Airport (SVPIA), Ahmedabad, Gujarat",
+    year: "2024",
+    summary: "Comprehensive airside civil execution and structural superstructure construction of the Ahmedabad International Airport Cargo Terminal at SVPIA. Engineered for high-throughput freight operations, the complex features multi-tier reinforced concrete cargo processing blocks, automated Unit Load Device (ULD) storage floors, heavy crane gantry supports, temperature-controlled cold chain facilities, and airside aircraft circulation aprons.",
+    metrics: ["Airside Cargo Complex", "Heavy RCC Superstructure", "BCAS & AAI Compliant"],
+    client: "Airports Authority of India (AAI) / Ahmedabad Airport Terminal Operations",
+    role: "Principal Airside Civil & Superstructure Contractor",
+    scopeOfExecution: [
+      "Deep foundation bored piling and high-durability raft foundations anchored to withstand heavy static and dynamic freight loads",
+      "Reinforced concrete moment-resisting framed superstructure with heavy column bays and multi-level floor casting",
+      "Specialized airside GSE (Ground Support Equipment) circulation aprons, high-strength PQC pavements, and security perimeter fencing",
+      "Integrated temperature-controlled cold storage zones, hazardous material containment cells, and automated ULD sorting bays",
+      "Airside stormwater drainage channels, subterranean fuel interceptor chambers, and high-mast apron lighting civils"
+    ],
+    engineeringChallenges: [
+      "Executing deep foundation piling, heavy formwork, and tower crane operations within active airside operational zones under strict height clearances and zero-FOD (Foreign Object Debris) security protocols",
+      "Pouring high-strength monolithic industrial floor slabs with strict FM2 surface flatness tolerances to facilitate high-reach automated cargo stackers and heavy forklift operations"
+    ],
+    gallery: ["/src/assets/cargo.png", "/src/assets/cargo2.png"]
+  },
+  {
     slug: "mmrda-transit-hub",
     title: "MMRDA Multi-Modal Transit Hub Substructure",
     category: "Infrastructure",
@@ -430,41 +465,6 @@ export const projectsData: ProjectItem[] = [
       "Precision casting of 18-meter clear-span auditorium transfer beams"
     ],
     gallery: ["/src/assets/project-1.jpg", "/src/assets/project-3.jpg"],
-  },
-  {
-    slug: "ahmedabad-airport-cargo-terminal",
-    title: "Ahmedabad International Airport Cargo Terminal & Logistics Complex",
-    shortTitle: "Ahmedabad Airport Cargo Terminal",
-    shortDescription: "Specialized airside cargo terminal construction comprising heavy-duty RCC superstructure, automated freight bays, and airside logistics infrastructure at SVPIA.",
-    capacityOrFact: "Airside Cargo Logistics Hub",
-    category: "Infrastructure",
-    primaryCategory: "Infrastructure",
-    segment: "Airport & Cargo",
-    authority: "AAI / SVPIA Airport Authority",
-    cityHub: "Ahmedabad",
-    scopeLine: "Airside multi-tier cargo logistics terminal, heavy RCC framed superstructure, automated freight bays, and airside pavement civil works.",
-    valueBand: "₹95 Cr+",
-    featured: true,
-    serviceSlug: "cargo-logistics",
-    status: "Ongoing",
-    location: "Sardar Vallabhbhai Patel International Airport (SVPIA), Ahmedabad, Gujarat",
-    year: "2024 - 2025",
-    summary: "Comprehensive airside civil execution and structural superstructure construction of the Ahmedabad International Airport Cargo Terminal at SVPIA. Engineered for high-throughput freight operations, the complex features multi-tier reinforced concrete cargo processing blocks, automated Unit Load Device (ULD) storage floors, heavy crane gantry supports, temperature-controlled cold chain facilities, and airside aircraft circulation aprons.",
-    metrics: ["Airside Cargo Complex", "Heavy RCC Superstructure", "BCAS & AAI Compliant"],
-    client: "Airports Authority of India (AAI) / Ahmedabad Airport Terminal Operations",
-    role: "Principal Airside Civil & Superstructure Contractor",
-    scopeOfExecution: [
-      "Deep foundation bored piling and high-durability raft foundations anchored to withstand heavy static and dynamic freight loads",
-      "Reinforced concrete moment-resisting framed superstructure with heavy column bays and multi-level floor casting",
-      "Specialized airside GSE (Ground Support Equipment) circulation aprons, high-strength PQC pavements, and security perimeter fencing",
-      "Integrated temperature-controlled cold storage zones, hazardous material containment cells, and automated ULD sorting bays",
-      "Airside stormwater drainage channels, subterranean fuel interceptor chambers, and high-mast apron lighting civils"
-    ],
-    engineeringChallenges: [
-      "Executing deep foundation piling, heavy formwork, and tower crane operations within active airside operational zones under strict height clearances and zero-FOD (Foreign Object Debris) security protocols",
-      "Pouring high-strength monolithic industrial floor slabs with strict FM2 surface flatness tolerances to facilitate high-reach automated cargo stackers and heavy forklift operations"
-    ],
-    gallery: ["/src/assets/cargo.png", "/src/assets/cargo2.png"]
   },
   {
     slug: "gujarat-highway-epc",
