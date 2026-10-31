@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
 import project1 from "@/assets/project-1.jpg";
-import project2 from "@/assets/project-2.jpg";
+import highwayImg from "@/assets/highway.jpg";
 import project3 from "@/assets/project-3.jpg";
 import project4 from "@/assets/project-4.jpg";
 import rmcPlantImg from "@/assets/rmc-plant.jpg";
@@ -34,7 +34,8 @@ const imageMap: Record<string, string> = {
   "/src/assets/cargo.png": cargoImg,
   "/src/assets/cargo2.png": cargo2Img,
   "/src/assets/project-1.jpg": project1,
-  "/src/assets/project-2.jpg": project2,
+  "/src/assets/highway.jpg": highwayImg,
+  "/src/assets/project-2.jpg": highwayImg,
   "/src/assets/project-3.jpg": project3,
   "/src/assets/project-4.jpg": project4,
   "/src/assets/rmc-plant.jpg": rmcPlantImg,

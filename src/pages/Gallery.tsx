@@ -1,6 +1,6 @@
 import { useState } from "react";
 import project1 from "@/assets/project-1.jpg";
-import project2 from "@/assets/project-2.jpg";
+import highwayImg from "@/assets/highway.jpg";
 import project3 from "@/assets/project-3.jpg";
 import project4 from "@/assets/project-4.jpg";
 import { ImageLightbox } from "@/components/ImageLightbox";
@@ -9,7 +9,7 @@ import { PageLayout } from "@/components/PageLayout";
 const categories = ["All", "Project Sites", "Machinery", "Corporate Events"] as const;
 const images = [
   { src: project1, title: "Project site progress", category: "Project Sites" },
-  { src: project2, title: "Road infrastructure works", category: "Project Sites" },
+  { src: highwayImg, title: "Road infrastructure works", category: "Project Sites" },
   { src: project3, title: "Built environment delivery", category: "Corporate Events" },
   { src: project4, title: "Infrastructure machinery", category: "Machinery" },
 ];

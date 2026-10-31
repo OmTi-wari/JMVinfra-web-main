@@ -135,7 +135,7 @@ export const projectsData: ProjectItem[] = [
       "Managing high marine moisture subsoil conditions through sulphate-resistant foundation footings",
       "Compressed 12-month turnkey handover schedule to allow administrative setup prior to academic session opening"
     ],
-    gallery: ["/src/assets/orchid-seawood.png", "/src/assets/project-2.jpg"]
+    gallery: ["/src/assets/orchid-seawood.png", "/src/assets/highway.jpg"]
   },
   {
     slug: "orchid-school-vikhroli-tiger-nagar",
@@ -340,7 +340,7 @@ export const projectsData: ProjectItem[] = [
       "Maintaining non-disrupted vehicular traffic flow of over 60,000 PCUs daily on adjoining arterial lanes",
       "Dewatering in high water-table marine strata adjacent to creek tidal margins"
     ],
-    gallery: ["/src/assets/project-1.jpg", "/src/assets/project-2.jpg"],
+    gallery: ["/src/assets/project-1.jpg", "/src/assets/highway.jpg"],
   },
   {
     slug: "bmc-swd-corridor",
@@ -371,7 +371,7 @@ export const projectsData: ProjectItem[] = [
       "Negotiating dense subterranean web of legacy water, telecom, and gas utility lines",
       "Strict zero-slump quality control under tight monsoon delivery deadlines"
     ],
-    gallery: ["/src/assets/project-2.jpg", "/src/assets/project-3.jpg"],
+    gallery: ["/src/assets/highway.jpg", "/src/assets/project-3.jpg"],
   },
   {
     slug: "western-railway-fob",
@@ -526,7 +526,7 @@ export const projectsData: ProjectItem[] = [
       "Conducting extensive non-destructive diagnostics during limited night windows",
       "Developing micro-retrofitting methodologies for high-vibration bridge piers"
     ],
-    gallery: ["/src/assets/project-4.jpg", "/src/assets/project-2.jpg"],
+    gallery: ["/src/assets/project-4.jpg", "/src/assets/highway.jpg"],
   },
   {
     slug: "industrial-rcc-complex",
@@ -587,7 +587,7 @@ export const projectsData: ProjectItem[] = [
       "Maintaining continuous live traffic throughout heavy excavation phases",
       "Relocating underground medium-voltage electric cables safely"
     ],
-    gallery: ["/src/assets/project-1.jpg", "/src/assets/project-2.jpg"],
+    gallery: ["/src/assets/project-1.jpg", "/src/assets/highway.jpg"],
   },
   {
     slug: "airport-works",
@@ -616,7 +616,7 @@ export const projectsData: ProjectItem[] = [
       "Working under active airside security and Foreign Object Debris (FOD) restrictions",
       "Fast-track delivery schedule with 24/7 supervised execution"
     ],
-    gallery: ["/src/assets/project-2.jpg", "/src/assets/project-3.jpg"],
+    gallery: ["/src/assets/highway.jpg", "/src/assets/project-3.jpg"],
   },
   {
     slug: "railway-infra",

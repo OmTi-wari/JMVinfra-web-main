@@ -1,6 +1,4 @@
 import { useState, useMemo } from "react";
-import { Link } from "@tanstack/react-router";
-import { ArrowRight, MapPin, Clock } from "lucide-react";
 
 import {
   projectsData,
@@ -13,7 +11,7 @@ import { CtaBanner } from "@/components/CtaBanner";
 import { cn } from "@/lib/utils";
 
 import project1 from "@/assets/project-1.jpg";
-import project2 from "@/assets/project-2.jpg";
+import highwayImg from "@/assets/highway.jpg";
 import project3 from "@/assets/project-3.jpg";
 import project4 from "@/assets/project-4.jpg";
 import rmcPlantImg from "@/assets/rmc-plant.jpg";
@@ -44,7 +42,8 @@ const imageMap: Record<string, string> = {
   "/src/assets/cargo.png": cargoImg,
   "/src/assets/cargo2.png": cargo2Img,
   "/src/assets/project-1.jpg": project1,
-  "/src/assets/project-2.jpg": project2,
+  "/src/assets/highway.jpg": highwayImg,
+  "/src/assets/project-2.jpg": highwayImg,
   "/src/assets/project-3.jpg": project3,
   "/src/assets/project-4.jpg": project4,
   "/src/assets/rmc-plant.jpg": rmcPlantImg,
@@ -99,17 +98,6 @@ export default function ProjectsPage() {
   const machineryAssets = useMemo(() => {
     return projectsData.filter(
       (project) => project.category === "Plants & Machinery" || project.machinerySpecs
-    );
-  }, []);
-
-  // 3. Projects in Progress & Pipeline (ongoing & upcoming)
-  const pipelineProjects = useMemo(() => {
-    return projectsData.filter(
-      (project) =>
-        (project.status === "Upcoming" || project.status === "Ongoing") &&
-        project.featured &&
-        project.category !== "Plants & Machinery" &&
-        !project.machinerySpecs
     );
   }, []);
 
@@ -392,108 +380,7 @@ export default function ProjectsPage() {
       </section>
 
       {/* =========================================================================
-          5. PROJECTS IN PROGRESS & PIPELINE: Clean Editorial Project List
-         ========================================================================= */}
-      <section id="upcoming-projects" className="border-t border-neutral-200 bg-white py-16 lg:py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div>
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E65100]">
-              ACTIVE EXECUTION & MOBILIZATION
-            </span>
-            <h2 className="mt-2 font-sans text-2xl font-bold tracking-tight text-[#18181B] sm:text-3xl lg:text-4xl">
-              Projects in Progress & Pipeline
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-neutral-600 sm:text-base">
-              Major engineering contracts currently under active construction, site mobilization, and pre-construction engineering.
-            </p>
-          </div>
-
-          {/* Clean Editorial Rows */}
-          <div className="mt-10 divide-y divide-neutral-200 border-y border-neutral-200">
-            {pipelineProjects.map((project) => {
-              const galleryCover = project.gallery[0] ?? "";
-              const imageSrc = imageMap[galleryCover] ?? galleryCover;
-              const displayTitle = project.shortTitle || project.title;
-              const displayDescription = project.shortDescription || project.summary;
-              const statusText = project.status === "Ongoing" ? "ACTIVE EXECUTION" : "SCHEDULED PIPELINE";
-
-              return (
-                <article
-                  key={project.slug}
-                  className="group py-8 transition-colors duration-200 sm:py-10"
-                >
-                  <div className="grid gap-6 md:grid-cols-12 md:items-center lg:gap-8">
-                    {/* Project Image */}
-                    <div className="md:col-span-4">
-                      <Link
-                        to="/projects/$slug"
-                        params={{ slug: project.slug }}
-                        className="block overflow-hidden bg-neutral-100 aspect-[16/10]"
-                      >
-                        <img
-                          src={imageSrc}
-                          alt={displayTitle}
-                          loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                        />
-                      </Link>
-                    </div>
-
-                    {/* Content */}
-                    <div className="md:col-span-8">
-                      {/* Category & Status */}
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#E65100]">
-                          {project.segment.toUpperCase()}
-                        </span>
-                        <span className="text-neutral-300">·</span>
-                        <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-neutral-500">
-                          <Clock className="h-3 w-3" />
-                          {statusText}
-                        </span>
-                      </div>
-
-                      {/* Project Name */}
-                      <h3 className="mt-2 font-sans text-xl font-bold tracking-tight text-[#18181B] transition-colors group-hover:text-[#E65100] sm:text-2xl">
-                        <Link to="/projects/$slug" params={{ slug: project.slug }}>
-                          {displayTitle}
-                        </Link>
-                      </h3>
-
-                      {/* Location · Project Type */}
-                      <p className="mt-1 font-mono text-xs text-neutral-500">
-                        <span>{project.location}</span>
-                        <span className="mx-2 text-neutral-300">·</span>
-                        <span>{project.authority}</span>
-                      </p>
-
-                      {/* Short Description */}
-                      <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-neutral-600">
-                        {displayDescription}
-                      </p>
-
-                      {/* Clean Text Link */}
-                      <div className="mt-4">
-                        <Link
-                          to="/projects/$slug"
-                          params={{ slug: project.slug }}
-                          className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#E65100] transition-colors hover:text-[#18181B]"
-                        >
-                          <span>VIEW PROJECT</span>
-                          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          6. CTA: Orange Card with Rounded Corners
+          5. CTA: Orange Card with Rounded Corners
          ========================================================================= */}
       <CtaBanner
         eyebrow="HAVE A PROJECT IN MIND?"

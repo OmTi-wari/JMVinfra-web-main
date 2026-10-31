@@ -1,5 +1,5 @@
 import roadImage from "@/assets/project-1.jpg";
-import airportImage from "@/assets/project-2.jpg";
+import airportImage from "@/assets/highway.jpg";
 import railwayImage from "@/assets/project-3.jpg";
 import civicImage from "@/assets/project-4.jpg";
 import heroImage from "@/assets/hero.jpg";

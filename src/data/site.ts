@@ -1,5 +1,5 @@
 import projectImage1 from "@/assets/project-1.jpg";
-import projectImage2 from "@/assets/project-2.jpg";
+import highwayImage from "@/assets/highway.jpg";
 import projectImage3 from "@/assets/project-3.jpg";
 import projectImage4 from "@/assets/project-4.jpg";
 
@@ -79,7 +79,7 @@ export const projects = [
     name: "Project Placeholder 02",
     location: "Location to be added",
     type: "Road Infrastructure",
-    image: projectImage2,
+    image: highwayImage,
     alt: "Concrete highway overpass with structural piers",
   },
   {
