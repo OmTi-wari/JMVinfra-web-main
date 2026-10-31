@@ -19,6 +19,17 @@ import laxmiCallista2Img from "@/assets/laxmicallista2.png";
 import crewImg from "@/assets/crew.png";
 import cargoImg from "@/assets/cargo.png";
 import cargo2Img from "@/assets/cargo2.png";
+import airportImg from "@/assets/airport.jpeg";
+import drainageImg from "@/assets/drainage.jpeg";
+import industrialImg from "@/assets/industrail.jpeg";
+import platformImg from "@/assets/platform.png";
+import pwdImg from "@/assets/pwd.png";
+import railwaysImg from "@/assets/railways.jpeg";
+import rccImg from "@/assets/rcc.png";
+import turnkeyImg from "@/assets/turnkey.jpeg";
+import mmrdaImg from "@/assets/mmrda.png";
+import amcImg from "@/assets/amc.png";
+import bmcImg from "@/assets/bmc.png";
 import { type ProjectItem } from "@/data/projectsData";
 
 const imageMap: Record<string, string> = {
@@ -33,6 +44,17 @@ const imageMap: Record<string, string> = {
   "/src/assets/crew.png": crewImg,
   "/src/assets/cargo.png": cargoImg,
   "/src/assets/cargo2.png": cargo2Img,
+  "/src/assets/airport.jpeg": airportImg,
+  "/src/assets/drainage.jpeg": drainageImg,
+  "/src/assets/industrail.jpeg": industrialImg,
+  "/src/assets/platform.png": platformImg,
+  "/src/assets/pwd.png": pwdImg,
+  "/src/assets/railways.jpeg": railwaysImg,
+  "/src/assets/rcc.png": rccImg,
+  "/src/assets/turnkey.jpeg": turnkeyImg,
+  "/src/assets/mmrda.png": mmrdaImg,
+  "/src/assets/amc.png": amcImg,
+  "/src/assets/bmc.png": bmcImg,
   "/src/assets/project-1.jpg": project1,
   "/src/assets/highway.jpg": highwayImg,
   "/src/assets/project-2.jpg": highwayImg,

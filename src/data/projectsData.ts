@@ -340,7 +340,7 @@ export const projectsData: ProjectItem[] = [
       "Maintaining non-disrupted vehicular traffic flow of over 60,000 PCUs daily on adjoining arterial lanes",
       "Dewatering in high water-table marine strata adjacent to creek tidal margins"
     ],
-    gallery: ["/src/assets/project-1.jpg", "/src/assets/highway.jpg"],
+    gallery: ["/src/assets/mmrda.png", "/src/assets/highway.jpg"],
   },
   {
     slug: "bmc-swd-corridor",
@@ -371,7 +371,7 @@ export const projectsData: ProjectItem[] = [
       "Negotiating dense subterranean web of legacy water, telecom, and gas utility lines",
       "Strict zero-slump quality control under tight monsoon delivery deadlines"
     ],
-    gallery: ["/src/assets/highway.jpg", "/src/assets/project-3.jpg"],
+    gallery: ["/src/assets/drainage.jpeg", "/src/assets/highway.jpg"],
   },
   {
     slug: "western-railway-fob",
@@ -402,7 +402,7 @@ export const projectsData: ProjectItem[] = [
       "Executing high-tonnage girder lifts strictly within 120-minute electrified track possession windows",
       "Rigid adherence to Research Designs and Standards Organisation (RDSO) tolerances"
     ],
-    gallery: ["/src/assets/project-3.jpg", "/src/assets/project-4.jpg"],
+    gallery: ["/src/assets/platform.png", "/src/assets/railways.jpeg"],
   },
   {
     slug: "amc-arterial-corridor",
@@ -433,7 +433,7 @@ export const projectsData: ProjectItem[] = [
       "High daytime ambient temperatures requiring temperature-controlled bitumen paving",
       "Coordinated staged diversions along commercial and mixed-use transport belts"
     ],
-    gallery: ["/src/assets/project-4.jpg", "/src/assets/project-1.jpg"],
+    gallery: ["/src/assets/amc.png", "/src/assets/highway.jpg"],
   },
   {
     slug: "ahmedabad-educational-campus",
@@ -464,7 +464,7 @@ export const projectsData: ProjectItem[] = [
       "Rigid 14-month completion schedule ahead of the academic admissions cycle",
       "Precision casting of 18-meter clear-span auditorium transfer beams"
     ],
-    gallery: ["/src/assets/project-1.jpg", "/src/assets/project-3.jpg"],
+    gallery: ["/src/assets/turnkey.jpeg", "/src/assets/project-1.jpg"],
   },
   {
     slug: "gujarat-highway-epc",
@@ -495,7 +495,7 @@ export const projectsData: ProjectItem[] = [
       "Executing heavy earthwork along live industrial freight routes",
       "High salinity subsoil management requiring anti-corrosive concrete additives"
     ],
-    gallery: ["/src/assets/project-3.jpg", "/src/assets/project-1.jpg"],
+    gallery: ["/src/assets/pwd.png", "/src/assets/highway.jpg"],
   },
   {
     slug: "mumbai-metro-structural-audits",
@@ -526,7 +526,7 @@ export const projectsData: ProjectItem[] = [
       "Conducting extensive non-destructive diagnostics during limited night windows",
       "Developing micro-retrofitting methodologies for high-vibration bridge piers"
     ],
-    gallery: ["/src/assets/project-4.jpg", "/src/assets/highway.jpg"],
+    gallery: ["/src/assets/rcc.png", "/src/assets/highway.jpg"],
   },
   {
     slug: "industrial-rcc-complex",
@@ -557,7 +557,7 @@ export const projectsData: ProjectItem[] = [
       "Precision alignment of anchor bolt clusters within ±1.5 mm tolerance for European heavy machinery",
       "Monolithic mass pour of 800 cu.m foundation raft with continuous cooling monitoring"
     ],
-    gallery: ["/src/assets/project-1.jpg", "/src/assets/project-4.jpg"],
+    gallery: ["/src/assets/industrail.jpeg", "/src/assets/cargo.png"],
   },
   // Legacy slug compatibility:
   {

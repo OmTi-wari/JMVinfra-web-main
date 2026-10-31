@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ServiceCard } from "@/components/ServiceCard";
 import { CtaBanner } from "@/components/CtaBanner";
 import { servicesData, type ServiceDetail } from "@/data/servicesData";
-import heroImg from "@/assets/about.jpg";
+import heroImg from "@/assets/industrail.jpeg";
 
 // Exact client service order for Construction & Buildings (8 verticals)
 const constructionSlugs = [

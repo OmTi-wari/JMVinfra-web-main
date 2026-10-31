@@ -1,14 +1,21 @@
-import roadImage from "@/assets/project-1.jpg";
-import airportImage from "@/assets/highway.jpg";
-import railwayImage from "@/assets/project-3.jpg";
-import civicImage from "@/assets/project-4.jpg";
-import heroImage from "@/assets/hero.jpg";
-import aboutImage from "@/assets/about.jpg";
-import statementImage from "@/assets/statement.jpg";
+import roadImage from "@/assets/highway.jpg";
+import airportImage from "@/assets/airport.jpeg";
+import railwayImage from "@/assets/railways.jpeg";
 import brickImage from "@/assets/brick.png";
 import membraneImage from "@/assets/membrane.png";
 import landsurvey1Image from "@/assets/landsurvey1.png";
 import landsurvey2Image from "@/assets/landsurvey2.png";
+import industrialImage from "@/assets/industrail.jpeg";
+import bmcImage from "@/assets/bmc.png";
+import amcImage from "@/assets/amc.png";
+import mmrdaImage from "@/assets/mmrda.png";
+import cargoImage from "@/assets/cargo.png";
+import luxuryOfficeImage from "@/assets/luxury-office.jpg";
+import platformImage from "@/assets/platform.png";
+import drainageImage from "@/assets/drainage.jpeg";
+import turnkeyImage from "@/assets/turnkey.jpeg";
+import rccImage from "@/assets/rcc.png";
+import pwdImage from "@/assets/pwd.png";
 
 export type ServiceSolution = {
   title: string;
@@ -109,15 +116,15 @@ export const servicesData: ServiceDetail[] = [
       {
         title: "Subgrade Stabilization & Granular Sub-base (GSB)",
         description: "Mechanical soil stabilization, lime/cement stabilization, and moisture-controlled heavy compaction achieving optimal CBR values.",
-        image: civicImage,
+        image: pwdImage,
       },
       {
         title: "Precast Box Culvert & Cross-Drainage Integration",
         description: "Engineered roadside storm drains, culvert crossings, and anti-scour aprons that evacuate peak monsoon runoff immediately.",
-        image: statementImage,
+        image: drainageImage,
       },
     ],
-    collageImages: [roadImage, aboutImage, civicImage, statementImage],
+    collageImages: [roadImage, pwdImage, mmrdaImage, drainageImage],
     quickSpecs: {
       primaryDelivery: "EPC / Item-Rate Turnkey",
       executionAuthorities: "PWD / MoRTH / BMC / AMC",
@@ -187,15 +194,15 @@ export const servicesData: ServiceDetail[] = [
       {
         title: "Airfield Ground Lighting (AGL) Encasement",
         description: "Subterranean concrete encasement for primary series circuits, cable handholes, and transformer housings protected from jet blast.",
-        image: statementImage,
+        image: airportImage,
       },
       {
         title: "Terminal GSE Maintenance & Storage Yards",
         description: "High-wear industrial concrete aprons equipped with fuel separator sumps and perimeter storm water retention drains.",
-        image: aboutImage,
+        image: cargoImage,
       },
     ],
-    collageImages: [airportImage, heroImage, aboutImage, civicImage],
+    collageImages: [airportImage, cargoImage, industrialImage, roadImage],
     quickSpecs: {
       primaryDelivery: "Aviation EPC / Subcontract",
       executionAuthorities: "AAI / BCAS / Private Operators",
@@ -265,15 +272,15 @@ export const servicesData: ServiceDetail[] = [
       {
         title: "RCC Box Culverts & Push-Through Jacking",
         description: "Monolithic and precast box culverts pushed through embankments during scheduled rail blocks without cutting active tracks.",
-        image: statementImage,
+        image: drainageImage,
       },
       {
         title: "Platform Surfacing & Passenger Circulating Areas",
         description: "High-level platform height raising, tactile paving, heavy anti-skid granite, and passenger shelter foundation columns.",
-        image: aboutImage,
+        image: platformImage,
       },
     ],
-    collageImages: [railwayImage, statementImage, civicImage, roadImage],
+    collageImages: [railwayImage, platformImage, drainageImage, roadImage],
     quickSpecs: {
       primaryDelivery: "Zonal Rail Subcontract / EPC",
       executionAuthorities: "Indian Railways / DFCCIL / MRVC",
@@ -296,7 +303,7 @@ export const servicesData: ServiceDetail[] = [
     category: "Infra & Solutions",
     shortDescription: "Composite steel girder FOBs, high-level platform extensions, skywalks, and passenger circulation hubs.",
     summary: "Specialized in structural steel fabrication, crane girder erection across live railway tracks, and heavy-duty passenger platform construction.",
-    heroImage: statementImage,
+    heroImage: platformImage,
     aboutTitle: "Foot Over Bridges (FOBs) & Platform Engineering in India",
     aboutStory: [
       "Foot Over Bridges and skywalks across high-density commuter rail lines represent critical urban safety infrastructure. With thousands of passengers crossing every rush hour, these elevated structures must sustain heavy dynamic pedestrian loads and lateral wind shears.",
@@ -338,7 +345,7 @@ export const servicesData: ServiceDetail[] = [
       {
         title: "Certified Structural Steel Girder Fabrication & Launch",
         description: "Plate girders and bowstring arches fabricated to RDSO B1 specs, launched via high-capacity mobile cranes during planned night blocks.",
-        image: statementImage,
+        image: platformImage,
       },
       {
         title: "Station Platform Extensions & Surface Modernization",
@@ -348,10 +355,10 @@ export const servicesData: ServiceDetail[] = [
       {
         title: "Urban Skywalks & Commuter Feeder Bridges",
         description: "Multi-span elevated skywalks connecting suburban railway platforms to municipal metro lines and bus terminals.",
-        image: aboutImage,
+        image: platformImage,
       },
     ],
-    collageImages: [statementImage, railwayImage, heroImage, aboutImage],
+    collageImages: [platformImage, railwayImage, mmrdaImage, roadImage],
     quickSpecs: {
       primaryDelivery: "Turnkey Structural EPC",
       executionAuthorities: "MRVC / Central & Western Railway",
@@ -374,7 +381,7 @@ export const servicesData: ServiceDetail[] = [
     category: "Construction & Buildings",
     shortDescription: "Industrial plants, factory buildings and supporting civil infrastructure.",
     summary: "End-to-end industrial construction delivering robust PEB sheds, vibration-damped machine foundations, and high-load vacuum dewatered floors.",
-    heroImage: aboutImage,
+    heroImage: industrialImage,
     aboutTitle: "Industrial Plants & Factory Civil Infrastructure in India",
     aboutStory: [
       "Industrial manufacturing plants and warehousing logistics parks operate under punishing conditions: dynamic vibrations from high-tonnage stamping presses, high-frequency forklift wheel traffic, chemical exposure, and intense floor loads.",
@@ -416,20 +423,20 @@ export const servicesData: ServiceDetail[] = [
       {
         title: "High-Tolerance Laser Screed & VDF Floors",
         description: "Steel-fiber reinforced concrete slabs finished with power trowels and quartz surface hardeners meeting FM2 flatness standards.",
-        image: aboutImage,
+        image: industrialImage,
       },
       {
         title: "Heavy Equipment Isolated Machine Foundations",
         description: "Mass concrete foundation blocks decoupled with elastomeric cork pads to isolate dynamic stamping and press vibrations.",
-        image: heroImage,
+        image: industrialImage,
       },
       {
         title: "Pre-Engineered Steel Shed Pedestal Packages",
         description: "Anchor bolt templates set with laser verification, perimeter drainage, and automated dock leveler pit civils.",
-        image: statementImage,
+        image: cargoImage,
       },
     ],
-    collageImages: [aboutImage, heroImage, statementImage, civicImage],
+    collageImages: [industrialImage, cargoImage, turnkeyImage, roadImage],
     quickSpecs: {
       primaryDelivery: "EPC Turnkey Industrial",
       executionAuthorities: "MIDC / GIDC / Industrial Authorities",
@@ -452,7 +459,7 @@ export const servicesData: ServiceDetail[] = [
     category: "Construction & Buildings",
     shortDescription: "Multi-story academic blocks, campus auditoriums, sports infrastructure, and child-safe institutional civil packages.",
     summary: "Creating enduring educational environments with disciplined architectural finishes, robust safety fire infrastructure, and acoustically optimized learning spaces.",
-    heroImage: civicImage,
+    heroImage: luxuryOfficeImage,
     aboutTitle: "School & Educational Campus Infrastructure in India",
     aboutStory: [
       "Educational institutions require specialized infrastructure that balances flexible, open learning environments with rigorous child safety, barrier-free access, and fire evacuation standards.",
@@ -494,20 +501,20 @@ export const servicesData: ServiceDetail[] = [
       {
         title: "Multi-Story Academic Blocks & Laboratories",
         description: "Ductile reinforced concrete frames with AAC block masonry, high thermal insulation, and acid-resistant laboratory benches.",
-        image: civicImage,
+        image: luxuryOfficeImage,
       },
       {
         title: "Campus Auditoriums & Sports Infrastructure",
         description: "Clear-span structural steel roof trusses, acoustic wall paneling, and heavy-duty multi-purpose sports surfaces.",
-        image: aboutImage,
+        image: turnkeyImage,
       },
       {
         title: "Barrier-Free Ramps & Fire Safety Civils",
         description: "Pressurized fire escape towers, textured non-skid ramp corridors, and wide anti-panic exit doors.",
-        image: statementImage,
+        image: rccImage,
       },
     ],
-    collageImages: [civicImage, aboutImage, statementImage, heroImage],
+    collageImages: [luxuryOfficeImage, turnkeyImage, rccImage, roadImage],
     quickSpecs: {
       primaryDelivery: "Turnkey Institutional EPC",
       executionAuthorities: "State Edu Boards / Trust Councils",
@@ -530,7 +537,7 @@ export const servicesData: ServiceDetail[] = [
     category: "Construction & Buildings",
     shortDescription: "High-throughput logistics parks, container freight stations, heavy container yards, and automated dock terminals.",
     summary: "Specialist in high-load industrial pavements, high-bay warehouse superstructures, and container stacking aprons for national logistics operators.",
-    heroImage: heroImage,
+    heroImage: cargoImage,
     aboutTitle: "Cargo Terminals & Container Yards in India",
     aboutStory: [
       "Modern freight hubs, container freight stations (CFS), and inland container depots (ICD) operate under colossal dynamic loading from 100-ton loaded reach stackers, container corner castings, and heavy trailer fleets.",
@@ -572,20 +579,20 @@ export const servicesData: ServiceDetail[] = [
       {
         title: "Interlocking Concrete Block Pavement (M50 ICBP)",
         description: "Heavy 80mm/100mm high-strength paver blocks laid on stabilized granular sub-bases to distribute massive container corner loads.",
-        image: heroImage,
+        image: cargoImage,
       },
       {
         title: "Automated Hydraulic Dock Leveler Pits",
         description: "Precision-cast reinforced concrete dock pits equipped with bumper anchors and weather seals for rapid loading and unloading.",
-        image: aboutImage,
+        image: industrialImage,
       },
       {
         title: "Heavy-Duty Dynamic Weigh-in-Motion Pits",
         description: "High-rigidity concrete foundation pits for electronic weighbridges that resist vehicle impact and braking forces.",
-        image: statementImage,
+        image: turnkeyImage,
       },
     ],
-    collageImages: [heroImage, aboutImage, statementImage, roadImage],
+    collageImages: [cargoImage, industrialImage, turnkeyImage, roadImage],
     quickSpecs: {
       primaryDelivery: "EPC Turnkey Logistics",
       executionAuthorities: "Port Trusts / Logistics Authorities",
@@ -608,7 +615,7 @@ export const servicesData: ServiceDetail[] = [
     category: "Construction & Buildings",
     shortDescription: "Dense urban utility corridors, road resurfacing, micro-tunneling access shafts, and public works for BMC.",
     summary: "Proven municipal contractor delivering vital civic infrastructure inside the complex, hyper-dense urban fabric of Mumbai with minimal disruption.",
-    heroImage: airportImage,
+    heroImage: bmcImage,
     aboutTitle: "BMC Municipal Works & Urban Infrastructure in Mumbai",
     aboutStory: [
       "Operating inside Mumbai requires navigating hyper-dense vehicular traffic, century-old subterranean utilities, high monsoon rainfall, and strict municipal deadlines. Construction in this dense urban fabric leaves zero room for error.",
@@ -655,15 +662,15 @@ export const servicesData: ServiceDetail[] = [
       {
         title: "Major Nullah Training & Widening",
         description: "Deep reinforced concrete retaining walls and anti-scour bed paving to expand storm water discharge capacity before monsoon arrival.",
-        image: statementImage,
+        image: drainageImage,
       },
       {
         title: "Trenchless Micro-Tunneling Shafts",
         description: "Circular reinforced concrete launch and reception pits for underground sewer and water pipe jacking under major junctions.",
-        image: airportImage,
+        image: bmcImage,
       },
     ],
-    collageImages: [airportImage, roadImage, statementImage, civicImage],
+    collageImages: [bmcImage, drainageImage, roadImage, rccImage],
     quickSpecs: {
       primaryDelivery: "Municipal Item-Rate EPC",
       executionAuthorities: "Brihanmumbai Municipal Corporation",
@@ -686,7 +693,7 @@ export const servicesData: ServiceDetail[] = [
     category: "Construction & Buildings",
     shortDescription: "Smart city civil packages, road corridor improvements, drainage pumping stations, and AMC civic contracts.",
     summary: "Reliable engineering partner for Ahmedabad Municipal Corporation, executing urban arterial roads, civic utility networks, and municipal maintenance.",
-    heroImage: railwayImage,
+    heroImage: amcImage,
     aboutTitle: "AMC Municipal Works & Civic Infrastructure in Ahmedabad",
     aboutStory: [
       "Ahmedabad's rapid growth as Gujarat's commercial powerhouse requires modern, high-capacity urban infrastructure: wide arterial roads, organized utility networks, and flood-free drainage systems.",
@@ -733,15 +740,15 @@ export const servicesData: ServiceDetail[] = [
       {
         title: "Stormwater Drainage & Percolation Well Systems",
         description: "Underground RCC drainage network connected to rainwater percolation wells to recharge ground aquifers and prevent flooding.",
-        image: railwayImage,
+        image: drainageImage,
       },
       {
         title: "Water Distribution Pipeline Infrastructure",
         description: "Trench excavation, DI/MS pipeline laying, valve chambers, and high-pressure hydrostatic testing.",
-        image: aboutImage,
+        image: amcImage,
       },
     ],
-    collageImages: [railwayImage, roadImage, aboutImage, statementImage],
+    collageImages: [amcImage, drainageImage, roadImage, pwdImage],
     quickSpecs: {
       primaryDelivery: "Municipal EPC / Item-Rate",
       executionAuthorities: "Ahmedabad Municipal Corporation",
@@ -764,7 +771,7 @@ export const servicesData: ServiceDetail[] = [
     category: "Construction & Buildings",
     shortDescription: "Elevated transit corridor civils, regional highway links, multi-modal interchanges, and utility diversions for MMRDA.",
     summary: "Supporting Mumbai Metropolitan Region Development Authority in building wide arterial connectors, metro alignment civils, and regional transit links.",
-    heroImage: civicImage,
+    heroImage: mmrdaImage,
     aboutTitle: "MMRDA Regional Infrastructure & Highway Connectors",
     aboutStory: [
       "The Mumbai Metropolitan Region (MMR) spans over 6,000 square kilometers, demanding major elevated transit corridors, bypass expressways, and multi-modal interchanges to connect satellite cities.",
@@ -806,7 +813,7 @@ export const servicesData: ServiceDetail[] = [
       {
         title: "Reinforced Earth (RE) Walls & Bridge Approaches",
         description: "Precast architectural concrete fascia panels with high-tenacity geosynthetic strips engineered for high flyover approaches.",
-        image: civicImage,
+        image: mmrdaImage,
       },
       {
         title: "High-Speed Highway Bypass Corridors",
@@ -816,10 +823,10 @@ export const servicesData: ServiceDetail[] = [
       {
         title: "Major Utility Trunk Diversion Civils",
         description: "Deep subterranean diversion of major water transmission pipelines and high-voltage electrical corridors.",
-        image: statementImage,
+        image: platformImage,
       },
     ],
-    collageImages: [civicImage, roadImage, statementImage, heroImage],
+    collageImages: [mmrdaImage, roadImage, platformImage, pwdImage],
     quickSpecs: {
       primaryDelivery: "EPC Subcontract / Package",
       executionAuthorities: "MMRDA / MSRDC",
@@ -842,7 +849,7 @@ export const servicesData: ServiceDetail[] = [
     category: "Infra & Solutions",
     shortDescription: "RCC box culverts, canal widening, tidal flood gates, retention ponds, and high-volume urban drainage systems.",
     summary: "Mitigating urban flooding through hydraulic canal widening, pre-cast and cast-in-situ RCC culverts, and high-capacity drainage arteries.",
-    heroImage: roadImage,
+    heroImage: drainageImage,
     aboutTitle: "Storm Water Drainage (SWD) & Flood Mitigation in India",
     aboutStory: [
       "In India's coastal and urban centers, intense monsoon deluges compounded by high tides routinely paralyze city life, submerge road networks, and flood residential basements.",
@@ -884,20 +891,20 @@ export const servicesData: ServiceDetail[] = [
       {
         title: "Monolithic & Precast RCC Box Culverts",
         description: "Engineered high-flow concrete box drains designed for peak storm runoff, resistant to earth pressure and traffic wheel loads.",
-        image: roadImage,
+        image: drainageImage,
       },
       {
         title: "Canal Widening & Cantilever Retaining Walls",
         description: "Heavy reinforced concrete channelization walls preventing bank erosion and tripling flow velocity into discharge outlets.",
-        image: statementImage,
+        image: drainageImage,
       },
       {
         title: "Automated Tidal Flap Gates & Sluice Structures",
         description: "Corrosion-resistant flap gates preventing high-tide sea water backflow while allowing stormwater gravity discharge during low tide.",
-        image: aboutImage,
+        image: bmcImage,
       },
     ],
-    collageImages: [roadImage, statementImage, aboutImage, civicImage],
+    collageImages: [drainageImage, bmcImage, amcImage, roadImage],
     quickSpecs: {
       primaryDelivery: "Hydraulic Civil Package",
       executionAuthorities: "Municipal Corps / PWD / Irrigation",
@@ -920,7 +927,7 @@ export const servicesData: ServiceDetail[] = [
     category: "Infra & Solutions",
     shortDescription: "Comprehensive EPC project delivery from architectural design coordination and procurement to construction and commissioning.",
     summary: "Single-point delivery model consolidating design, statutory approvals, supply chain, civil construction, and MEP handover under one contract.",
-    heroImage: heroImage,
+    heroImage: turnkeyImage,
     aboutTitle: "Turnkey EPC & Design-Build Execution in India",
     aboutStory: [
       "Fragmented contracting — where architectural designers, civil builders, and MEP subcontractors operate independently — inevitably causes finger-pointing, coordination clashes, schedule delays, and cost overruns.",
@@ -962,20 +969,20 @@ export const servicesData: ServiceDetail[] = [
       {
         title: "Integrated Design-Build EPC Contracts",
         description: "Unified delivery from conceptual architectural design and structural modeling through to final building commissioning and occupancy certificate.",
-        image: heroImage,
+        image: turnkeyImage,
       },
       {
         title: "Value Engineering & Material Sourcing",
         description: "Optimizing structural steel and concrete quantities while securing direct mill procurement to protect clients from price escalation.",
-        image: aboutImage,
+        image: industrialImage,
       },
       {
         title: "Multi-Disciplinary Testing & Commissioning",
         description: "Comprehensive testing of electrical substations, HVAC, fire systems, and plumbing before formal keys-in-hand client handover.",
-        image: statementImage,
+        image: turnkeyImage,
       },
     ],
-    collageImages: [heroImage, aboutImage, statementImage, roadImage],
+    collageImages: [turnkeyImage, industrialImage, luxuryOfficeImage, roadImage],
     quickSpecs: {
       primaryDelivery: "Lump-Sum Turnkey / EPC",
       executionAuthorities: "Public & Private Infrastructure Owners",
@@ -998,7 +1005,7 @@ export const servicesData: ServiceDetail[] = [
     category: "Infra & Solutions",
     shortDescription: "Non-Destructive Testing (NDT), structural rehabilitation, micro-concreting, carbon fiber jacketing, and RCC design.",
     summary: "Comprehensive structural engineering covering advanced RCC design, building health audits, ultrasonic pulse testing, and seismic retrofitting.",
-    heroImage: statementImage,
+    heroImage: rccImage,
     aboutTitle: "RCC Design & Structural Repair Audits in India",
     aboutStory: [
       "Aging concrete infrastructure exposed to coastal salinity, industrial chemicals, carbonation, or overloaded usage suffers from rebar corrosion, spalling concrete, and load-bearing micro-fractures.",
@@ -1040,20 +1047,20 @@ export const servicesData: ServiceDetail[] = [
       {
         title: "Non-Destructive Testing (NDT) Building Audits",
         description: "Rebound hammer, Ultrasonic Pulse Velocity, rebar cover scanning, core extraction, and carbonation depth profiling to establish structural health.",
-        image: statementImage,
+        image: rccImage,
       },
       {
         title: "Column & Beam Micro-Concrete Jacketing",
         description: "Enlarging structural sections using shear dowels, additional TMT reinforcement, and non-shrink polymer micro-concrete to restore load capacity.",
-        image: aboutImage,
+        image: rccImage,
       },
       {
         title: "Carbon Fiber (CFRP) Structural Strengthening",
         description: "High-tensile carbon fiber sheet wrapping to increase shear and flexural strength without adding dead weight or altering room dimensions.",
-        image: heroImage,
+        image: rccImage,
       },
     ],
-    collageImages: [statementImage, aboutImage, heroImage, civicImage],
+    collageImages: [rccImage, drainageImage, platformImage, roadImage],
     quickSpecs: {
       primaryDelivery: "Engineering & Retrofit EPC",
       executionAuthorities: "Registered Structural Engineers / Municipalities",
@@ -1076,7 +1083,7 @@ export const servicesData: ServiceDetail[] = [
     category: "Infra & Solutions",
     shortDescription: "State highway construction, major bridge approaches, district connectivity roads, and public works infrastructure.",
     summary: "Decades of trusted execution for state Public Works Departments, delivering durable roads, bypasses, bridge approaches, and institutional works.",
-    heroImage: roadImage,
+    heroImage: pwdImage,
     aboutTitle: "State PWD Infrastructure & Highway Projects in India",
     aboutStory: [
       "Public Works Department (PWD) infrastructure connects remote districts, agricultural corridors, and growing industrial towns to state arterial highways.",
@@ -1118,20 +1125,20 @@ export const servicesData: ServiceDetail[] = [
       {
         title: "State Highway Widening & Bituminous Paving",
         description: "Granular sub-base, Wet Mix Macadam (WMM), Dense Bituminous Macadam (DBM), and Bituminous Concrete wearing courses.",
-        image: roadImage,
+        image: pwdImage,
       },
       {
         title: "Class NP4 Hume Pipe Culverts & Headwalls",
         description: "Heavy reinforced concrete cross-drainage culverts with energy dissipation aprons to prevent road washout during flash floods.",
-        image: statementImage,
+        image: roadImage,
       },
       {
         title: "Bridge Approach Slabs & Retaining Structures",
         description: "Compacted embankment approaches, friction slabs, and W-beam crash barriers ensuring seamless transition onto bridge decks.",
-        image: aboutImage,
+        image: pwdImage,
       },
     ],
-    collageImages: [roadImage, statementImage, aboutImage, civicImage],
+    collageImages: [pwdImage, roadImage, mmrdaImage, drainageImage],
     quickSpecs: {
       primaryDelivery: "Item-Rate / EPC Public Tender",
       executionAuthorities: "State Public Works Departments (PWD)",
@@ -1206,10 +1213,10 @@ export const servicesData: ServiceDetail[] = [
       {
         title: "Liquid Applied Elastomeric PU & Injection Grouting",
         description: "Seamless liquid polyurethane elastomeric membranes for complex geometric terraces and service areas, combined with high-pressure polyurethane and epoxy injection grouting for negative-side basement wall cracks and expansion joint sealing.",
-        image: statementImage,
+        image: membraneImage,
       },
     ],
-    collageImages: [membraneImage, brickImage, statementImage, aboutImage],
+    collageImages: [membraneImage, brickImage, membraneImage, brickImage],
     quickSpecs: {
       primaryDelivery: "Turnkey Waterproofing / Subcontract",
       executionAuthorities: "PWD / BMC / Private Developers",
@@ -1287,7 +1294,7 @@ export const servicesData: ServiceDetail[] = [
         image: roadImage,
       },
     ],
-    collageImages: [landsurvey1Image, landsurvey2Image, roadImage, statementImage],
+    collageImages: [landsurvey1Image, landsurvey2Image, roadImage, landsurvey1Image],
     quickSpecs: {
       primaryDelivery: "Geomatic Survey & CAD Package",
       executionAuthorities: "Revenue Dept / Municipal Corps / Industrial Authorities",
