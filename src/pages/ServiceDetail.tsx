@@ -95,22 +95,7 @@ export default function ServiceDetailPage() {
             </div>
           )}
 
-          {/* =====================================================================
-              2. IMAGE GALLERY
-              4 site execution photos presented in a balanced photographic showcase.
-             ===================================================================== */}
-          <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {service.collageImages.map((img, idx) => (
-              <div key={idx} className="overflow-hidden bg-neutral-900 border border-neutral-200/90 shadow-xs">
-                <img
-                  src={img}
-                  alt={`${displayTitle} execution photography ${idx + 1}`}
-                  className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-105"
-                  loading="lazy"
-                />
-              </div>
-            ))}
-          </div>
+
         </div>
       </section>
 
@@ -202,14 +187,6 @@ export default function ServiceDetailPage() {
                   key={idx}
                   className="group flex flex-col overflow-hidden border border-neutral-200/90 bg-white shadow-xs transition-all duration-300 hover:border-[#E65100]/60 hover:shadow-md"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-900">
-                    <img
-                      src={solution.image}
-                      alt={solution.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                  </div>
                   <div className="flex flex-1 flex-col p-6">
                     <span className="font-mono text-xs font-bold text-[#E65100]">
                       METHOD 0{idx + 1}
