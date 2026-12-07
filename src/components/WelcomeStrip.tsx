@@ -2,7 +2,10 @@ import { Reveal } from "@/components/Reveal";
 
 export function WelcomeStrip() {
   return (
-    <section className="border-b border-neutral-200 bg-white py-14 lg:py-18">
+    <section
+      id="welcome"
+      className="scroll-mt-20 border-b border-neutral-200 bg-white py-14 lg:py-18"
+    >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal>
           <div className="mx-auto max-w-3xl text-center">
@@ -14,7 +17,9 @@ export function WelcomeStrip() {
             </h2>
             <div className="mx-auto mt-4 h-0.5 w-12 bg-[#E65100]" aria-hidden="true" />
             <p className="mt-5 text-base leading-relaxed text-neutral-600 sm:text-lg sm:leading-8">
-              Built for the work ahead. JMV Infra brings together construction, infrastructure and engineering capabilities for projects that demand practical execution, uncompromising quality, and dependable site delivery.
+              Built for the work ahead. JMV Infra brings together construction, infrastructure and
+              engineering capabilities for projects that demand practical execution, uncompromising
+              quality, and dependable site delivery.
             </p>
           </div>
         </Reveal>

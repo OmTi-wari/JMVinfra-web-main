@@ -12,6 +12,7 @@ import { useEffect } from "react";
 import jmvLogo from "../assets/jmv-logo.jpg";
 import { Footer } from "../components/Footer";
 import { Navbar } from "../components/Navbar";
+import { useSmoothScroll } from "../hooks/useSmoothScroll";
 import { LangProvider } from "../i18n/LangProvider";
 import appCss from "../styles.css?url";
 
@@ -113,6 +114,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const location = useLocation();
+
+  useSmoothScroll(location.pathname);
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
