@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Minus, Plus } from "lucide-react";
+import { Layers, MapPin, Minus, Plus } from "lucide-react";
 
 import { footprintHubs, type FootprintHub } from "@/data/footprintData";
 import { INDIA_MAP_LOCATIONS, INDIA_SVG_VIEWBOX } from "./IndiaFootprintMap/indiaMapPath";
@@ -221,7 +221,7 @@ export function PanIndiaFootprint({
               </span>
             </div>
 
-            <div className="mt-4 space-y-3">
+            <div className="mt-4 space-y-3.5">
               {footprintHubs.map((hub) => {
                 const isSelected = selectedId === hub.id;
 
@@ -231,27 +231,44 @@ export function PanIndiaFootprint({
                     onMouseEnter={() => setHoveredId(hub.id)}
                     onMouseLeave={() => setHoveredId(null)}
                     className={cn(
-                      "rounded-xl border bg-white transition-all duration-200",
+                      "relative overflow-hidden rounded-2xl border bg-white transition-all duration-200",
                       isSelected
-                        ? "border-[#E65100]/80 shadow-sm ring-1 ring-[#E65100]/15"
-                        : "border-neutral-200/90 hover:border-[#E65100]/45",
+                        ? "border-[#E65100]/75 shadow-[0_14px_34px_-18px_rgba(44,29,17,0.28)] ring-1 ring-[#E65100]/20"
+                        : "border-[#E2DCD0] hover:border-[#E65100]/50 hover:shadow-xs",
                     )}
                   >
+                    {isSelected && (
+                      <div
+                        aria-hidden="true"
+                        className="h-1 w-full bg-gradient-to-r from-[#E65100] via-[#F46E24] to-[#BF360C]"
+                      />
+                    )}
+
                     <button
                       type="button"
                       onClick={() => handleSelectHub(hub.id)}
                       aria-expanded={isSelected}
-                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none"
+                      className={cn(
+                        "flex w-full items-center justify-between gap-4 px-5 text-left focus:outline-none sm:px-6",
+                        isSelected ? "pb-3.5 pt-4.5" : "py-4",
+                      )}
                     >
                       <div className="flex items-start gap-3">
                         <span
                           className={cn(
                             "mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full transition-colors",
-                            isSelected ? "bg-[#E65100]" : "bg-[#E65100]/75",
+                            isSelected
+                              ? "bg-[#E65100] ring-4 ring-[#E65100]/15"
+                              : "bg-[#E65100]/75",
                           )}
                         />
                         <div>
-                          <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-500">
+                          <span
+                            className={cn(
+                              "block font-mono text-[10px] font-bold uppercase tracking-[0.18em]",
+                              isSelected ? "text-[#E65100]" : "text-neutral-500",
+                            )}
+                          >
                             {hub.state} · {hub.cityName}
                           </span>
                           <span className="mt-0.5 block font-sans text-base font-extrabold tracking-tight text-[#18181B] sm:text-lg">
@@ -267,18 +284,14 @@ export function PanIndiaFootprint({
 
                       <span
                         className={cn(
-                          "flex h-7 w-7 shrink-0 items-center justify-center rounded-md border text-neutral-500 transition-colors",
+                          "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors",
                           isSelected
-                            ? "border-[#E65100]/30 bg-[#E65100]/10 text-[#E65100]"
-                            : "border-neutral-200 bg-neutral-50",
+                            ? "border-[#E65100]/40 bg-[#FFF5EE] text-[#E65100]"
+                            : "border-[#E2DCD0] bg-[#F6F3EC] text-neutral-600",
                         )}
                         aria-hidden="true"
                       >
-                        {isSelected ? (
-                          <Minus className="h-3.5 w-3.5" />
-                        ) : (
-                          <Plus className="h-3.5 w-3.5" />
-                        )}
+                        {isSelected ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
                       </span>
                     </button>
 
@@ -292,37 +305,54 @@ export function PanIndiaFootprint({
                           transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                           className="overflow-hidden"
                         >
-                          <div className="border-t border-neutral-100 px-5 pb-5 pt-4">
+                          <div className="border-t border-[#ECE7DD] px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
                             <p className="text-sm leading-relaxed text-neutral-600">
                               {hub.description}
                             </p>
 
                             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                              <div className="rounded-lg border border-neutral-200/70 bg-[#F7F5F0] p-3">
-                                <span className="block font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-neutral-500">
-                                  {hub.detailPrimaryLabel}
-                                </span>
-                                <span className="mt-1 block text-xs font-semibold leading-snug text-[#18181B]">
-                                  {hub.detailPrimaryValue}
-                                </span>
-                              </div>
-                              <div className="rounded-lg border border-neutral-200/70 bg-[#F7F5F0] p-3">
-                                <span className="block font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-neutral-500">
-                                  {hub.detailSecondaryLabel}
-                                </span>
-                                <span className="mt-1 block text-xs font-semibold leading-snug text-[#18181B]">
-                                  {hub.detailSecondaryValue}
-                                </span>
-                              </div>
+                              {[
+                                {
+                                  Icon: MapPin,
+                                  label: hub.detailPrimaryLabel,
+                                  value: hub.detailPrimaryValue,
+                                },
+                                {
+                                  Icon: Layers,
+                                  label: hub.detailSecondaryLabel,
+                                  value: hub.detailSecondaryValue,
+                                },
+                              ].map(({ Icon, label, value }) => (
+                                <div
+                                  key={label}
+                                  className="rounded-xl border border-[#DED7CA] bg-[#F4F0E8] p-3.5 sm:p-4"
+                                >
+                                  <div className="flex items-center gap-2">
+                                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#E65100]/12 text-[#E65100]">
+                                      <Icon className="h-3.5 w-3.5" />
+                                    </span>
+                                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#5A514D]">
+                                      {label}
+                                    </span>
+                                  </div>
+                                  <span className="mt-2 block text-xs font-semibold leading-relaxed text-[#18181B]">
+                                    {value}
+                                  </span>
+                                </div>
+                              ))}
                             </div>
 
                             <div className="mt-4 flex flex-wrap gap-2">
                               {hub.focusSectors.map((sector) => (
                                 <span
                                   key={sector}
-                                  className="rounded-md border border-neutral-200/90 bg-[#F7F5F0] px-2.5 py-1 text-[11px] font-medium text-neutral-700"
+                                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2DCD0] bg-[#FAF8F4] px-3 py-1.5 text-[11px] font-semibold text-[#2C1D11]"
                                 >
-                                  {sector}
+                                  <span
+                                    aria-hidden="true"
+                                    className="h-1.5 w-1.5 rounded-full bg-[#E65100]"
+                                  />
+                                  <span>{sector}</span>
                                 </span>
                               ))}
                             </div>

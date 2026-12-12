@@ -1,18 +1,23 @@
 import { useState } from "react";
 import {
+  AlertCircle,
   CheckCircle2,
-  Clock,
   ExternalLink,
   Instagram,
+  Loader2,
   Mail,
   MapPin,
   Phone,
   Send,
-  ShieldCheck,
 } from "lucide-react";
 
 import { Reveal } from "@/components/Reveal";
 import { company } from "@/data/site";
+import {
+  buildMailtoFallbackUrl,
+  submitCompanyEnquiry,
+  type CompanyEnquiryPayload,
+} from "@/lib/contactMail";
 
 const projectPillars = [
   "Road & Highway Construction",
@@ -26,22 +31,57 @@ const projectPillars = [
 
 export function Contact() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: "",
     company: "",
     email: "",
     phone: "",
-    pillar: projectPillars[0],
+    pillar: projectPillars[0] ?? "",
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const currentPayload: CompanyEnquiryPayload = {
+    inquiryType: "RFP / Tender Project Inquiry",
+    name: formData.name,
+    email: formData.email,
+    phone: formData.phone,
+    organization: formData.company,
+    pillar: formData.pillar,
+    message: formData.message,
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (submitting) return;
+
+    setSubmitting(true);
+    setErrorMessage(null);
+
+    const result = await submitCompanyEnquiry(currentPayload);
+    setSubmitting(false);
+
+    if (result.ok) {
+      setSubmitted(true);
+      setFormData({
+        name: "",
+        company: "",
+        email: "",
+        phone: "",
+        pillar: projectPillars[0] ?? "",
+        message: "",
+      });
+    } else {
+      setErrorMessage(result.message);
+    }
   };
 
   return (
-    <section id="contact" className="relative border-t border-[#E5E7EB] bg-[#F8F6F2] py-24 lg:py-32">
+    <section
+      id="contact"
+      className="relative border-t border-[#E5E7EB] bg-[#F8F6F2] py-24 lg:py-32"
+    >
       {/* Top Accent Strip in JMV Orange */}
       <div className="absolute inset-x-0 top-0 h-1.5 bg-[#E65100]" aria-hidden="true" />
 
@@ -60,7 +100,9 @@ export function Contact() {
               </h2>
 
               <p className="mt-4 text-sm leading-relaxed text-neutral-600 sm:text-base">
-                Whether you are planning a municipal infrastructure package, bidding on public works, or require specialized industrial civil execution, our technical desks in Mumbai and Ahmedabad are ready to mobilize.
+                Whether you are planning a municipal infrastructure package, bidding on public
+                works, or require specialized industrial civil execution, our technical desks in
+                Mumbai and Ahmedabad are ready to mobilize.
               </p>
 
               {/* Direct Details Stack */}
@@ -159,7 +201,8 @@ export function Contact() {
                     Inquiry Successfully Logged
                   </h4>
                   <p className="mt-2 text-xs leading-relaxed text-neutral-600">
-                    Thank you. Your RFP / project enquiry has been submitted to the JMV Infra engineering desk. Our operations team will respond within 1 business day.
+                    Thank you. Your RFP / project enquiry has been sent to {company.email}. Our
+                    operations team will respond within 1 business day.
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}
@@ -291,13 +334,42 @@ export function Contact() {
                     />
                   </div>
 
+                  {errorMessage ? (
+                    <div
+                      role="alert"
+                      className="space-y-2 border border-red-200 bg-red-50 p-3.5 text-xs text-red-800"
+                    >
+                      <div className="flex items-start gap-2">
+                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                        <span>{errorMessage}</span>
+                      </div>
+                      <a
+                        href={buildMailtoFallbackUrl(currentPayload)}
+                        className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#E65100] underline hover:text-[#BF360C]"
+                      >
+                        <Mail className="h-3.5 w-3.5" />
+                        Send directly via Email App
+                      </a>
+                    </div>
+                  ) : null}
+
                   {/* Submit CTA */}
                   <button
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 border border-[#E65100] bg-[#E65100] px-8 py-4 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-md transition hover:bg-[#bf360c] sm:w-auto"
+                    disabled={submitting}
+                    className="inline-flex w-full items-center justify-center gap-2 border border-[#E65100] bg-[#E65100] px-8 py-4 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-md transition hover:bg-[#bf360c] disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
                   >
-                    <span>Submit RFP / Project Inquiry</span>
-                    <Send className="h-3.5 w-3.5" />
+                    {submitting ? (
+                      <>
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        <span>Sending Inquiry...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Submit RFP / Project Inquiry</span>
+                        <Send className="h-3.5 w-3.5" />
+                      </>
+                    )}
                   </button>
                 </form>
               )}
