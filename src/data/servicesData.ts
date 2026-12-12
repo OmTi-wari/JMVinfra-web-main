@@ -698,7 +698,7 @@ export const servicesData: ServiceDetail[] = [
     aboutStory: [
       "Ahmedabad's rapid growth as Gujarat's commercial powerhouse requires modern, high-capacity urban infrastructure: wide arterial roads, organized utility networks, and flood-free drainage systems.",
       "The municipal challenge is executing large-scale civic works across growing urban zones while ensuring continuous water supply, smooth transit, and compliance with Smart Cities standards.",
-      "JMV Engineering Infra operates a dedicated regional hub in Vastral, Ahmedabad, providing rapid mobilization for AMC municipal contracts, road widening, pipeline networks, and civic utility stations.",
+      "JMV Engineering Infra operates a dedicated regional office in Naroda, Ahmedabad, providing rapid mobilization for AMC municipal contracts, road widening, pipeline networks, and civic utility stations.",
       "Our local engineering teams understand Ahmedabad's alluvial soil, seasonal weather patterns, and municipal regulations, delivering projects that stand up to intense civic usage.",
     ],
     applications: [

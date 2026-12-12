@@ -66,7 +66,7 @@ export function CtaBanner({
                 <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 font-mono text-xs text-white/90 border-t border-white/20 pt-6">
                   <div className="flex items-center gap-2">
                     <MapPin className="h-4 w-4 text-white" />
-                    <span>MUMBAI · AHMEDABAD · DELHI · UP</span>
+                    <span>MUMBAI · AHMEDABAD · BENGALURU · DELHI · UP</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Phone className="h-4 w-4 text-white" />
@@ -79,10 +79,7 @@ export function CtaBanner({
                   </div>
                   <div className="flex items-center gap-2">
                     <Mail className="h-4 w-4 text-white" />
-                    <a
-                      href={`mailto:${contact.email}`}
-                      className="hover:underline transition-all"
-                    >
+                    <a href={`mailto:${contact.email}`} className="hover:underline transition-all">
                       {contact.email}
                     </a>
                   </div>

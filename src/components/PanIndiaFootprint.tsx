@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { Minus, Plus } from "lucide-react";
 
 import { footprintHubs, type FootprintHub } from "@/data/footprintData";
-import { INDIA_SVG_PATH, INDIA_SVG_VIEWBOX } from "./IndiaFootprintMap/indiaMapPath";
-import { EngineeringDossier } from "./IndiaFootprintMap/EngineeringDossier";
+import { INDIA_MAP_LOCATIONS, INDIA_SVG_VIEWBOX } from "./IndiaFootprintMap/indiaMapPath";
 import { cn } from "@/lib/utils";
 
 interface PanIndiaFootprintProps {
@@ -11,213 +11,332 @@ interface PanIndiaFootprintProps {
   className?: string;
 }
 
-// Operational and expanding locations
-const activeAndExpandingHubs = footprintHubs.filter(
-  (hub) => ["mumbai", "ahmedabad", "delhi", "uttar-pradesh"].includes(hub.id)
-);
+const SVG_WIDTH = 612;
+const SVG_HEIGHT = 696;
+
+const HUB_CONNECTIONS: ReadonlyArray<readonly [string, string]> = [
+  ["ahmedabad", "delhi"],
+  ["delhi", "uttar-pradesh"],
+  ["ahmedabad", "mumbai"],
+  ["mumbai", "bengaluru"],
+];
+
+const OPERATING_STATE_IDS = new Set(footprintHubs.map((hub) => hub.stateId));
 
 export function PanIndiaFootprint({
   id = "pan-india-map",
   className = "",
 }: PanIndiaFootprintProps) {
-  const [selectedHub, setSelectedHub] = useState<FootprintHub | null>(null);
-  const [hoveredHub, setHoveredHub] = useState<FootprintHub | null>(null);
+  const [selectedId, setSelectedId] = useState<string>("ahmedabad");
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
 
-  const handleSelectHub = (hub: FootprintHub) => {
-    setSelectedHub(hub);
-  };
+  const activeHubId = hoveredId ?? selectedId;
+  const activeHub: FootprintHub | undefined =
+    footprintHubs.find((hub) => hub.id === activeHubId) ?? footprintHubs[0];
 
-  const handleCloseDossier = () => {
-    setSelectedHub(null);
+  const handleSelectHub = (hubId: string) => {
+    setSelectedId(hubId);
   };
 
   return (
     <section
       id={id}
       className={cn(
-        "border-t border-neutral-800 bg-[#201814] py-16 text-white sm:py-20 lg:py-24",
-        className
+        "border-y border-neutral-200 bg-[#F7F5F0] py-16 text-[#18181B] sm:py-20 lg:py-24",
+        className,
       )}
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* LEFT: Heading, Narrative, and 4 Operating & Expanding Locations */}
-          <div className="lg:col-span-5">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-[#E65100]">
-              WHERE WE WORK
-            </span>
-            <h2 className="mt-3 font-sans text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              Engineering Across Strategic Indian States
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-neutral-300 sm:text-lg">
-              Established across Maharashtra and Gujarat, JMV Infra is actively expanding operations into Delhi NCR and Uttar Pradesh, bringing turnkey engineering and civil infrastructure execution to key national growth corridors.
-            </p>
-
-            {/* Operational & Expanding Hubs Cards */}
-            <div className="mt-8 space-y-3.5">
-              {activeAndExpandingHubs.map((hub) => {
-                const isExpansion = hub.id === "delhi" || hub.id === "uttar-pradesh";
-                const isSelected = selectedHub?.id === hub.id;
-                const isHovered = hoveredHub?.id === hub.id;
-
-                return (
-                  <div
-                    key={hub.id}
-                    onClick={() => handleSelectHub(hub)}
-                    onMouseEnter={() => setHoveredHub(hub)}
-                    onMouseLeave={() => setHoveredHub(null)}
-                    className={cn(
-                      "cursor-pointer border p-4.5 transition-all",
-                      isSelected || isHovered
-                        ? "border-[#E65100] bg-white/10"
-                        : "border-white/10 bg-white/5 hover:border-white/25"
-                    )}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#E65100]">
-                        {hub.state.toUpperCase()}
-                      </span>
-                      <span
-                        className={cn(
-                          "font-mono text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-xs",
-                          isExpansion
-                            ? "border border-[#E65100]/60 bg-[#E65100]/20 text-orange-200"
-                            : "border border-white/20 bg-white/10 text-neutral-300"
-                        )}
-                      >
-                        {isExpansion ? "EXPANDING TO STATE" : "OPERATIONAL BASE"}
-                      </span>
-                    </div>
-                    <div className="mt-1 flex items-center justify-between">
-                      <h3 className="font-sans text-lg font-bold text-white">
-                        {hub.cityName}
-                      </h3>
-                      <span className="font-mono text-[10px] text-neutral-400 group-hover:text-white">
-                        View Dossier →
-                      </span>
-                    </div>
-                    <p className="mt-1 text-xs text-neutral-300 line-clamp-2 leading-relaxed">
-                      {hub.description}
-                    </p>
-                  </div>
-                );
-              })}
+        {/* Top Two-Column Editorial Header */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-6">
+            <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#E65100]">
+              <span className="h-2 w-2 rounded-full bg-[#E65100]" />
+              <span>WHERE WE WORK</span>
             </div>
+            <h2 className="mt-3 font-sans text-3xl font-extrabold tracking-tight text-[#18181B] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.08]">
+              Engineering Across
+              <span className="block">Strategic Indian States</span>
+            </h2>
           </div>
 
-          {/* RIGHT: Clean India SVG Map with Location Markers */}
-          <div className="relative overflow-hidden border border-white/10 bg-[#171310] p-6 lg:col-span-7">
-            <div className="relative flex h-[390px] sm:h-[450px] lg:h-[500px] w-full items-center justify-center">
-              {/* Subtle Grid Pattern */}
+          <div className="lg:col-span-6 lg:text-right">
+            <p className="max-w-xl text-sm leading-relaxed text-neutral-600 sm:text-base lg:ml-auto">
+              JMV Infra operates across Maharashtra, Gujarat, Karnataka, Delhi NCR, and Uttar
+              Pradesh, executing civil construction, infrastructure, and engineering projects across
+              these regions.
+            </p>
+          </div>
+        </div>
+
+        {/* Split Layout: Accurate India Map (Left) + Operating Regions Accordion (Right) */}
+        <div className="mt-10 grid grid-cols-1 gap-8 lg:mt-12 lg:grid-cols-12 lg:items-start lg:gap-10">
+          {/* LEFT: Clean Interactive India Map */}
+          <div className="lg:col-span-6">
+            <div className="relative overflow-hidden rounded-2xl border border-neutral-200/90 bg-[#F3F0E7] p-4 shadow-xs sm:p-6">
+              {/* Subtle Architectural Grid Backdrop */}
               <div
-                className="pointer-events-none absolute inset-0 opacity-[0.04]"
-                style={{
-                  backgroundImage: "radial-gradient(circle at 1px 1px, #E65100 1.2px, transparent 0)",
-                  backgroundSize: "24px 24px",
-                }}
                 aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-60 [background-image:linear-gradient(rgba(120,105,85,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(120,105,85,0.08)_1px,transparent_1px)] [background-size:28px_28px]"
               />
 
-              <div className="relative aspect-[666.67/777.33] h-full max-h-full">
+              <div className="relative mx-auto aspect-[612/696] w-full max-w-[520px]">
                 <svg
                   viewBox={INDIA_SVG_VIEWBOX}
-                  className="h-full w-full drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)]"
+                  className="relative z-10 h-full w-full drop-shadow-[0_6px_14px_rgba(44,29,17,0.08)]"
                   preserveAspectRatio="xMidYMid meet"
-                  aria-label="Map of India showing JMV Infra operating and expanding states"
+                  role="img"
+                  aria-label="Map of India showing JMV Infra working locations in Maharashtra, Gujarat, Karnataka, Delhi NCR, and Uttar Pradesh"
                 >
-                  <defs>
-                    <linearGradient id="panIndiaMapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#2A211B" />
-                      <stop offset="100%" stopColor="#1E1712" />
-                    </linearGradient>
-                  </defs>
+                  {INDIA_MAP_LOCATIONS.map((location) => {
+                    const matchedHub = footprintHubs.find((hub) => hub.stateId === location.id);
+                    const isOperatingState = OPERATING_STATE_IDS.has(location.id);
+                    const isHighlighted = matchedHub?.id === activeHub?.id;
 
-                  <path
-                    d={INDIA_SVG_PATH}
-                    fill="url(#panIndiaMapGrad)"
-                    stroke="#44352C"
-                    strokeWidth="1.2"
-                    strokeLinejoin="round"
-                    strokeLinecap="round"
-                  />
+                    return (
+                      <path
+                        key={location.id}
+                        d={location.path}
+                        onClick={matchedHub ? () => handleSelectHub(matchedHub.id) : undefined}
+                        onMouseEnter={matchedHub ? () => setHoveredId(matchedHub.id) : undefined}
+                        onMouseLeave={matchedHub ? () => setHoveredId(null) : undefined}
+                        fill={isHighlighted ? "#F59E64" : isOperatingState ? "#D5CFC2" : "#E2DDD2"}
+                        stroke={
+                          isHighlighted ? "#D84315" : isOperatingState ? "#9D9587" : "#C9C2B5"
+                        }
+                        strokeWidth={isHighlighted ? 1.35 : isOperatingState ? 1.0 : 0.65}
+                        strokeLinejoin="round"
+                        strokeLinecap="round"
+                        className={cn(
+                          "transition-colors duration-200",
+                          matchedHub && "cursor-pointer hover:fill-[#EEA879]",
+                        )}
+                      >
+                        <title>{location.name}</title>
+                      </path>
+                    );
+                  })}
+
+                  {/* Dashed Corridor Connection Lines */}
+                  <g className="pointer-events-none">
+                    {HUB_CONNECTIONS.map(([fromId, toId]) => {
+                      const fromHub = footprintHubs.find((h) => h.id === fromId);
+                      const toHub = footprintHubs.find((h) => h.id === toId);
+                      if (!fromHub || !toHub) return null;
+
+                      return (
+                        <line
+                          key={`${fromId}-${toId}`}
+                          x1={(fromHub.svgX / 100) * SVG_WIDTH}
+                          y1={(fromHub.svgY / 100) * SVG_HEIGHT}
+                          x2={(toHub.svgX / 100) * SVG_WIDTH}
+                          y2={(toHub.svgY / 100) * SVG_HEIGHT}
+                          stroke="#E65100"
+                          strokeOpacity={0.45}
+                          strokeWidth={1.15}
+                          strokeDasharray="3.5 3.5"
+                        />
+                      );
+                    })}
+                  </g>
                 </svg>
 
-                {/* Markers for Core & Expanding Hubs */}
-                {activeAndExpandingHubs.map((hub) => {
-                  const isSelected = selectedHub?.id === hub.id;
-                  const isHovered = hoveredHub?.id === hub.id;
-                  const isExpansion = hub.id === "delhi" || hub.id === "uttar-pradesh";
+                {/* Interactive City Pins & Pill Labels */}
+                {footprintHubs.map((hub) => {
+                  const isActive = activeHub?.id === hub.id;
                   const isLeftLabel = hub.labelPosition === "left";
 
                   return (
                     <div
                       key={hub.id}
-                      style={{
-                        left: `${hub.svgX}%`,
-                        top: `${hub.svgY}%`,
-                      }}
-                      className="absolute -translate-x-1/2 -translate-y-1/2 z-20"
+                      style={{ left: `${hub.svgX}%`, top: `${hub.svgY}%` }}
+                      className={cn(
+                        "absolute -translate-x-1/2 -translate-y-1/2",
+                        isActive ? "z-30" : "z-20",
+                      )}
                     >
                       <button
                         type="button"
-                        onClick={() => handleSelectHub(hub)}
-                        onMouseEnter={() => setHoveredHub(hub)}
-                        onMouseLeave={() => setHoveredHub(null)}
+                        onClick={() => handleSelectHub(hub.id)}
+                        onMouseEnter={() => setHoveredId(hub.id)}
+                        onMouseLeave={() => setHoveredId(null)}
+                        aria-label={`Select ${hub.cityName}, ${hub.state}`}
+                        aria-pressed={selectedId === hub.id}
                         className="group relative flex items-center focus:outline-none"
-                        aria-label={`View ${hub.cityName} details`}
                       >
-                        <span className="relative flex h-7 w-7 items-center justify-center">
+                        <span className="relative flex h-6 w-6 items-center justify-center">
+                          {isActive && (
+                            <span className="absolute h-5 w-5 animate-ping rounded-full bg-[#E65100]/35" />
+                          )}
                           <span
                             className={cn(
-                              "absolute h-6 w-6 rounded-full border transition-all duration-300",
-                              isSelected || isHovered
-                                ? "scale-125 border-[#E65100] bg-[#E65100]/30 animate-ping"
-                                : isExpansion
-                                ? "border-amber-500/60 animate-pulse"
-                                : "border-[#E65100]/50"
-                            )}
-                          />
-                          <span
-                            className={cn(
-                              "relative z-10 h-2.5 w-2.5 rounded-full shadow-[0_0_10px_#E65100]",
-                              isExpansion ? "bg-amber-500" : "bg-[#E65100]"
+                              "relative z-10 rounded-full border-2 border-white shadow-sm transition-transform duration-200",
+                              isActive
+                                ? "h-3 w-3 scale-110 bg-[#E65100]"
+                                : "h-2.5 w-2.5 bg-[#E65100]/85 group-hover:scale-110 group-hover:bg-[#E65100]",
                             )}
                           />
                         </span>
 
-                        <div
+                        <span
                           className={cn(
-                            "pointer-events-none absolute flex items-center whitespace-nowrap transition-all duration-200 z-30",
-                            isLeftLabel ? "right-full mr-2" : "left-full ml-2",
-                            isSelected || isHovered
-                              ? "opacity-100 scale-105"
-                              : "opacity-85 group-hover:opacity-100"
+                            "pointer-events-none absolute whitespace-nowrap rounded-md border px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.12em] shadow-xs transition-all duration-200 sm:text-[10px]",
+                            isLeftLabel ? "right-full mr-1.5" : "left-full ml-1.5",
+                            isActive
+                              ? "border-[#E65100] bg-white text-[#18181B] shadow-sm"
+                              : "border-neutral-300/90 bg-white/95 text-neutral-700 group-hover:border-[#E65100]/60 group-hover:text-[#18181B]",
                           )}
                         >
-                          <span className="flex items-center gap-1.5 border border-white/20 bg-black/90 px-2.5 py-1 font-mono text-[10px] font-bold tracking-wider text-white backdrop-blur-sm">
-                            <span>{hub.cityName.toUpperCase()}</span>
-                            {isExpansion && (
-                              <span className="text-[8px] text-amber-400 font-semibold">(EXPANDING)</span>
-                            )}
-                          </span>
-                        </div>
+                          {hub.cityName}
+                        </span>
                       </button>
                     </div>
                   );
                 })}
               </div>
+
+              {/* Map Card Footer Strip */}
+              <div className="relative z-10 mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-neutral-300/70 pt-3 font-mono text-[10px] font-semibold uppercase tracking-[0.14em]">
+                <span className="text-neutral-500">
+                  MAHARASHTRA · GUJARAT · KARNATAKA · DELHI NCR · UTTAR PRADESH
+                </span>
+                <span className="text-[#E65100]">CLICK STATE OR PIN</span>
+              </div>
+            </div>
+          </div>
+
+          {/* RIGHT: Clean Regional Network Accordion List */}
+          <div className="lg:col-span-6">
+            <div className="flex items-end justify-between border-b border-neutral-200/90 pb-3.5">
+              <div>
+                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-neutral-500">
+                  REGIONAL NETWORK
+                </span>
+                <h3 className="mt-1 font-sans text-lg font-extrabold tracking-tight text-[#18181B] sm:text-xl">
+                  JMV Infra — Operating Regions
+                </h3>
+              </div>
+              <span className="font-mono text-xs font-semibold text-neutral-500">
+                {String(footprintHubs.length).padStart(2, "0")} Regions
+              </span>
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3 text-[10px] font-mono text-neutral-400">
-              <span>EXPANDING STATE FOOTPRINT: MAHARASHTRA · GUJARAT · DELHI NCR · UTTAR PRADESH</span>
-              <span>CLICK ANY LOCATION FOR DOSSIER</span>
+            <div className="mt-4 space-y-3">
+              {footprintHubs.map((hub) => {
+                const isSelected = selectedId === hub.id;
+
+                return (
+                  <div
+                    key={hub.id}
+                    onMouseEnter={() => setHoveredId(hub.id)}
+                    onMouseLeave={() => setHoveredId(null)}
+                    className={cn(
+                      "rounded-xl border bg-white transition-all duration-200",
+                      isSelected
+                        ? "border-[#E65100]/80 shadow-sm ring-1 ring-[#E65100]/15"
+                        : "border-neutral-200/90 hover:border-[#E65100]/45",
+                    )}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => handleSelectHub(hub.id)}
+                      aria-expanded={isSelected}
+                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none"
+                    >
+                      <div className="flex items-start gap-3">
+                        <span
+                          className={cn(
+                            "mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full transition-colors",
+                            isSelected ? "bg-[#E65100]" : "bg-[#E65100]/75",
+                          )}
+                        />
+                        <div>
+                          <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-500">
+                            {hub.state} · {hub.cityName}
+                          </span>
+                          <span className="mt-0.5 block font-sans text-base font-extrabold tracking-tight text-[#18181B] sm:text-lg">
+                            {hub.title}
+                          </span>
+                          {isSelected && (
+                            <span className="mt-0.5 block text-xs font-medium text-neutral-500">
+                              {hub.subtitle}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <span
+                        className={cn(
+                          "flex h-7 w-7 shrink-0 items-center justify-center rounded-md border text-neutral-500 transition-colors",
+                          isSelected
+                            ? "border-[#E65100]/30 bg-[#E65100]/10 text-[#E65100]"
+                            : "border-neutral-200 bg-neutral-50",
+                        )}
+                        aria-hidden="true"
+                      >
+                        {isSelected ? (
+                          <Minus className="h-3.5 w-3.5" />
+                        ) : (
+                          <Plus className="h-3.5 w-3.5" />
+                        )}
+                      </span>
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isSelected && (
+                        <motion.div
+                          key={`${hub.id}-body`}
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <div className="border-t border-neutral-100 px-5 pb-5 pt-4">
+                            <p className="text-sm leading-relaxed text-neutral-600">
+                              {hub.description}
+                            </p>
+
+                            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                              <div className="rounded-lg border border-neutral-200/70 bg-[#F7F5F0] p-3">
+                                <span className="block font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-neutral-500">
+                                  {hub.detailPrimaryLabel}
+                                </span>
+                                <span className="mt-1 block text-xs font-semibold leading-snug text-[#18181B]">
+                                  {hub.detailPrimaryValue}
+                                </span>
+                              </div>
+                              <div className="rounded-lg border border-neutral-200/70 bg-[#F7F5F0] p-3">
+                                <span className="block font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-neutral-500">
+                                  {hub.detailSecondaryLabel}
+                                </span>
+                                <span className="mt-1 block text-xs font-semibold leading-snug text-[#18181B]">
+                                  {hub.detailSecondaryValue}
+                                </span>
+                              </div>
+                            </div>
+
+                            <div className="mt-4 flex flex-wrap gap-2">
+                              {hub.focusSectors.map((sector) => (
+                                <span
+                                  key={sector}
+                                  className="rounded-md border border-neutral-200/90 bg-[#F7F5F0] px-2.5 py-1 text-[11px] font-medium text-neutral-700"
+                                >
+                                  {sector}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
       </div>
-
-      {/* Engineering Dossier Modal */}
-      <EngineeringDossier hub={selectedHub} onClose={handleCloseDossier} />
     </section>
   );
 }

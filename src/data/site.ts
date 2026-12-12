@@ -13,7 +13,7 @@ export const company = {
   email: "jmvengineeringinfra@gmail.com",
   address: "Mumbai & Ahmedabad",
   offices: {
-    ahmedabad: "B/ 03, Radhepark Society, B/S. Ajay Vibhag-5, Vastral Road, Ahmedabad-26",
+    ahmedabad: "Shop No. 29, Arjun Complex, Opp.City Corner, Naroda, Ahmedabad-382330.",
     mumbai: "C/201, Krishna Gokul CO-OP. HSG Soc, Opp. BMC Parking, 90Feet Road, (Dattaji Salavemarg), Thakur Complex, Kandivali(E), Mumbai - 400101",
   },
   whatsapp: "+91 9321598200",

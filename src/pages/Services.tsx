@@ -176,7 +176,7 @@ export default function ServicesPage() {
       <CtaBanner
         eyebrow="HAVE A PROJECT IN MIND?"
         title="Discuss your requirements with JMV Infra."
-        description="Coordinating civil execution, plant machinery, and engineering oversight across Mumbai, Ahmedabad, Delhi NCR, Uttar Pradesh and surrounding project locations."
+        description="Coordinating civil execution, plant machinery, and engineering oversight across Mumbai, Ahmedabad, Bengaluru, Delhi NCR, Uttar Pradesh and surrounding project locations."
         primaryBtnText="DISCUSS YOUR PROJECT"
         primaryBtnTo="/contact"
         showSecondaryBtn={true}

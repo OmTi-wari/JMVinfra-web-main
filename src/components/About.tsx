@@ -1,13 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
-import luxuryOfficeImage from "@/assets/luxury-office.jpg";
+import officeImage from "@/assets/office.png";
 import { Reveal } from "@/components/Reveal";
 
 export function About() {
   const verifiedFacts = [
     { label: "ESTABLISHED", value: "2019" },
-    { label: "OPERATING LOCATIONS", value: "Mumbai · Ahmedabad" },
+    { label: "OPERATING LOCATIONS", value: "Mumbai · Ahmedabad · Bengaluru · Delhi NCR · UP" },
     { label: "PROJECT TYPES", value: "Civil · Infrastructure · Industrial" },
   ];
 
@@ -15,16 +15,16 @@ export function About() {
     <section id="about" className="border-b border-neutral-200 bg-white py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left Column: Authentic Office Photography */}
+          {/* Left Column: JMV Infra Office Image */}
           <Reveal className="lg:col-span-5">
             <div className="overflow-hidden bg-[#241C16] border border-neutral-200 shadow-sm">
               <img
-                src={luxuryOfficeImage}
-                alt="JMV Infra engineering headquarters and executive project office"
-                width={1200}
-                height={900}
+                src={officeImage}
+                alt="JMV Infra engineering office workspace"
+                width={750}
+                height={750}
                 loading="lazy"
-                className="aspect-[4/3] sm:aspect-[5/4] w-full object-cover transition-transform duration-700 hover:scale-105"
+                className="aspect-square w-full object-cover object-center transition-transform duration-700 hover:scale-105"
               />
             </div>
           </Reveal>
@@ -42,13 +42,21 @@ export function About() {
 
               <div className="mt-6 space-y-4 text-base leading-relaxed text-neutral-700 sm:text-lg sm:leading-8">
                 <p>
-                  Established in 2019, <strong>Jai Maa Vindhyavasini Engineering Infra (JMV Infra)</strong> is an engineering and construction partnership firm working across civil construction, infrastructure and related engineering services.
+                  Established in 2019,{" "}
+                  <strong>Jai Maa Vindhyavasini Engineering Infra (JMV Infra)</strong> is an
+                  engineering and construction partnership firm working across civil construction,
+                  infrastructure and related engineering services.
                 </p>
                 <p>
-                  Based in Mumbai and Ahmedabad, the company undertakes work across buildings, transportation infrastructure, municipal works, industrial facilities and specialised engineering requirements.
+                  Based in Mumbai and Ahmedabad, the company undertakes work across buildings,
+                  transportation infrastructure, municipal works, industrial facilities and
+                  specialised engineering requirements.
                 </p>
                 <p>
-                  Rather than treating construction as an off-the-shelf product, our operations are organized around the practical requirements of each project. Our direct site teams coordinate heavy machinery, engineering drawings, and quality-controlled materials to deliver durable structures on time and to specification.
+                  Rather than treating construction as an off-the-shelf product, our operations are
+                  organized around the practical requirements of each project. Our direct site teams
+                  coordinate heavy machinery, engineering drawings, and quality-controlled materials
+                  to deliver durable structures on time and to specification.
                 </p>
               </div>
 

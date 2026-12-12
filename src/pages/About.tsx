@@ -4,12 +4,9 @@ import { ArrowRight, MapPin } from "lucide-react";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBanner } from "@/components/CtaBanner";
-import aboutHeroImg from "@/assets/about.jpg";
-import statementImg from "@/assets/statement.jpg";
-import siteImg from "@/assets/hero.jpg";
 import orchidSeawoodImg from "@/assets/orchid-seawood.png";
 import orchidMasjidImg from "@/assets/orchid-masjid.png";
-import project1Img from "@/assets/project-1.jpg";
+import cargoImg from "@/assets/cargo.png";
 import santoshImg from "@/assets/santosh.jpeg";
 import pushpaImg from "@/assets/Pushpa.png";
 import crewImg from "@/assets/crew.png";
@@ -31,18 +28,17 @@ export default function AboutPage() {
     <div className="bg-[#FAFAFA] text-[#18181B]">
       {/* =========================================================================
           1. HERO
-          Compact, focused, photography-backed with subtle dark overlay.
-          No metric cards, badges, or dashboard statistics.
+          Clean architectural surface without stock photography.
          ========================================================================= */}
       <section className="relative isolate overflow-hidden bg-[#241C16] py-16 text-white sm:py-20 lg:py-24 border-b border-white/10">
-        <div className="absolute inset-0 -z-10">
-          <img
-            src={aboutHeroImg}
-            alt="Civil infrastructure and engineering operations"
-            className="h-full w-full object-cover object-center opacity-30"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#1C1510]/95 via-[#241C16]/85 to-[#241C16]/70" />
-        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 opacity-15 [background-image:linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:48px_48px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#1C1510]/95 via-[#241C16]/85 to-[#241C16]/70"
+        />
 
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <p className="font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-[#E65100]">
@@ -119,26 +115,6 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          IMAGE BREAK 1: Large Editorial Photography
-          Gives visual breath and grounds the company in real site operations.
-         ========================================================================= */}
-      <section className="border-y border-neutral-200 bg-neutral-100">
-        <div className="mx-auto max-w-7xl px-6 py-6 lg:px-10 lg:py-8">
-          <div className="overflow-hidden bg-[#241C16]">
-            <img
-              src={statementImg}
-              alt="JMV Infra heavy civil engineering and structural execution in progress"
-              className="h-[380px] w-full object-cover object-center sm:h-[460px] lg:h-[540px]"
-              loading="lazy"
-            />
-          </div>
-          <p className="mt-3 font-mono text-[11px] uppercase tracking-wider text-neutral-500">
-            Field execution // Civil structural casting and site operations
-          </p>
         </div>
       </section>
 
@@ -283,25 +259,6 @@ export default function AboutPage() {
       </section>
 
       {/* =========================================================================
-          IMAGE BREAK 2: Site Oversight & Operations
-         ========================================================================= */}
-      <section className="border-y border-neutral-200 bg-neutral-100">
-        <div className="mx-auto max-w-7xl px-6 py-6 lg:px-10 lg:py-8">
-          <div className="overflow-hidden bg-[#241C16]">
-            <img
-              src={siteImg}
-              alt="JMV Infra site engineering, plant coordination, and infrastructure execution"
-              className="h-[340px] w-full object-cover object-center sm:h-[420px] lg:h-[480px]"
-              loading="lazy"
-            />
-          </div>
-          <p className="mt-3 font-mono text-[11px] uppercase tracking-wider text-neutral-500">
-            Site logistics // Material batching, plant coordination, and active field operations
-          </p>
-        </div>
-      </section>
-
-      {/* =========================================================================
           5. OUR APPROACH
           Strong heading and substantial prose paragraphs.
           No 4–6 mini cards or bullet lists.
@@ -357,7 +314,7 @@ export default function AboutPage() {
               Where We Work
             </h2>
             <p className="mt-4 font-sans text-base leading-relaxed text-neutral-700 sm:text-lg">
-              JMV Infra currently operates across Mumbai and Ahmedabad, with projects and capabilities spanning building construction, transportation infrastructure, municipal works and industrial requirements.
+              JMV Infra operates across Mumbai, Ahmedabad, Bengaluru, Delhi NCR, and Uttar Pradesh, with projects and capabilities spanning building construction, transportation infrastructure, municipal works and industrial requirements.
             </p>
           </div>
 
@@ -633,29 +590,29 @@ export default function AboutPage() {
               </div>
             </Link>
 
-            {/* Project 3: AMC Arterial Corridor */}
+            {/* Project 3: Ahmedabad International Airport Cargo Terminal */}
             <Link
               to="/projects/$slug"
-              params={{ slug: "amc-arterial-corridor" }}
+              params={{ slug: "ahmedabad-airport-cargo-terminal" }}
               className="group flex flex-col border border-neutral-200 bg-[#FAFAFA] transition-all duration-300 hover:border-[#E65100]/60 hover:shadow-md sm:col-span-2 lg:col-span-1"
             >
               <div className="aspect-[16/10] w-full overflow-hidden bg-neutral-200">
                 <img
-                  src={project1Img}
-                  alt="AMC Arterial Road Infrastructure Package"
+                  src={cargoImg}
+                  alt="Ahmedabad International Airport Cargo Terminal and Logistics Complex"
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
               </div>
               <div className="flex flex-1 flex-col p-6">
                 <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
-                  Ahmedabad, Gujarat · Road Infrastructure
+                  SVPIA, Ahmedabad · Airside Cargo Complex
                 </span>
                 <h3 className="mt-2 font-sans text-lg font-bold text-[#18181B] transition-colors group-hover:text-[#E65100]">
-                  AMC Arterial Road Infrastructure Package
+                  Ahmedabad International Airport Cargo Terminal
                 </h3>
                 <div className="mt-4 flex items-center justify-between border-t border-neutral-200 pt-3 font-mono text-xs text-neutral-500">
-                  <span>Completed · 2023</span>
+                  <span>Completed · 2024</span>
                   <span className="font-semibold text-[#E65100] group-hover:underline">
                     View Project →
                   </span>
@@ -672,7 +629,7 @@ export default function AboutPage() {
       <CtaBanner
         eyebrow="HAVE A PROJECT IN MIND?"
         title="Talk to JMV Infra about your next project."
-        description="Operating across Mumbai, Ahmedabad, Delhi NCR, and Uttar Pradesh with dedicated civil engineering, heavy plant resources, and site execution teams."
+        description="Operating across Mumbai, Ahmedabad, Bengaluru, Delhi NCR, and Uttar Pradesh with dedicated civil engineering, heavy plant resources, and site execution teams."
         primaryBtnText="DISCUSS YOUR PROJECT"
         primaryBtnTo="/contact"
         showSecondaryBtn={true}
